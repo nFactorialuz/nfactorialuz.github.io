@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>nFactorial — Yangiliklar</title>
+  <link>https://nfactorial.uz/news/</link>
+  <description>nFactorial kompaniyasi yangiliklari va e&#39;lonlari.</description>
+  <language>uz</language>
+  <atom:link href="https://nfactorial.uz/rss/news.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>nfactorial.uz ishga tushdi</title>
+    <link>https://nfactorial.uz/news/site-launch/</link>
+    <guid isPermaLink="true">https://nfactorial.uz/news/site-launch/</guid>
+    <pubDate>Sun, 12 Jul 2026 09:00:00 GMT</pubDate>
+    <description>Kompaniyamizning yangi veb-sayti ochildi — loyihalar, blog, video darslar va podkast bir joyda.</description>
+    <content:encoded><![CDATA[<p>Kompaniyamizning yangi veb-sayti — nfactorial.uz ishga tushdi. Endi loyihalarimiz portfoliosi, blog, yangiliklar, video darslar va podkast bir manzilda jamlandi.</p>
+<p>Sayt uch tilda ishlaydi (o&#39;zbek, rus, ingliz), mobil qurilmalarga to&#39;liq moslashgan va Telegram ichida mini-ilova sifatida ham ochiladi.</p>
+]]></content:encoded>
+  </item>
+</channel>
+</rss>

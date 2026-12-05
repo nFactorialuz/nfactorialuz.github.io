@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+<channel>
+  <title>nFactorial — Podkast</title>
+  <link>https://nfactorial.uz/podcast/</link>
+  <description>nFactorial podkasti: texnologiyalar, ta&#39;lim va tadbirkorlik haqida suhbatlar.</description>
+  <language>uz</language>
+  <atom:link href="https://nfactorial.uz/rss/podcast.xml" rel="self" type="application/rss+xml"/>
+  <itunes:author>nFactorial</itunes:author>
+  <itunes:image href="https://nfactorial.uz/og-default.png"/>
+  <itunes:explicit>false</itunes:explicit>
+  <itunes:category text="Technology"/>
+  <itunes:owner><itunes:name>nFactorial</itunes:name><itunes:email>info@nfactorial.uz</itunes:email></itunes:owner>
+
+</channel>
+</rss>

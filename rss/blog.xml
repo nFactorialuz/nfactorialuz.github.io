@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>nFactorial — Blog</title>
+  <link>https://nfactorial.uz/blog/</link>
+  <description>Dasturlash, texnologiyalar va mahsulot yaratish haqida maqolalar.</description>
+  <language>uz</language>
+  <atom:link href="https://nfactorial.uz/rss/blog.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>nfactorial.uz qanday yaratilgan — tez va yengil sayt</title>
+    <link>https://nfactorial.uz/blog/static-site-without-frameworks/</link>
+    <guid isPermaLink="true">https://nfactorial.uz/blog/static-site-without-frameworks/</guid>
+    <pubDate>Sun, 12 Jul 2026 09:00:00 GMT</pubDate>
+    <description>Bu sayt Vue yoki React&#39;siz, sof JavaScript va Tailwind CSS bilan qanday qurilganini tushuntiramiz.</description>
+    <content:encoded><![CDATA[<p>Bu saytning o&#39;zi — bizning yondashuvimizga misol: hech qanday frontend framework ishlatilmagan. Sof JavaScript, Tailwind CSS va kichik Node generator — vassalom.</p>
+<h2 id="nega-framework-39-siz">Nega framework&#39;siz?</h2>
+<p>Kompaniya profil sayti uchun React yoki Vue ortiqcha yuk: sahifalar statik, kontent kamdan-kam o&#39;zgaradi. Framework o&#39;rniga har bir sahifa tayyor HTML fayl sifatida yaratiladi — bu tezlik va SEO uchun eng yaxshi natija beradi.</p>
+<h2 id="qanday-ishlaydi">Qanday ishlaydi?</h2>
+<p>Kontent repo ichida Markdown fayllarda saqlanadi. Kichik Node skript ularni o&#39;qib, har bir sahifani uch tilda (o&#39;zbek, rus, ingliz) tayyor HTML qilib chiqaradi. Tailwind CSS dizayn tizimini bir joyda jamlaydi, Vite esa faqat JS/CSS&#39;ni yig&#39;ish uchun ishlatiladi.</p>
+<h2 id="natija-nima-beradi">Natija nima beradi?</h2>
+<p>Sahifalar serverda hech qanday hisob-kitobsiz, bir zumda ochiladi. Qidiruv tizimlari har bir sahifani to&#39;liq indeksatsiya qiladi. Sayt Telegram ichida mini-ilova sifatida ham ishlaydi.</p>
+]]></content:encoded>
+  </item>
+  <item>
+    <title>Kompaniya yo&#39;nalishlarimiz — nimalar qilamiz?</title>
+    <link>https://nfactorial.uz/blog/our-directions/</link>
+    <guid isPermaLink="true">https://nfactorial.uz/blog/our-directions/</guid>
+    <pubDate>Fri, 10 Jul 2026 09:00:00 GMT</pubDate>
+    <description>nFactorial qaysi yo&#39;nalishlarda ishlaydi: veb-platformalar, EdTech, Telegram mini-ilovalar, avtomatlashtirish va ta&#39;lim kontenti.</description>
+    <content:encoded><![CDATA[<p>nFactorial beshta asosiy yo&#39;nalishda ishlaydi. Ushbu maqolada har birini qisqacha tanishtiramiz.</p>
+<h2 id="veb-platformalar-va-marketpleyslar">Veb-platformalar va marketpleyslar</h2>
+<p>E&#39;lonlar taxtalari, savdo platformalari va korporativ saytlar — to&#39;lov tizimlari (Payme, Click) bilan birga.</p>
+<h2 id="edtech-va-lms">EdTech va LMS</h2>
+<p>O&#39;quv platformalari va ta&#39;lim jarayonini boshqarish tizimlari. Masalan, darsda.com — maktablar uchun real vaqtdagi davomat tizimi.</p>
+<h2 id="telegram-mini-ilovalar-va-botlar">Telegram mini-ilovalar va botlar</h2>
+<p>O&#39;zbekistonda Telegram — asosiy platforma. Shuning uchun har bir loyihamiz Telegram ichida ham ishlaydi: mini-ilova, bot bildirishnomalari, to&#39;lovlar.</p>
+<h2 id="biznes-avtomatlashtirish">Biznes avtomatlashtirish</h2>
+<p>Ombor boshqaruvi (WMS), POS va hisobot tizimlari — qog&#39;ozsiz ish jarayoni.</p>
+<h2 id="ta-39-lim-kontenti">Ta&#39;lim kontenti</h2>
+<p>Video darslar, blog va podkast — bilimni hamma uchun ochiq qilamiz.</p>
+]]></content:encoded>
+  </item>
+</channel>
+</rss>

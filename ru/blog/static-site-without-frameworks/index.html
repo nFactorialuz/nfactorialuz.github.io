@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как создан nfactorial.uz — быстрый и лёгкий сайт — nFactorial</title>
+<meta name="description" content="Рассказываем, как этот сайт построен без Vue и React — на чистом JavaScript и Tailwind CSS.">
+<link rel="canonical" href="https://nfactorial.uz/ru/blog/static-site-without-frameworks/">
+<link rel="alternate" hreflang="uz" href="https://nfactorial.uz/blog/static-site-without-frameworks/">
+<link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/blog/static-site-without-frameworks/">
+<link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/blog/static-site-without-frameworks/">
+<link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/blog/static-site-without-frameworks/">
+<meta property="og:site_name" content="nFactorial">
+<meta property="og:title" content="Как создан nfactorial.uz — быстрый и лёгкий сайт — nFactorial">
+<meta property="og:description" content="Рассказываем, как этот сайт построен без Vue и React — на чистом JavaScript и Tailwind CSS.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nfactorial.uz/ru/blog/static-site-without-frameworks/">
+<meta property="og:image" content="https://nfactorial.uz/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="uz_UZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBF9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121311">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Blog" href="/rss/blog.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Yangiliklar" href="/rss/news.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Podkast" href="/rss/podcast.xml">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('nf_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark')}catch(e){}})()</script>
+<link rel="preload" href="/assets/figtree-latin-wght-normal-D_ZTVpCC.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/onest-cyrillic-wght-normal-DayYxulF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/main-DqKqhPQu.css">
+<script type="module" src="/assets/main-BJ5Rx60R.js"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Как создан nfactorial.uz — быстрый и лёгкий сайт","description":"Рассказываем, как этот сайт построен без Vue и React — на чистом JavaScript и Tailwind CSS.","datePublished":"2026-07-12","dateModified":"2026-07-12","keywords":"vanilla-js, tailwind, static-site","author":{"@type":"Organization","name":"nFactorial","url":"https://nfactorial.uz"},"publisher":{"@type":"Organization","name":"nFactorial","url":"https://nfactorial.uz","logo":{"@type":"ImageObject","url":"https://nfactorial.uz/favicon.svg"}},"mainEntityOfPage":"https://nfactorial.uz/ru/blog/static-site-without-frameworks/","url":"https://nfactorial.uz/ru/blog/static-site-without-frameworks/","inLanguage":"ru"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://nfactorial.uz/ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://nfactorial.uz/ru/blog/"},{"@type":"ListItem","position":3,"name":"Как создан nfactorial.uz — быстрый и лёгкий сайт","item":"https://nfactorial.uz/ru/blog/static-site-without-frameworks/"}]}</script>
+
+</head>
+<body class="v3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="v3glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="v3barg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AB0FF" stop-opacity=".95"/><stop offset="1" stop-color="#1976D2" stop-opacity=".35"/></linearGradient><linearGradient id="v3wave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BD65E"/><stop offset="1" stop-color="#2E9E4F"/></linearGradient></defs></svg>
+<a class="v3-skip" href="#content">Перейти к содержимому</a>
+<div class="v3-top"><header class="frame v3-head">
+  <a class="v3-logo" href="/ru/" aria-label="nFactorial — Главная"><span class="lockup"><svg class="nf-logo nf-logo--anim lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><mask id="nf-m-head" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="60"><path class="nf-logo-mask" d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3V12L44.6 15.5V33.3" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#nf-m-head)"><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/></g><circle class="nf-logo-dot" cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span></a>
+  <nav id="site-nav" class="v3-nav hidden" aria-label="Меню">
+    <a class="v3-nav-link" href="/ru/projects/">Проекты</a><a class="v3-nav-link" href="/ru/lessons/">Уроки</a><a class="v3-nav-link" href="/ru/blog/" aria-current="page">Блог</a><a class="v3-nav-link" href="/ru/podcast/">Подкаст</a><a class="v3-nav-link" href="/ru/about/">О нас</a>
+    <div class="v3-nav-extra">
+      <a class="btn" href="/ru/contact/">Начать проект <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="v3-langs mono" data-lang-switch><a href="/blog/static-site-without-frameworks/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha">UZ</a><span aria-hidden="true">·</span><a href="/ru/blog/static-site-without-frameworks/" hreflang="ru" lang="ru" data-lang="ru" title="Русский" aria-current="true">RU</a><span aria-hidden="true">·</span><a href="/en/blog/static-site-without-frameworks/" hreflang="en" lang="en" data-lang="en" title="English">EN</a></div>
+    </div>
+  </nav>
+  <div class="v3-tools">
+    <button type="button" class="v3-icon-btn" data-theme-toggle aria-label="Тёмная/светлая тема"><span class="v3-ico-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg></span><span class="v3-ico-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span></button>
+    <div class="v3-langs v3-langs--head mono" data-lang-switch><a href="/blog/static-site-without-frameworks/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha">UZ</a><span aria-hidden="true">·</span><a href="/ru/blog/static-site-without-frameworks/" hreflang="ru" lang="ru" data-lang="ru" title="Русский" aria-current="true">RU</a><span aria-hidden="true">·</span><a href="/en/blog/static-site-without-frameworks/" hreflang="en" lang="en" data-lang="en" title="English">EN</a></div>
+    <a class="btn v3-head-cta" href="/ru/contact/">Начать проект <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button type="button" class="v3-icon-btn v3-menu-btn" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Меню"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header></div>
+<div id="lang-banner" class="v3-banner" hidden>
+  <span>Эта страница доступна на выбранном вами языке.</span>
+  <a href="#" data-banner-link class="u">Перейти</a>
+  <button type="button" data-banner-dismiss class="v3-banner-x" aria-label="Закрыть">✕</button>
+</div>
+<main id="content">
+<header class="frame v3-ph">
+  <div class="v3-ph-text">
+    <nav class="v3-crumbs" aria-label="Навигационная цепочка"><ol><li><a href="/ru/">Главная</a></li><li><a href="/ru/blog/">Блог</a></li><li aria-current="page">Как создан nfactorial.uz — быстрый и лёгкий сайт</li></ol></nav>
+    <p class="label v3-ph-label"><span>Блог</span><time datetime="2026-07-12">2026.07.12</time><span>1 мин</span></p>
+    <h1 class="v3-ph-h1">Как создан nfactorial.uz — быстрый и лёгкий сайт</h1>
+    <p class="v3-ph-lead">Рассказываем, как этот сайт построен без Vue и React — на чистом JavaScript и Tailwind CSS.</p>
+    
+  </div>
+  
+</header>
+<article class="frame v3-article">
+  <div class="v3-main">
+    
+    <div class="v3-prose"><p>Этот сайт — пример нашего подхода: ни одного frontend-фреймворка. Чистый JavaScript, Tailwind CSS и небольшой Node-генератор — и всё.</p>
+<h2 id="почему-без-фреймворков">Почему без фреймворков?</h2>
+<p>Для сайта-визитки React или Vue — лишний груз: страницы статичны, контент меняется редко. Вместо фреймворка каждая страница генерируется как готовый HTML-файл — лучший результат для скорости и SEO.</p>
+<h2 id="как-это-работает">Как это работает?</h2>
+<p>Контент хранится в Markdown-файлах прямо в репозитории. Небольшой Node-скрипт читает их и выдаёт каждую страницу готовым HTML на трёх языках (узбекский, русский, английский). Tailwind CSS держит дизайн-систему в одном месте, а Vite используется только для сборки JS/CSS.</p>
+<h2 id="что-это-даёт">Что это даёт?</h2>
+<p>Страницы открываются мгновенно, без вычислений на сервере. Поисковики полностью индексируют каждую страницу. Сайт также работает как мини-приложение внутри Telegram.</p>
+</div>
+    <p class="v3-tags"><span class="label">Теги</span><span class="chip">vanilla-js</span><span class="chip">tailwind</span><span class="chip">static-site</span></p>
+  </div>
+  <aside class="v3-side" aria-labelledby="v3-more-h">
+    <h2 class="label" id="v3-more-h">Ещё статьи</h2>
+    <ul class="v3-mini"><li><a href="/ru/blog/our-directions/"><time datetime="2026-07-10">2026.07.10</time><b>Наши направления — чем мы занимаемся?</b></a></li></ul>
+  </aside>
+</article>
+<div class="v3-band"><section class="frame v3-band-in" aria-label="Следите за новыми уроками и новостями.">
+  <p>Следите за новыми уроками и новостями.</p>
+  <div class="v3-band-btns"><a class="btn btn-blue" href="https://t.me/nfactorialuz" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg> Telegram-канал</a></div>
+</section></div>
+</main>
+<footer class="frame v3-foot" data-tma-hide>
+  <div class="v3-foot-brand">
+    <span class="lockup"><svg class="nf-logo lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/><circle cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span>
+    <span class="v3-foot-tag">Расти со знаниями!</span>
+    <ul class="v3-social" aria-label="Соцсети"><li><a href="https://t.me/nfactorialuz" target="_blank" rel="me noopener" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg></a></li></ul>
+  </div>
+  <nav class="v3-foot-col" aria-label="Компания"><span class="label">Компания</span><a href="/ru/projects/">Проекты</a><a href="/ru/about/">О нас</a><a href="/ru/contact/">Контакты</a></nav>
+  <nav class="v3-foot-col" aria-label="Знания"><span class="label">Знания</span><a href="/ru/lessons/">Уроки</a><a href="/ru/blog/">Блог</a><a href="/ru/podcast/">Подкаст</a><a href="/ru/news/">Новости</a></nav>
+  <div class="v3-foot-col" data-lang-switch><span class="label">Язык</span><a href="/blog/static-site-without-frameworks/" hreflang="uz" lang="uz" data-lang="uz">O&#39;zbekcha</a><a href="/ru/blog/static-site-without-frameworks/" hreflang="ru" lang="ru" data-lang="ru" aria-current="true">Русский</a><a href="/en/blog/static-site-without-frameworks/" hreflang="en" lang="en" data-lang="en">English</a></div>
+  <div class="v3-foot-bottom mono"><span>© 2026 nFactorial</span><a href="#top">Наверх ↑</a></div>
+</footer>
+</body>
+</html>
