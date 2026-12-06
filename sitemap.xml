@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://nfactorial.uz/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/"/>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/about/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/about/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/about/"/>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/contact/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/contact/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/contact/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/contact/"/>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/projects/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/projects/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/projects/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/projects/"/>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/projects/darsda/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/projects/darsda/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/projects/darsda/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/projects/darsda/"/>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/blog/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/blog/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/blog/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/blog/"/>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/news/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/news/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/news/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/news/"/>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/lessons/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/lessons/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/lessons/"/>
@@ -90,7 +90,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/lessons/beginner/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/beginner/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/beginner/"/>
   </url>
@@ -107,8 +107,128 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/python/first-program/"/>
   </url>
   <url>
+    <loc>https://nfactorial.uz/lessons/algorithms/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/algorithms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/algorithms/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/algorithms/what-is-algorithm/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/algorithms/what-is-algorithm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/algorithms/what-is-algorithm/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/ai/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/ai/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/ai/how-ai-learns/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/ai/how-ai-learns/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/ai/how-ai-learns/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/databases/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/databases/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/databases/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/databases/first-query/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/databases/first-query/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/databases/first-query/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/system-design/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/system-design/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/system-design/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/system-design/client-server/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/system-design/client-server/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/system-design/client-server/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/operating-systems/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/operating-systems/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/operating-systems/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/operating-systems/what-is-os/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/operating-systems/what-is-os/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/operating-systems/what-is-os/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/linux/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/linux/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/linux/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/linux/first-commands/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/linux/first-commands/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/linux/first-commands/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/php/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/php/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/php/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/php/first-script/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/php/first-script/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/php/first-script/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/go/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/go/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/go/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/go/hello-go/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/go/hello-go/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/go/hello-go/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/rust/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/rust/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/rust/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/rust/hello-rust/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/rust/hello-rust/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/rust/hello-rust/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/computer-vision/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/computer-vision/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/computer-vision/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/computer-vision/image-pixels/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/computer-vision/image-pixels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/computer-vision/image-pixels/"/>
+  </url>
+  <url>
     <loc>https://nfactorial.uz/ru/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/"/>
@@ -116,7 +236,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/ru/about/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/about/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/about/"/>
@@ -124,7 +244,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/ru/contact/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/contact/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/contact/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/contact/"/>
@@ -132,7 +252,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/ru/projects/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/projects/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/projects/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/projects/"/>
@@ -140,7 +260,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/ru/projects/darsda/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/projects/darsda/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/projects/darsda/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/projects/darsda/"/>
@@ -148,7 +268,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/ru/blog/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/blog/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/blog/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/blog/"/>
@@ -172,7 +292,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/ru/news/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/news/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/news/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/news/"/>
@@ -188,7 +308,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/ru/lessons/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/lessons/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/lessons/"/>
@@ -196,7 +316,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/en/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/"/>
@@ -204,7 +324,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/en/about/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/about/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/about/"/>
@@ -212,7 +332,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/en/contact/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/contact/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/contact/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/contact/"/>
@@ -220,7 +340,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/en/projects/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/projects/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/projects/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/projects/"/>
@@ -228,7 +348,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/en/projects/darsda/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/projects/darsda/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/projects/darsda/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/projects/darsda/"/>
@@ -236,7 +356,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/en/blog/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/blog/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/blog/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/blog/"/>
@@ -260,7 +380,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/en/news/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/news/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/news/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/news/"/>
@@ -276,7 +396,7 @@
   </url>
   <url>
     <loc>https://nfactorial.uz/en/lessons/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nfactorial.uz/ru/lessons/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nfactorial.uz/en/lessons/"/>

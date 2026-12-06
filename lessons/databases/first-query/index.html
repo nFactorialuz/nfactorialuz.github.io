@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birinchi SQL so&#39;rov — Ma&#39;lumotlar bazalari asoslari — nFactorial</title>
+<meta name="description" content="Birinchi SQL so&#39;rov: talabalar jadvali, SELECT, WHERE va COUNT(*) — sqlite terminalida, bir daqiqalik dars.">
+<link rel="canonical" href="https://nfactorial.uz/lessons/databases/first-query/">
+<link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/databases/first-query/">
+<link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/databases/first-query/">
+<meta property="og:site_name" content="nFactorial">
+<meta property="og:title" content="Birinchi SQL so&#39;rov — Ma&#39;lumotlar bazalari asoslari — nFactorial">
+<meta property="og:description" content="Birinchi SQL so&#39;rov: talabalar jadvali, SELECT, WHERE va COUNT(*) — sqlite terminalida, bir daqiqalik dars.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://nfactorial.uz/lessons/databases/first-query/">
+<meta property="og:image" content="https://nfactorial.uz/assets/content/courses/databases/lessons/01-first-query/sql-1-dars-birinchi-sorov.jpg">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBF9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121311">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Blog" href="/rss/blog.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Yangiliklar" href="/rss/news.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Podkast" href="/rss/podcast.xml">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('nf_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark')}catch(e){}})()</script>
+<link rel="preload" href="/assets/figtree-latin-wght-normal-D_ZTVpCC.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/main-Dhs6YwFI.css">
+<script type="module" src="/assets/main-pTT1Edsk.js"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Birinchi SQL so'rov","description":"Birinchi SQL so'rov: talabalar jadvali, SELECT, WHERE va COUNT(*) — sqlite terminalida, bir daqiqalik dars.","thumbnailUrl":"https://nfactorial.uz/assets/content/courses/databases/lessons/01-first-query/sql-1-dars-birinchi-sorov.jpg","contentUrl":"https://nfactorial.uz/assets/content/courses/databases/lessons/01-first-query/sql-1-dars-birinchi-sorov.mp4","encodingFormat":"video/mp4","uploadDate":"2026-12-06","duration":"PT58S","url":"https://nfactorial.uz/lessons/databases/first-query/","publisher":{"@type":"Organization","name":"nFactorial","url":"https://nfactorial.uz","logo":{"@type":"ImageObject","url":"https://nfactorial.uz/favicon.svg"}},"isAccessibleForFree":true,"inLanguage":"uz"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bosh sahifa","item":"https://nfactorial.uz/"},{"@type":"ListItem","position":2,"name":"Darslar","item":"https://nfactorial.uz/lessons/"},{"@type":"ListItem","position":3,"name":"Boshlang'ich","item":"https://nfactorial.uz/lessons/beginner/"},{"@type":"ListItem","position":4,"name":"Ma'lumotlar bazalari asoslari","item":"https://nfactorial.uz/lessons/databases/"},{"@type":"ListItem","position":5,"name":"Birinchi SQL so'rov","item":"https://nfactorial.uz/lessons/databases/first-query/"}]}</script>
+
+</head>
+<body class="v3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="v3glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="v3barg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AB0FF" stop-opacity=".95"/><stop offset="1" stop-color="#1976D2" stop-opacity=".35"/></linearGradient><linearGradient id="v3wave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BD65E"/><stop offset="1" stop-color="#2E9E4F"/></linearGradient></defs></svg>
+<a class="v3-skip" href="#content">Asosiy kontentga o&#39;tish</a>
+<div class="v3-top"><header class="frame v3-head">
+  <a class="v3-logo" href="/" aria-label="nFactorial — Bosh sahifa"><span class="lockup"><svg class="nf-logo nf-logo--anim lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><mask id="nf-m-head" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="60"><path class="nf-logo-mask" d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3V12L44.6 15.5V33.3" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#nf-m-head)"><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/></g><circle class="nf-logo-dot" cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span></a>
+  <nav id="site-nav" class="v3-nav hidden" aria-label="Menyu">
+    <a class="v3-nav-link" href="/projects/">Loyihalar</a><a class="v3-nav-link" href="/lessons/" aria-current="page">Darslar</a><a class="v3-nav-link" href="/blog/">Blog</a><a class="v3-nav-link" href="/podcast/">Podkast</a><a class="v3-nav-link" href="/about/">Biz haqimizda</a>
+    <div class="v3-nav-extra">
+      <a class="btn" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="v3-langs mono" data-lang-switch><a href="/lessons/databases/first-query/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    </div>
+  </nav>
+  <div class="v3-tools">
+    <button type="button" class="v3-icon-btn" data-theme-toggle aria-label="Tungi/kunduzgi rejim"><span class="v3-ico-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg></span><span class="v3-ico-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span></button>
+    <div class="v3-langs v3-langs--head mono" data-lang-switch><a href="/lessons/databases/first-query/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    <a class="btn v3-head-cta" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button type="button" class="v3-icon-btn v3-menu-btn" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menyu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header></div>
+<div id="lang-banner" class="v3-banner" hidden>
+  <span>Bu sahifa siz tanlagan tilda ham mavjud.</span>
+  <a href="#" data-banner-link class="u">O&#39;tish</a>
+  <button type="button" data-banner-dismiss class="v3-banner-x" aria-label="Yopish">✕</button>
+</div>
+<main id="content">
+<header class="frame v3-ph">
+  <div class="v3-ph-text">
+    <nav class="v3-crumbs" aria-label="Sahifa yo&#39;li"><ol><li><a href="/">Bosh sahifa</a></li><li><a href="/lessons/">Darslar</a></li><li><a href="/lessons/beginner/">Boshlang&#39;ich</a></li><li><a href="/lessons/databases/">Ma&#39;lumotlar bazalari asoslari</a></li><li aria-current="page">Birinchi SQL so&#39;rov</li></ol></nav>
+    <p class="label v3-ph-label"><span>1-dars · 0:58</span><span class="v3-lvl v3-lv1"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" class="v3-bars"><rect x="0.5" y="8" width="3" height="3.5" rx=".6" fill="currentColor" fill-opacity="1"/><rect x="4.5" y="4.5" width="3" height="7" rx=".6" fill="currentColor" fill-opacity="0.25"/><rect x="8.5" y="1" width="3" height="10.5" rx=".6" fill="currentColor" fill-opacity="0.25"/></svg>Boshlang&#39;ich</span></p>
+    <h1 class="v3-ph-h1">Birinchi SQL so&#39;rov</h1>
+    
+    
+  </div>
+  
+</header>
+<div class="frame v3-article">
+  <div class="v3-main">
+    <figure class="v3-player">
+  <video controls preload="none" playsinline width="1920" height="1080" poster="/assets/content/courses/databases/lessons/01-first-query/sql-1-dars-birinchi-sorov.jpg" aria-label="Birinchi SQL so&#39;rov">
+    <source src="/assets/content/courses/databases/lessons/01-first-query/sql-1-dars-birinchi-sorov.mp4" type="video/mp4">
+    <a href="/assets/content/courses/databases/lessons/01-first-query/sql-1-dars-birinchi-sorov.mp4">Videoni ochish</a>
+  </video>
+</figure>
+    <div class="v3-prose"><p>Bir daqiqada SQL bilan tanishamiz: jadvaldan ma&#39;lumot so&#39;raymiz, shart qo&#39;yamiz va qatorlarni sanaymiz.</p>
+<h2 id="sql-nima">SQL nima?</h2>
+<p>Ma&#39;lumotlar bazasidan ma&#39;lumot so&#39;rash tili. Ma&#39;lumotlar bazasi — jadvallar. Bizda <code>talabalar</code> jadvali bor:</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>ism</th>
+<th>yosh</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Ali</td>
+<td>19</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Malika</td>
+<td>21</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Bobur</td>
+<td>17</td>
+</tr>
+</tbody></table>
+<h2 id="barcha-qatorlar">Barcha qatorlar</h2>
+<pre><code class="language-sql">SELECT *
+FROM talabalar;
+</code></pre>
+<p><code>SELECT</code> — tanlash, <code>*</code> — barcha ustunlar, <code>FROM</code> — qaysi jadvaldan. Javob — jadvaldagi barcha qatorlar:</p>
+<pre><code class="language-text">1|Ali|19
+2|Malika|21
+3|Bobur|17
+</code></pre>
+<h2 id="shart-where">Shart: WHERE</h2>
+<pre><code class="language-sql">SELECT ism
+FROM talabalar
+WHERE yosh &gt;= 18;
+</code></pre>
+<p><code>WHERE</code> — shart: faqat 18 yoshdan kattalar. Faqat <code>ism</code> ustuni chiqdi. Bobur 17 yoshda — u tushmadi:</p>
+<pre><code class="language-text">Ali
+Malika
+</code></pre>
+<h2 id="sanash-count">Sanash: COUNT(*)</h2>
+<pre><code class="language-sql">SELECT COUNT(*)
+FROM talabalar;
+</code></pre>
+<p><code>COUNT(*)</code> qatorlarni sanaydi. Javob: <code>3</code>.</p>
+<h2 id="vazifa">Vazifa</h2>
+<p>Malika haqidagi barcha ma&#39;lumotni chiqaring: <code>WHERE ism = &#39;Malika&#39;</code>. To&#39;g&#39;ri javob: <code>2|Malika|21</code>.</p>
+<p><strong>Keyingi dars:</strong> jadval yaratish — <code>CREATE TABLE</code> va <code>INSERT</code>.</p>
+</div>
+    
+  </div>
+  <aside class="v3-side" aria-labelledby="v3-syl-h">
+    <h2 class="label" id="v3-syl-h"><a href="/lessons/databases/">Ma&#39;lumotlar bazalari asoslari</a> · 1 ta dars</h2>
+    <ol class="v3-syl">
+    <li><span class="v3-syl-row" aria-current="page"><span class="v3-syl-n">1-dars</span><span class="v3-syl-t">Birinchi SQL so&#39;rov</span><span class="v3-syl-d">0:58</span><span class="v3-syl-x"></span></span></li>
+  </ol>
+  </aside>
+</div>
+<div class="v3-band"><section class="frame v3-band-in" aria-label="Yangi darslar va yangiliklarni kuzatib boring.">
+  <p>Yangi darslar va yangiliklarni kuzatib boring.</p>
+  <div class="v3-band-btns"><a class="btn btn-blue" href="https://t.me/nfactorialuz" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg> Telegram kanal</a></div>
+</section></div>
+</main>
+<footer class="frame v3-foot" data-tma-hide>
+  <div class="v3-foot-brand">
+    <span class="lockup"><svg class="nf-logo lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/><circle cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span>
+    <span class="v3-foot-tag">Ilm bilan o&#39;s!</span>
+    <ul class="v3-social" aria-label="Ijtimoiy tarmoqlar"><li><a href="https://t.me/nfactorialuz" target="_blank" rel="me noopener" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg></a></li></ul>
+  </div>
+  <nav class="v3-foot-col" aria-label="Kompaniya"><span class="label">Kompaniya</span><a href="/projects/">Loyihalar</a><a href="/about/">Biz haqimizda</a><a href="/contact/">Aloqa</a></nav>
+  <nav class="v3-foot-col" aria-label="Bilim"><span class="label">Bilim</span><a href="/lessons/">Darslar</a><a href="/blog/">Blog</a><a href="/podcast/">Podkast</a><a href="/news/">Yangiliklar</a></nav>
+  <div class="v3-foot-col" data-lang-switch><span class="label">Til</span><a href="/lessons/databases/first-query/" hreflang="uz" lang="uz" data-lang="uz" aria-current="true">O&#39;zbekcha</a></div>
+  <div class="v3-foot-bottom mono"><span>© 2026 nFactorial</span><a href="#top">Tepaga qaytish ↑</a></div>
+</footer>
+</body>
+</html>
