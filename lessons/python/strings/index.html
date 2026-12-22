@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satrlar: matn bilan ishlash — Python asoslari — nFactorial</title>
+<meta name="description" content="Python&#39;da satrlar: qo&#39;shtirnoq va apostrof, len(), indeks va kesim, f-satr, satr metodlari (upper, lower, strip, replace, split) — misollar, vazifalar va yechimlari bilan.">
+<link rel="canonical" href="https://nfactorial.uz/lessons/python/strings/">
+<link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/python/strings/">
+<link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/python/strings/">
+<meta property="og:site_name" content="nFactorial">
+<meta property="og:title" content="Satrlar: matn bilan ishlash — Python asoslari — nFactorial">
+<meta property="og:description" content="Python&#39;da satrlar: qo&#39;shtirnoq va apostrof, len(), indeks va kesim, f-satr, satr metodlari (upper, lower, strip, replace, split) — misollar, vazifalar va yechimlari bilan.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://nfactorial.uz/lessons/python/strings/">
+<meta property="og:image" content="https://nfactorial.uz/assets/content/courses/python/lessons/03-strings/python-3-dars-satrlar-matn-bilan-ishlash.jpg">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBF9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121311">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Blog" href="/rss/blog.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Yangiliklar" href="/rss/news.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Podkast" href="/rss/podcast.xml">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('nf_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark')}catch(e){}})()</script>
+<link rel="preload" href="/assets/figtree-latin-wght-normal-D_ZTVpCC.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/main-BsQylL0u.css">
+<script type="module" src="/assets/main-D4ovjJy_.js"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Satrlar: matn bilan ishlash","description":"Python'da satrlar: qo'shtirnoq va apostrof, len(), indeks va kesim, f-satr, satr metodlari (upper, lower, strip, replace, split) — misollar, vazifalar va yechimlari bilan.","thumbnailUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/03-strings/python-3-dars-satrlar-matn-bilan-ishlash.jpg","contentUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/03-strings/python-3-dars-satrlar-matn-bilan-ishlash.mp4","encodingFormat":"video/mp4","uploadDate":"2026-12-22","duration":"PT1M12S","url":"https://nfactorial.uz/lessons/python/strings/","publisher":{"@type":"Organization","name":"nFactorial","url":"https://nfactorial.uz","logo":{"@type":"ImageObject","url":"https://nfactorial.uz/favicon.svg"}},"isAccessibleForFree":true,"inLanguage":"uz"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bosh sahifa","item":"https://nfactorial.uz/"},{"@type":"ListItem","position":2,"name":"Darslar","item":"https://nfactorial.uz/lessons/"},{"@type":"ListItem","position":3,"name":"Boshlang'ich","item":"https://nfactorial.uz/lessons/beginner/"},{"@type":"ListItem","position":4,"name":"Python asoslari","item":"https://nfactorial.uz/lessons/python/"},{"@type":"ListItem","position":5,"name":"Satrlar: matn bilan ishlash","item":"https://nfactorial.uz/lessons/python/strings/"}]}</script>
+
+</head>
+<body class="v3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="v3glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="v3barg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AB0FF" stop-opacity=".95"/><stop offset="1" stop-color="#1976D2" stop-opacity=".35"/></linearGradient><linearGradient id="v3wave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BD65E"/><stop offset="1" stop-color="#2E9E4F"/></linearGradient></defs></svg>
+<a class="v3-skip" href="#content">Asosiy kontentga o&#39;tish</a>
+<div class="v3-top"><header class="frame v3-head">
+  <a class="v3-logo" href="/" aria-label="nFactorial — Bosh sahifa"><span class="lockup"><svg class="nf-logo nf-logo--anim lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><mask id="nf-m-head" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="60"><path class="nf-logo-mask" d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3V12L44.6 15.5V33.3" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#nf-m-head)"><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/></g><circle class="nf-logo-dot" cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span></a>
+  <nav id="site-nav" class="v3-nav hidden" aria-label="Menyu">
+    <a class="v3-nav-link" href="/projects/">Loyihalar</a><a class="v3-nav-link" href="/lessons/" aria-current="page">Darslar</a><a class="v3-nav-link" href="/blog/">Blog</a><a class="v3-nav-link" href="/podcast/">Podkast</a><a class="v3-nav-link" href="/about/">Biz haqimizda</a>
+    <div class="v3-nav-extra">
+      <a class="btn" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="v3-langs mono" data-lang-switch><a href="/lessons/python/strings/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    </div>
+  </nav>
+  <div class="v3-tools">
+    <button type="button" class="v3-icon-btn" data-theme-toggle aria-label="Tungi/kunduzgi rejim"><span class="v3-ico-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg></span><span class="v3-ico-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span></button>
+    <div class="v3-langs v3-langs--head mono" data-lang-switch><a href="/lessons/python/strings/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    <a class="btn v3-head-cta" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button type="button" class="v3-icon-btn v3-menu-btn" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menyu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header></div>
+<div id="lang-banner" class="v3-banner" hidden>
+  <span>Bu sahifa siz tanlagan tilda ham mavjud.</span>
+  <a href="#" data-banner-link class="u">O&#39;tish</a>
+  <button type="button" data-banner-dismiss class="v3-banner-x" aria-label="Yopish">✕</button>
+</div>
+<main id="content">
+<div class="v3-paper"><header class="frame v3-ph">
+  <div class="v3-ph-text">
+    <nav class="v3-crumbs" aria-label="Sahifa yo&#39;li"><ol><li><a href="/">Bosh sahifa</a></li><li><a href="/lessons/">Darslar</a></li><li><a href="/lessons/beginner/">Boshlang&#39;ich</a></li><li><a href="/lessons/python/">Python asoslari</a></li><li aria-current="page">Satrlar: matn bilan ishlash</li></ol></nav>
+    <p class="label v3-ph-label"><span>3-dars · 1:12</span><span class="v3-lvl v3-lv1"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" class="v3-bars"><rect x="0.5" y="8" width="3" height="3.5" rx=".6" fill="currentColor" fill-opacity="1"/><rect x="4.5" y="4.5" width="3" height="7" rx=".6" fill="currentColor" fill-opacity="0.25"/><rect x="8.5" y="1" width="3" height="10.5" rx=".6" fill="currentColor" fill-opacity="0.25"/></svg>Boshlang&#39;ich</span></p>
+    <h1 class="v3-ph-h1">Satrlar: matn bilan ishlash</h1>
+    
+    
+  </div>
+  
+</header></div>
+<div class="frame v3-article">
+  <div class="v3-main">
+    <figure class="v3-player">
+  <video controls preload="none" playsinline width="1920" height="1080" poster="/assets/content/courses/python/lessons/03-strings/python-3-dars-satrlar-matn-bilan-ishlash.jpg" aria-label="Satrlar: matn bilan ishlash">
+    <source src="/assets/content/courses/python/lessons/03-strings/python-3-dars-satrlar-matn-bilan-ishlash.mp4" type="video/mp4">
+    <a href="/assets/content/courses/python/lessons/03-strings/python-3-dars-satrlar-matn-bilan-ishlash.mp4">Videoni ochish</a>
+  </video>
+</figure>
+    <div class="v3-prose"><p>O&#39;tgan darsda satr (<code>str</code>) bilan tanishdik: bu — qo&#39;shtirnoq ichida yozilgan matn. <code>input()</code> har doim satr qaytarishini ham ko&#39;rdik. Bu darsda satr bilan ishlashni o&#39;rganamiz: uzunligini o&#39;lchaymiz, undan bitta harfni yoki bir bo&#39;lagini kesib olamiz, ichiga o&#39;zgaruvchilarning qiymatini joylaymiz va uni tozalaymiz.</p>
+<p>Dasturlar matn bilan juda ko&#39;p ishlaydi: ism, parol, xabar, manzil, qidiruvga yozilgan so&#39;z — bularning hammasi satr. Foydalanuvchi esa ismini <code>mALIKA</code> deb, katta-kichik harflarni aralashtirib yozib yuborishi, oldidan yoki ortidan ortiqcha bo&#39;sh joy qoldirishi mumkin. Dars oxirida dasturingiz bunday javobni ham tartibga keltirib, «Salom, Malika!» deya oladi.</p>
+<p>Odatdagidek, har bir misol — alohida fayl. Uni o&#39;zingiz yozib, ishga tushirib ko&#39;ring. Python&#39;ni o&#39;rnatish va faylni ishga tushirish tartibi kurs sahifasidagi <a href="/lessons/python/#boshlashdan-oldin">«Boshlashdan oldin»</a> bo&#39;limida yozilgan.</p>
+<h2 id="satrni-yozish-qo-39-shtirnoq-va-apostrof">Satrni yozish: qo&#39;shtirnoq va apostrof</h2>
+<p>Satrni ikki xil yozish mumkin: qo&#39;shtirnoq (<code>&quot;</code>) ichida yoki apostrof (<code>&#39;</code>) ichida. Python uchun ikkalasi bir xil:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>tirnoq.py</code></p><pre><code class="language-python">print(&quot;Salom&quot;)
+print(&#39;Salom&#39;)
+print(&quot;O&#39;zbekiston&quot;)
+print(&#39;Ali &quot;Rahmat!&quot; dedi.&#39;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python tirnoq.py</code></p><p class="v3-ex-note">Linux va macOS&#39;da: <code>python3 tirnoq.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Salom
+Salom
+O&#39;zbekiston
+Ali &quot;Rahmat!&quot; dedi.
+</samp></pre></div>
+<p>Qoida bitta: satr nima bilan boshlangan bo&#39;lsa, shu bilan tugaydi. Shuning uchun qo&#39;shtirnoq ichidagi apostrof (uchinchi qator) va apostrof ichidagi qo&#39;shtirnoq (to&#39;rtinchi qator) satrning oddiy bir qismi bo&#39;lib qoladi.</p>
+<p><strong>Bu kursda satrlarni doim qo&#39;shtirnoq ichida yozamiz.</strong> Sababi — o&#39;zbek tilining o&#39;zi: <code>o&#39;</code> va <code>g&#39;</code> harflarida, <code>ma&#39;lumot</code> yoki <code>san&#39;at</code> kabi so&#39;zlarda apostrof bor. Apostrof bilan boshlangan satr esa birinchi uchragan apostrofda tugab qoladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>apostrof.py</code></p><pre><code class="language-python">print(&quot;Dastur boshlandi&quot;)
+print(&#39;O&#39;zbekiston&#39;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python apostrof.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>  File &quot;/home/ali/darslar/apostrof.py&quot;, line 2
+    print(&#39;O&#39;zbekiston&#39;)
+                      ^
+SyntaxError: unterminated string literal (detected at line 2)
+</samp></pre></div>
+<p>Python <code>&#39;O&#39;</code> ni satr deb o&#39;qidi: u ikkinchi apostrofda tugadi. Undan keyin <code>zbekiston</code> so&#39;zi keladi, oxirgi apostrof esa yangi satrni boshlaydi va u yopilmay qoladi. Xabarning oxirgi qatori shuni aytadi: <code>unterminated string literal</code> — «tugallanmagan satr». (<code>File</code> qatoridagi yo&#39;l sizda boshqacha bo&#39;ladi: u faylni qaysi papkaga saqlaganingizga bog&#39;liq.)</p>
+<p><code>SyntaxError</code> — sintaksis xatosi: kod Python tilining yozilish qoidalariga to&#39;g&#39;ri kelmaydi. Uning bir o&#39;ziga xosligi bor: birinchi qatordagi <code>print(&quot;Dastur boshlandi&quot;)</code> ham bajarilmadi. Python dasturni ishga tushirishdan oldin faylni boshidan oxirigacha o&#39;qib chiqadi va sintaksis xatosini topsa, birorta ham qatorni bajarmaydi.</p>
+<p>Satr ichida qo&#39;shtirnoqning o&#39;zi kerak bo&#39;lsa-chi? Bitta yo&#39;lni ko&#39;rdik: satrni apostrof ichida yozish. Ikkinchi yo&#39;l — qo&#39;shtirnoq oldiga teskari qiya chiziq (<code>\</code>) qo&#39;yish:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>maxsus.py</code></p><pre><code class="language-python">print(&quot;Ali \&quot;Rahmat!\&quot; dedi.&quot;)
+print(&quot;Bir\nIkki\nUch&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python maxsus.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Ali &quot;Rahmat!&quot; dedi.
+Bir
+Ikki
+Uch
+</samp></pre></div>
+<p>Bu ikki yozuvda teskari qiya chiziq o&#39;zidan keyin kelgan qo&#39;shtirnoq yoki harfga boshqa ma&#39;no beradi, o&#39;zi esa ekranga chiqmaydi:</p>
+<ul>
+<li><code>\&quot;</code> — «bu qo&#39;shtirnoq satrni tugatmaydi, u satrning ichida turibdi»;</li>
+<li><code>\n</code> — yangi qatorga o&#39;tish: bitta <code>print()</code> uch qator chiqardi.</li>
+</ul>
+<p>Teskari qiya chiziqning o&#39;zi kerak bo&#39;lsa, u ikki marta yoziladi: <code>\\</code>.</p>
+<h2 id="satr-uzunligi-len">Satr uzunligi: len()</h2>
+<p><code>len()</code> funksiyasi satrda nechta simvol borligini aytadi. <strong>Simvol</strong> — satrning eng kichik bo&#39;lagi: bitta harf, raqam, bo&#39;sh joy, vergul va hokazo.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>uzunlik.py</code></p><pre><code class="language-python">shahar = &quot;Toshkent&quot;
+print(len(shahar))
+print(len(&quot;Salom, dunyo!&quot;))
+print(len(&quot;O&#39;zbekiston&quot;))
+print(len(&quot;&quot;))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python uzunlik.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>8
+13
+11
+0
+</samp></pre></div>
+<ul>
+<li><code>len()</code> ham funksiya: qavs ichida qiymat beramiz, u natija qaytaradi. Natija — butun son (<code>int</code>), u bilan hisoblash ham mumkin.</li>
+<li><code>&quot;Salom, dunyo!&quot;</code> da 13 ta simvol bor: vergul, bo&#39;sh joy va <code>!</code> ham sanaladi.</li>
+<li><code>&quot;O&#39;zbekiston&quot;</code> — 11 ta simvol. O&#39;zbek alifbosida <code>o&#39;</code> — bitta harf, lekin Python uchun bu ikkita simvol: <code>o</code> va apostrof. <code>sh</code> va <code>ch</code> ham shunday. Python harflarni emas, simvollarni sanaydi.</li>
+<li><code>&quot;&quot;</code> — <strong>bo&#39;sh satr</strong>: qo&#39;shtirnoqlar orasida hech narsa yo&#39;q, uzunligi <code>0</code>. U ham satr.</li>
+</ul>
+<p>Sayt «parol kamida 8 ta simvoldan iborat bo&#39;lsin» deb talab qilganda, parolning uzunligini xuddi shunday o&#39;lchaydi.</p>
+<h2 id="indeks-bitta-simvolni-olamiz">Indeks: bitta simvolni olamiz</h2>
+<p>Satrdagi har bir simvolning tartib raqami bor. U <strong>indeks</strong> deyiladi. Simvolni olish uchun satrdan keyin kvadrat qavs ichida uning indeksini yozamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>indeks.py</code></p><pre><code class="language-python">shahar = &quot;Toshkent&quot;
+print(shahar[0])
+print(shahar[1])
+print(shahar[7])
+print(shahar[-1])
+print(shahar[-2])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python indeks.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>T
+o
+t
+t
+n
+</samp></pre></div>
+<p><strong>Sanoq 0 dan boshlanadi.</strong> Birinchi simvolning indeksi — <code>0</code>, ikkinchisiniki — <code>1</code>:</p>
+<pre><code class="language-text">simvol:    T  o  s  h  k  e  n  t
+indeks:    0  1  2  3  4  5  6  7
+oxiridan: -8 -7 -6 -5 -4 -3 -2 -1
+</code></pre>
+<p>Bunga ko&#39;nikish oson bo&#39;lishi uchun indeksni «nechanchi simvol» deb emas, «boshidan nechta simvol narida» deb o&#39;qing: birinchi simvol boshidan 0 ta simvol narida turadi.</p>
+<ul>
+<li>Satrda 8 ta simvol bor, lekin oxirgi indeks — <code>7</code>: sanoq 0 dan boshlangani uchun oxirgi indeks doim uzunlikdan bitta kam.</li>
+<li>Manfiy indeks oxiridan sanaydi: <code>shahar[-1]</code> — oxirgi simvol, <code>shahar[-2]</code> — undan oldingisi. Satr qanchalik uzun bo&#39;lmasin, oxirgi simvolni <code>[-1]</code> bilan olasiz.</li>
+<li>Bitta simvol ham — satr: uzunligi 1 ga teng <code>str</code>.</li>
+</ul>
+<h2 id="kesim-satrning-bir-bo-39-lagi">Kesim: satrning bir bo&#39;lagi</h2>
+<p>Bitta simvol emas, satrning bir bo&#39;lagi kerak bo&#39;lsa, kvadrat qavs ichida ikkita indeksni ikki nuqta bilan ajratib yozamiz: qayerdan va qayergacha. Bu <strong>kesim</strong> (inglizcha <em>slice</em>) deyiladi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>kesim.py</code></p><pre><code class="language-python">shahar = &quot;Toshkent&quot;
+print(shahar[0])
+print(shahar[0:4])
+print(shahar[4:8])
+print(shahar[:4])
+print(shahar[4:])
+print(shahar[-4:])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kesim.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>T
+Tosh
+kent
+Tosh
+kent
+kent
+</samp></pre></div>
+<p><code>shahar[0]</code> — bitta simvol, <code>shahar[0:4]</code> esa — 0-indeksdan boshlab 4-indeksgacha bo&#39;lgan bo&#39;lak. <strong>Ikkinchi indeksdagi simvolning o&#39;zi kesimga kirmaydi:</strong> <code>[0:4]</code> — bu 0-, 1-, 2- va 3-indeksdagi simvollar, ya&#39;ni <code>Tosh</code>.</p>
+<p>Buni eslab qolishning qulay yo&#39;li bor: sonlarni simvollarning emas, ular orasidagi chiziqlarning raqami deb tasavvur qiling:</p>
+<pre><code class="language-text"> | T | o | s | h | k | e | n | t |
+ 0   1   2   3   4   5   6   7   8
+</code></pre>
+<p><code>shahar[0:4]</code> — 0- va 4-chiziqlar orasidagi bo&#39;lak: <code>Tosh</code>. <code>shahar[4:8]</code> — 4- va 8-chiziqlar orasidagisi: <code>kent</code>. Bir kesim tugagan joydan ikkinchisi boshlanadi: hech bir simvol ikki marta olinmaydi va tushib ham qolmaydi.</p>
+<p>Indekslardan birini yozmasa ham bo&#39;ladi:</p>
+<ul>
+<li><code>shahar[:4]</code> — boshidan 4-chiziqqacha;</li>
+<li><code>shahar[4:]</code> — 4-chiziqdan oxirigacha;</li>
+<li><code>shahar[-4:]</code> — oxirgi to&#39;rtta simvol.</li>
+</ul>
+<p>Kesim — yangi satr; <code>shahar</code> ning o&#39;zi o&#39;zgarmaydi.</p>
+<p>Kesim bir xil qolipda yozilgan satrdan kerakli qismni ajratib olishda qo&#39;l keladi. Masalan, kompyuterda sana ko&#39;pincha <code>yil-oy-kun</code> ko&#39;rinishida saqlanadi. 1991-yil 1-sentabr — Mustaqillik kuni — shunday yoziladi: <code>1991-09-01</code>.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>sana.py</code></p><pre><code class="language-python">sana = &quot;1991-09-01&quot;
+yil = sana[0:4]
+oy = sana[5:7]
+kun = sana[8:]
+print(kun, oy, yil)
+print(int(yil) + 35)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python sana.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>01 09 1991
+2026
+</samp></pre></div>
+<p><code>yil</code> — satr: <code>&quot;1991&quot;</code>. U bilan hisoblash uchun uni avval <code>int()</code> yordamida songa aylantirdik — o&#39;tgan darsdagi kabi. Natija — mustaqillikning 35 yilligi nishonlangan yil.</p>
+<p>Kesimda uchinchi son ham bo&#39;lishi mumkin: qadam.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>qadam.py</code></p><pre><code class="language-python">shahar = &quot;Toshkent&quot;
+print(shahar[::2])
+print(shahar[::-1])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python qadam.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Tskn
+tnekhsoT
+</samp></pre></div>
+<p><code>[::2]</code> — boshidan oxirigacha, bitta oralatib: 0-, 2-, 4- va 6-indeksdagi simvollar. <code>[::-1]</code> da qadam manfiy: satr oxiridan boshiga qarab o&#39;qiladi, ya&#39;ni teskarisiga aylanadi. Bu 3-vazifada kerak bo&#39;ladi.</p>
+<h2 id="f-satr-satr-ichiga-qiymat-joylaymiz">f-satr: satr ichiga qiymat joylaymiz</h2>
+<p>O&#39;tgan darsda matn bilan o&#39;zgaruvchini birga chiqarish uchun <code>print()</code> ichida ularni vergul bilan ajratgan edik: <code>print(&quot;Kelasi yil&quot;, yosh + 1, &quot;yoshga to&#39;lasiz.&quot;)</code>. Bu usul ishlaydi, lekin ikki kamchiligi bor: qo&#39;shtirnoq va vergullar ko&#39;payib ketadi, <code>print()</code> esa har bir vergul o&#39;rniga bo&#39;sh joy qo&#39;yadi. Shu sababli vergul bilan <code>Salom, Malika!</code> deb chiqarib bo&#39;lmaydi: <code>!</code> ismdan ajralib qoladi. Satrlarni <code>+</code> bilan ulasa bo&#39;ladi, lekin unda har bir sonni <code>str()</code> bilan satrga aylantirish kerak.</p>
+<p><strong>f-satr</strong> buni osonlashtiradi. Ochuvchi qo&#39;shtirnoq oldiga <code>f</code> harfi yoziladi, satr ichida esa jingalak qavslar — <code>{</code> va <code>}</code> — orasiga o&#39;zgaruvchining nomi qo&#39;yiladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>fsatr.py</code></p><pre><code class="language-python">ism = &quot;Malika&quot;
+yosh = 16
+print(f&quot;Salom, {ism}!&quot;)
+print(f&quot;Kelasi yil: {yosh + 1}&quot;)
+print(f&quot;{ism} {yosh} yoshda.&quot;)
+print(f&quot;Ism uzunligi: {len(ism)}&quot;)
+print(f&quot;Birinchi harfi: {ism[0]}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python fsatr.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Salom, Malika!
+Kelasi yil: 17
+Malika 16 yoshda.
+Ism uzunligi: 6
+Birinchi harfi: M
+</samp></pre></div>
+<p>Python jingalak qavs ichidagini hisoblab, natijasini satrning o&#39;sha joyiga qo&#39;yadi. Qavsdan tashqaridagi hamma narsa — bo&#39;sh joy ham, <code>!</code> ham — qanday yozilgan bo&#39;lsa, shunday qoladi.</p>
+<ul>
+<li>Qavs ichida faqat nom emas, ifoda ham turishi mumkin: <code>{yosh + 1}</code>, <code>{len(ism)}</code>, <code>{ism[0]}</code>.</li>
+<li><code>yosh</code> — son, lekin <code>str()</code> kerak bo&#39;lmadi: f-satr qiymatni satrga o&#39;zi aylantiradi.</li>
+<li>Natija — oddiy satr. Uni o&#39;zgaruvchiga yozib olish ham mumkin: <code>xabar = f&quot;Salom, {ism}!&quot;</code>.</li>
+<li>Ifoda uzun bo&#39;lsa, uni avval o&#39;zgaruvchiga yozib oling, jingalak qavs ichiga esa shu nomni qo&#39;ying: kodni o&#39;qish oson bo&#39;ladi.</li>
+<li>Jingalak qavs ichida qo&#39;shtirnoq yozmang: <code>f&quot;Uzunligi: {len(&quot;olma&quot;)}&quot;</code> Python 3.12 dan boshlab ishlaydi, undan oldingi versiyalarda esa <code>SyntaxError</code> beradi. Bunday qiymatni ham avval o&#39;zgaruvchiga yozib oling.</li>
+</ul>
+<p>Jingalak qavs ichida qiymat qanday ko&#39;rinishda chiqishini ham ko&#39;rsatish mumkin. Buning uchun ifodadan keyin ikki nuqta qo&#39;yib, ko&#39;rsatma yoziladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xonalar.py</code></p><pre><code class="language-python">ortacha = (5 + 4 + 5) / 3
+print(ortacha)
+print(f&quot;O&#39;rtacha baho: {ortacha:.2f}&quot;)
+print(f&quot;O&#39;rtacha baho: {ortacha:.1f}&quot;)
+
+jami = 12000 * 2.5
+print(f&quot;Jami: {jami} so&#39;m&quot;)
+print(f&quot;Jami: {jami:.0f} so&#39;m&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xonalar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>4.666666666666667
+O&#39;rtacha baho: 4.67
+O&#39;rtacha baho: 4.7
+Jami: 30000.0 so&#39;m
+Jami: 30000 so&#39;m
+</samp></pre></div>
+<p><code>:.2f</code> — «nuqtadan keyin ikki xona qoldir» degani; <code>:.1f</code> — bitta xona, <code>:.0f</code> — kasr qismisiz. Son yaxlitlanadi: <code>4.666…</code> dan <code>4.67</code> chiqdi. O&#39;tgan darsdagi <code>30000.0</code> ham shu yo&#39;l bilan <code>30000</code> ga aylanadi. <code>ortacha</code> ning o&#39;zi o&#39;zgarmaydi: faqat ekranga chiqadigan ko&#39;rinishi o&#39;zgaradi. (Bu yerdagi <code>f</code> satr oldidagi <code>f</code> emas: u «kasr son ko&#39;rinishida» degani.)</p>
+<p>Eski kodlarda <code>&quot;Salom, {}!&quot;.format(ism)</code> yoki <code>&quot;Salom, %s!&quot; % ism</code> degan yozuvlarni uchratishingiz mumkin. Ular ham shu ishni qiladi; bugun esa odatda f-satr ishlatiladi.</p>
+<h2 id="metodlar-satrning-o-39-z-funksiyalari">Metodlar: satrning o&#39;z funksiyalari</h2>
+<p>Satr bilan ko&#39;p qilinadigan ishlar uchun tayyor funksiyalar bor. Ular satrdan keyin nuqta qo&#39;yib chaqiriladi, ya&#39;ni ishga solinadi: <code>gap.upper()</code>. Bunday funksiya <strong>metod</strong> deyiladi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>metodlar.py</code></p><pre><code class="language-python">gap = &quot;Bugun havo juda yaxshi&quot;
+print(gap.upper())
+print(gap.lower())
+print(gap.replace(&quot;yaxshi&quot;, &quot;sovuq&quot;))
+print(gap.count(&quot;a&quot;))
+print(gap)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python metodlar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>BUGUN HAVO JUDA YAXSHI
+bugun havo juda yaxshi
+Bugun havo juda sovuq
+3
+Bugun havo juda yaxshi
+</samp></pre></div>
+<ul>
+<li><code>gap.upper()</code> — «<code>gap</code> satrining <code>upper</code> metodini chaqir». Qavs shart: metod ham funksiya.</li>
+<li>Ba&#39;zi metodlarga qavs ichida qiymat beriladi: <code>gap.count(&quot;a&quot;)</code> — «<code>a</code> necha marta uchraydi?», <code>gap.replace(&quot;yaxshi&quot;, &quot;sovuq&quot;)</code> — «<code>yaxshi</code> ni <code>sovuq</code> ga almashtir».</li>
+<li>Oxirgi qatorga qarang: <code>gap</code> o&#39;zgarmagan. Metod asl satrga tegmaydi, yangi qiymat qaytaradi. Bu haqda quyida alohida gaplashamiz.</li>
+</ul>
+<p>Eng ko&#39;p kerak bo&#39;ladigan metodlar:</p>
+<ul>
+<li><code>.upper()</code> — hamma harfni katta qiladi: <code>&quot;salom&quot;.upper()</code> → <code>&quot;SALOM&quot;</code>.</li>
+<li><code>.lower()</code> — hamma harfni kichik qiladi: <code>&quot;SALOM&quot;.lower()</code> → <code>&quot;salom&quot;</code>.</li>
+<li><code>.capitalize()</code> — birinchi harfni katta, qolganlarini kichik qiladi: <code>&quot;mALIKA&quot;.capitalize()</code> → <code>&quot;Malika&quot;</code>.</li>
+<li><code>.strip()</code> — boshidagi va oxiridagi bo&#39;sh joylarni olib tashlaydi: <code>&quot;  salom &quot;.strip()</code> → <code>&quot;salom&quot;</code>.</li>
+<li><code>.replace(a, b)</code> — har bir <code>a</code> ni <code>b</code> ga almashtiradi: <code>&quot;01-09-1991&quot;.replace(&quot;-&quot;, &quot;.&quot;)</code> → <code>&quot;01.09.1991&quot;</code>.</li>
+<li><code>.count(a)</code> — <code>a</code> necha marta uchrashini sanaydi: <code>&quot;banan&quot;.count(&quot;a&quot;)</code> → <code>2</code>.</li>
+<li><code>.find(a)</code> — <code>a</code> boshlanadigan indeksni topadi, topilmasa <code>-1</code> beradi: <code>&quot;Toshkent&quot;.find(&quot;kent&quot;)</code> → <code>4</code>.</li>
+<li><code>.isdigit()</code> — satr faqat raqamlardan iboratmi-yo&#39;qmi, shuni aytadi: <code>&quot;16&quot;.isdigit()</code> → <code>True</code>.</li>
+<li><code>.split()</code> — satrni so&#39;zlarga ajratadi: <code>&quot;olma anor&quot;.split()</code> → <code>[&#39;olma&#39;, &#39;anor&#39;]</code> (bu — ro&#39;yxat; u haqda quyida).</li>
+</ul>
+<p>Ulardan bir nechtasini amalda ko&#39;ramiz.</p>
+<h3 id="javobni-tozalash-strip-va-capitalize">Javobni tozalash: strip() va capitalize()</h3>
+<p>Foydalanuvchi yozgan javob kamdan-kam hollarda «toza» bo&#39;ladi: boshida yoki oxirida ortiqcha bo&#39;sh joy qoladi, harflar katta-kichik aralash yoziladi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>tozalash.py</code></p><pre><code class="language-python">ism = &quot;  mALIKA &quot;
+toza = ism.strip()
+toza = toza.capitalize()
+print(toza)
+print(f&quot;[{ism}]&quot;)
+print(f&quot;[{toza}]&quot;)
+print(ism.strip().capitalize())
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python tozalash.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Malika
+[  mALIKA ]
+[Malika]
+Malika
+</samp></pre></div>
+<ul>
+<li><code>.strip()</code> satrning boshidagi va oxiridagi bo&#39;sh joylarni olib tashlaydi: <code>&quot;mALIKA&quot;</code>. Satr o&#39;rtasidagi bo&#39;sh joylarga tegmaydi.</li>
+<li><code>.capitalize()</code> birinchi harfni katta, qolganlarini kichik qiladi: <code>&quot;Malika&quot;</code>.</li>
+<li>Bo&#39;sh joylar ko&#39;rinishi uchun eski va yangi satrni <code>[</code> va <code>]</code> orasida ham chiqardik: bu yerda ular — oddiy simvollar.</li>
+<li>Oxirgi qatorda ikki metod ketma-ket chaqirilgan: <code>ism.strip().capitalize()</code>. Python chapdan o&#39;ngga yuradi: avval <code>ism.strip()</code> yangi satr beradi, keyin shu yangi satrning <code>.capitalize()</code> metodi chaqiriladi.</li>
+</ul>
+<h3 id="qidirish-in-va-find">Qidirish: in va find()</h3>
+<p>Satrda biror so&#39;z bor-yo&#39;qligini <code>in</code> aytadi, qayerda turganini esa — <code>.find()</code>:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>qidirish.py</code></p><pre><code class="language-python">gap = &quot;Bugun havo juda yaxshi&quot;
+print(&quot;havo&quot; in gap)
+print(&quot;Havo&quot; in gap)
+print(&quot;havo&quot; in gap.lower())
+print(gap.find(&quot;yaxshi&quot;))
+print(gap.find(&quot;yomon&quot;))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python qidirish.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>True
+False
+True
+16
+-1
+</samp></pre></div>
+<ul>
+<li><code>in</code> — metod emas, amal: <code>+</code> kabi ikki qiymat orasiga yoziladi. <code>&quot;havo&quot; in gap</code> — «<code>gap</code> ichida <code>havo</code> bormi?» degan savol. Javobi — mantiqiy qiymat: <code>True</code> yoki <code>False</code>.</li>
+<li>Python uchun katta va kichik harf — boshqa-boshqa simvollar, shuning uchun <code>&quot;Havo&quot;</code> topilmadi. Harflarning katta-kichikligi ahamiyatsiz bo&#39;lsa, qidirishdan oldin satrni <code>.lower()</code> bilan kichik harflarga o&#39;tkazing. Saytdagi qidiruv «toshkent» deb yozsangiz ham, «Toshkent» deb yozsangiz ham bir xil natija berishi uchun shunday qilinadi.</li>
+<li><code>.find()</code> topilgan joyning indeksini aytadi: <code>yaxshi</code> so&#39;zi 16-indeksdan boshlanadi. Topilmasa, <code>-1</code> qaytaradi.</li>
+</ul>
+<h3 id="tekshirish-isdigit">Tekshirish: isdigit()</h3>
+<p>O&#39;tgan darsda ko&#39;rdik: foydalanuvchi son o&#39;rniga so&#39;z yozsa, <code>int()</code> dasturni xato bilan to&#39;xtatadi. <code>.isdigit()</code> metodi satr faqat raqamlardan iboratmi-yo&#39;qmi, shuni aytadi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>raqammi.py</code></p><pre><code class="language-python">print(&quot;16&quot;.isdigit())
+print(&quot;o&#39;n olti&quot;.isdigit())
+print(&quot;3.5&quot;.isdigit())
+print(&quot;-5&quot;.isdigit())
+print(&quot; 16&quot;.isdigit())
+print(&quot; 16&quot;.strip().isdigit())
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python raqammi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>True
+False
+False
+False
+False
+True
+</samp></pre></div>
+<p>Satr bo&#39;sh bo&#39;lmasa va unda <code>0</code> dan <code>9</code> gacha bo&#39;lgan raqamlardan boshqa hech narsa bo&#39;lmasa, javob — <code>True</code>: bunday satrni <code>int()</code> ga bemalol berish mumkin. Nuqta, minus va bo&#39;sh joy raqam emas, shuning uchun <code>&quot;3.5&quot;</code>, <code>&quot;-5&quot;</code> va <code>&quot; 16&quot;</code> uchun javob — <code>False</code>. (<code>int(&quot;-5&quot;)</code> aslida ishlaydi: <code>.isdigit()</code> <code>int()</code> dan qattiqqo&#39;lroq.) Bo&#39;sh satr uchun ham javob — <code>False</code>. Ortiqcha bo&#39;sh joydan <code>.strip()</code> qutqaradi.</p>
+<p>Javob <code>False</code> bo&#39;lganda dastur nima qilishi kerakligini — masalan, foydalanuvchini ogohlantirishini — keyingi darsda, shartlar bilan o&#39;rganamiz.</p>
+<h3 id="so-39-zlarga-ajratish-split">So&#39;zlarga ajratish: split()</h3>
+<p>Gapni so&#39;zlarga <code>.split()</code> metodi ajratadi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>sozlar.py</code></p><pre><code class="language-python">gap = &quot;Bugun havo juda yaxshi&quot;
+sozlar = gap.split()
+print(sozlar)
+print(len(sozlar))
+print(sozlar[0])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python sozlar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[&#39;Bugun&#39;, &#39;havo&#39;, &#39;juda&#39;, &#39;yaxshi&#39;]
+4
+Bugun
+</samp></pre></div>
+<p><code>.split()</code> satrni bo&#39;sh joy uchragan yerlaridan bo&#39;laklarga ajratadi. Natija — satr emas, <strong>ro&#39;yxat</strong>: kvadrat qavs ichida, vergul bilan ajratilgan to&#39;rtta satr. Ro&#39;yxatni 7-darsda batafsil o&#39;rganamiz; hozircha uch narsani bilib qo&#39;ying:</p>
+<ul>
+<li><code>len()</code> ro&#39;yxatda nechta qiymat borligini aytadi: gapda 4 ta so&#39;z bor.</li>
+<li>Indeks ro&#39;yxatda ham ishlaydi: <code>sozlar[0]</code> — birinchi so&#39;z.</li>
+<li>Python ro&#39;yxat ichidagi satrlarni odatda apostrof ichida ko&#39;rsatadi: <code>&#39;Bugun&#39;</code>. Satrning o&#39;zida apostrof bo&#39;lsa — qo&#39;shtirnoq ichida: <code>&quot;o&#39;zbek&quot;</code>. Bular — o&#39;sha satrlar: dars boshida ko&#39;rganimizdek, apostrof bilan qo&#39;shtirnoqning farqi yo&#39;q.</li>
+</ul>
+<p>Matnni so&#39;zlarga ajratish — matn bilan ishlaydigan ko&#39;p dasturlarning birinchi qadami. Kurs oxiridagi loyihada butun bir matnni so&#39;zlarga ajratib, qaysi so&#39;z necha marta uchrashini sanaymiz.</p>
+<h2 id="satr-o-39-zgarmaydi">Satr o&#39;zgarmaydi</h2>
+<p>Yuqoridagi metodlarning birortasi ham asl satrni o&#39;zgartirmadi: har biri yangi qiymat qaytardi. Bu tasodif emas. Python&#39;da <strong>yaratilgan satrni o&#39;zgartirib bo&#39;lmaydi</strong>. «O&#39;zgartirish» degani — yangi satr yasab, uni o&#39;sha nomga qayta yozish:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>ozgarmaydi.py</code></p><pre><code class="language-python">ism = &quot;malika&quot;
+ism.upper()
+print(ism)
+ism = ism.upper()
+print(ism)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python ozgarmaydi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>malika
+MALIKA
+</samp></pre></div>
+<p>Ikkinchi qatordagi <code>ism.upper()</code> yangi satr — <code>&quot;MALIKA&quot;</code> — yasadi, lekin biz uni hech qayerga yozib olmadik, u yo&#39;qoldi. To&#39;rtinchi qatordagi <code>ism = ism.upper()</code> esa natijani o&#39;sha nomga qayta yozadi — xuddi o&#39;tgan darsdagi <code>yosh = yosh + 1</code> kabi.</p>
+<p>O&#39;tgan darsda «o&#39;zgaruvchining qiymatini almashtirish mumkin» degan edik — bu hali ham to&#39;g&#39;ri. Nomga yangi satr yozish mumkin; satrning o&#39;zini esa o&#39;zgartirib bo&#39;lmaydi. Shu sababli satrning bitta simvolini ham almashtirib bo&#39;lmaydi: buni xatolar bo&#39;limida ko&#39;ramiz.</p>
+<h2 id="ko-39-p-uchraydigan-xatolar">Ko&#39;p uchraydigan xatolar</h2>
+<p><strong>1. Satr apostrof bilan boshlangan, ichida esa apostrof bor.</strong> Dars boshida ko&#39;rdik: <code>SyntaxError: unterminated string literal</code>. Satrni qo&#39;shtirnoq ichida yozing: <code>&quot;O&#39;zbekiston&quot;</code>. Yopuvchi qo&#39;shtirnoq unutilganda ham shu xabar chiqadi.</p>
+<p><strong>2. Qo&#39;shtirnoq «egri» bo&#39;lib qolgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_qoshtirnoq.py</code></p><pre><code class="language-python">print(“Salom”)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_qoshtirnoq.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>  File &quot;/home/ali/darslar/xato_qoshtirnoq.py&quot;, line 1
+    print(“Salom”)
+          ^
+SyntaxError: invalid character &#39;“&#39; (U+201C)
+</samp></pre></div>
+<p>Diqqat bilan qarang: bu yerdagi <code>“</code> va <code>”</code> — klaviaturadagi to&#39;g&#39;ri qo&#39;shtirnoq (<code>&quot;</code>) emas, kitob va gazetalarda ishlatiladigan «egri» qo&#39;shtirnoqlar. Ularni ba&#39;zi telefon klaviaturalari va matn muharrirlari (masalan, Word) o&#39;zi qo&#39;yib yuboradi; kod hujjatdan yoki chatdan ko&#39;chirilganda ham shunday bo&#39;lib qolishi mumkin. Python ularni tanimaydi: <code>invalid character</code> — «yaroqsiz simvol». Qo&#39;shtirnoqlarni o&#39;chirib, klaviaturadan qayta yozing. Telefon yana egri qo&#39;shtirnoq qo&#39;yaversa, klaviatura sozlamalaridan buni o&#39;chirib qo&#39;ying (iPhone&#39;da bu sozlama «Smart Punctuation» deb ataladi).</p>
+<p>Apostrofning ham shunday «egizak»lari bor: <code>‘</code>, <code>’</code> va <code>ʻ</code>. Satrni <code>‘</code> va <code>’</code> bilan o&#39;rab yozsangiz, yana o&#39;sha <code>invalid character</code> xatosi chiqadi. Satr ichida esa bularning hech biri xato bermaydi, lekin Python uchun ular — boshqa-boshqa simvollar:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>apostroflar.py</code></p><pre><code class="language-python">a = &quot;O&#39;zbekiston&quot;
+b = &quot;O‘zbekiston&quot;
+print(a == b)
+print(b.replace(&quot;‘&quot;, &quot;&#39;&quot;) == a)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python apostroflar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>False
+True
+</samp></pre></div>
+<p><code>==</code> ikki qiymat tengmi-yo&#39;qmi, shuni tekshiradi; u bilan keyingi darsda batafsil tanishamiz. Ko&#39;zga bir xil ko&#39;ringan ikki so&#39;z teng chiqmadi, chunki ulardagi apostroflar har xil. Internetdan olingan o&#39;zbekcha matnlarda bu ko&#39;p uchraydi. <code>.replace()</code> bilan hammasini bitta ko&#39;rinishga keltirish mumkin.</p>
+<p><strong>3. Indeks satr chegarasidan chiqib ketgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_indeks.py</code></p><pre><code class="language-python">shahar = &quot;Toshkent&quot;
+print(len(shahar))
+print(shahar[8])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_indeks.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>8
+Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_indeks.py&quot;, line 3, in &lt;module&gt;
+    print(shahar[8])
+          ~~~~~~^^^
+IndexError: string index out of range
+</samp></pre></div>
+<p><code>IndexError</code> — indeks xatosi: <code>string index out of range</code> — «indeks satr chegarasidan tashqarida». Satrda 8 ta simvol bor, lekin sanoq 0 dan boshlangani uchun oxirgi indeks — 7. Oxirgi simvol kerak bo&#39;lsa, <code>shahar[-1]</code> deb yozing.</p>
+<p>Bu safar birinchi <code>print()</code> ishladi: ekranga <code>8</code> chiqdi. <code>SyntaxError</code> dan farqli ravishda, bunday xato dastur ishlab turgan paytda, aynan o&#39;sha qatorga yetganda chiqadi.</p>
+<p>Kesim esa chegaradan chiqsa ham xato bermaydi: <code>shahar[4:100]</code> — o&#39;sha <code>kent</code>.</p>
+<p><strong>4. Satrning bitta simvolini almashtirishga urinish.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_almashtirish.py</code></p><pre><code class="language-python">soz = &quot;salom&quot;
+soz[0] = &quot;S&quot;
+print(soz)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_almashtirish.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_almashtirish.py&quot;, line 2, in &lt;module&gt;
+    soz[0] = &quot;S&quot;
+    ~~~^^^
+TypeError: &#39;str&#39; object does not support item assignment
+</samp></pre></div>
+<p><code>&#39;str&#39; object does not support item assignment</code> — «<code>str</code> ning bo&#39;lagiga qiymat berib bo&#39;lmaydi»: satr o&#39;zgarmaydi. Yangi satr yasang: <code>soz = &quot;S&quot; + soz[1:]</code>, bu holatda esa <code>soz = soz.capitalize()</code> ham bo&#39;ladi.</p>
+<p><strong>5. Metodning natijasi yozib olinmagan yoki qavsi unutilgan.</strong> Yuqorida ko&#39;rdik: <code>ism.upper()</code> ning o&#39;zi <code>ism</code> ni o&#39;zgartirmaydi, <code>ism = ism.upper()</code> deb yozish kerak. Shunga o&#39;xshash yana bir xato — metoddan keyingi qavsni unutish:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_qavs.py</code></p><pre><code class="language-python">ism = &quot;malika&quot;
+print(ism.upper)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_qavs.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(sizda boshqacha chiqadi)</span>:</p><pre class="v3-ex-out"><samp>&lt;built-in method upper of str object at 0x7f5e0dd94de0&gt;
+</samp></pre></div>
+<p>Xato xabari yo&#39;q, lekin kutilgan natija ham yo&#39;q: Python metodni chaqirmadi, uning o&#39;zi haqida ma&#39;lumot chiqardi (oxiridagi son — xotiradagi manzil; sizda boshqacha bo&#39;ladi). Qavs — «chaqir» degan buyruq: <code>ism.upper()</code>.</p>
+<p><strong>6. <code>f</code> harfi unutilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_f.py</code></p><pre><code class="language-python">ism = &quot;Malika&quot;
+print(&quot;Salom, {ism}!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_f.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Salom, {ism}!
+</samp></pre></div>
+<p>Xato xabari yo&#39;q, lekin jingalak qavslar o&#39;z holicha chiqdi: <code>f</code> bo&#39;lmasa, bu — oddiy satr. Ochuvchi qo&#39;shtirnoq oldiga <code>f</code> qo&#39;ying.</p>
+<p><strong>7. <code>.title()</code> o&#39;zbekcha so&#39;zlarni buzadi.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_title.py</code></p><pre><code class="language-python">print(&quot;ra&#39;no karimova&quot;.title())
+print(&quot;o&#39;zbekiston&quot;.title())
+print(&quot;o&#39;zbekiston&quot;.capitalize())
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_title.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Ra&#39;No Karimova
+O&#39;Zbekiston
+O&#39;zbekiston
+</samp></pre></div>
+<p><code>.title()</code> har bir so&#39;zning birinchi harfini katta qiladi va ism-familiya uchun juda qulay ko&#39;rinadi. Lekin u apostrofdan keyingi harfni ham yangi so&#39;zning boshi deb hisoblaydi: <code>Ra&#39;No</code>, <code>O&#39;Zbekiston</code>. O&#39;zbekcha matnda <code>.capitalize()</code> ishlating. Ism ham, familiya ham katta harf bilan boshlanishi kerak bo&#39;lsa, ularni alohida so&#39;rab, har birini alohida tozalang.</p>
+<h2 id="yangi-so-39-zlar">Yangi so&#39;zlar</h2>
+<ul>
+<li><strong>Simvol</strong> (character) — satrning eng kichik bo&#39;lagi: bitta harf, raqam, bo&#39;sh joy va hokazo.</li>
+<li><strong>Indeks</strong> (index) — simvolning satrdagi tartib raqami; 0 dan boshlanadi.</li>
+<li><strong>Kesim</strong> (slice) — satrning bir bo&#39;lagi: <code>shahar[0:4]</code>.</li>
+<li><strong>f-satr</strong> (f-string) — ichiga qiymatlar joylanadigan satr: <code>f&quot;Salom, {ism}!&quot;</code>.</li>
+<li><strong>Metod</strong> (method) — qiymatdan keyin nuqta qo&#39;yib chaqiriladigan funksiya: <code>ism.upper()</code>.</li>
+<li><strong>Bo&#39;sh satr</strong> (empty string) — ichida bitta ham simvol yo&#39;q satr: <code>&quot;&quot;</code>.</li>
+<li><strong>Ro&#39;yxat</strong> (list) — tartib bilan turgan bir nechta qiymat: <code>[&#39;olma&#39;, &#39;anor&#39;]</code>. 7-darsda batafsil o&#39;rganamiz.</li>
+</ul>
+<h2 id="xulosa">Xulosa</h2>
+<ul>
+<li>Satr qo&#39;shtirnoq yoki apostrof ichida yoziladi. O&#39;zbekcha matnda apostrof ko&#39;p uchragani uchun qo&#39;shtirnoq ishlatamiz. <code>\n</code> — yangi qator, <code>\&quot;</code> — satr ichidagi qo&#39;shtirnoq.</li>
+<li><code>len()</code> satrning uzunligini beradi. Indeks 0 dan boshlanadi: <code>s[0]</code> — birinchi simvol, <code>s[-1]</code> — oxirgisi.</li>
+<li>Kesim satrning bir bo&#39;lagini oladi: <code>s[0:4]</code>. Ikkinchi indeksdagi simvol kesimga kirmaydi.</li>
+<li>f-satr qiymatlarni satr ichiga joylaydi: <code>f&quot;Salom, {ism}!&quot;</code>. <code>{son:.2f}</code> nuqtadan keyin ikki xona qoldiradi.</li>
+<li>Metodlar — <code>.upper()</code>, <code>.lower()</code>, <code>.capitalize()</code>, <code>.strip()</code>, <code>.replace()</code>, <code>.count()</code>, <code>.find()</code>, <code>.isdigit()</code>, <code>.split()</code> — satrni o&#39;zgartirmaydi, yangi qiymat qaytaradi. Natijani nomga yozib oling.</li>
+</ul>
+<h2 id="vazifalar">Vazifalar</h2>
+<p>Avval o&#39;zingiz yechib ko&#39;ring. Qiynalsangiz, maslahatni oching. Yechimni esa eng oxirida, o&#39;z javobingiz bilan solishtirish uchun oching.</p>
+<h3 id="1-vazifa-to-39-g-39-ri-salomlashish">1-vazifa. To&#39;g&#39;ri salomlashish</h3>
+<p>Dastur foydalanuvchidan ismini so&#39;rasin va u bilan salomlashsin. Foydalanuvchi ismini qanday yozmasin — ortiqcha bo&#39;sh joy bilan, katta-kichik harflarni aralashtirib — salom to&#39;g&#39;ri chiqsin:</p>
+<pre><code class="language-text">Ismingiz nima?   sARDOR
+Salom, Sardor!
+</code></pre>
+<details>
+<summary>Maslahat</summary><p><code>input()</code> qaytargan satrni <code>.strip()</code> bilan tozalang va <code>.capitalize()</code> bilan to&#39;g&#39;ri ko&#39;rinishga keltiring. Salomni f-satr bilan yasang.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>salomlashish.py</code></p><pre><code class="language-python">ism = input(&quot;Ismingiz nima? &quot;)
+ism = ism.strip().capitalize()
+print(f&quot;Salom, {ism}!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python salomlashish.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Ismingiz nima? <kbd>  sARDOR</kbd>
+Salom, Sardor!
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> <code>input()</code> foydalanuvchi yozganini qanday bo&#39;lsa, shunday qaytaradi: <code>&quot;  sARDOR&quot;</code>. <code>.strip()</code> boshidagi bo&#39;sh joylarni olib tashlaydi, <code>.capitalize()</code> birinchi harfni katta, qolganlarini kichik qiladi. Natijani o&#39;sha <code>ism</code> nomiga qayta yozdik. f-satr esa <code>!</code> ni ismga yopishtirib chiqaradi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Metodlarni <code>input()</code> ning ketidan yozsa ham bo&#39;ladi: <code>ism = input(&quot;Ismingiz nima? &quot;).strip().capitalize()</code>.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>ism.strip().capitalize()</code> deb yozib, natijani <code>ism</code> ga qayta yozmaslik: salomda ism avvalgidek, tozalanmagan holda chiqadi. Yana bir xato — metodlarning o&#39;rnini almashtirish: <code>ism.capitalize().strip()</code> dan <code>sardor</code> chiqadi, chunki <code>.capitalize()</code> uchun birinchi simvol — bo&#39;sh joy.</p>
+</details><h3 id="2-vazifa-simvollarni-sanaymiz">2-vazifa. Simvollarni sanaymiz</h3>
+<p>Foydalanuvchi bitta gap kiritadi. Dastur unda bo&#39;sh joylarni hisobga olmaganda nechta simvol borligini va «a» harfi necha marta uchrashini chiqarsin. Katta «A» ham sanalsin:</p>
+<pre><code class="language-text">Gap: Ali Samarqandda yashaydi
+Simvollar: 22
+a harfi: 7
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Bo&#39;sh joylarni yo&#39;qotish uchun ularni bo&#39;sh satrga almashtiring: <code>.replace(&quot; &quot;, &quot;&quot;)</code>. Katta «A» ham sanalishi uchun sanashdan oldin gapni <code>.lower()</code> bilan kichik harflarga o&#39;tkazing.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>simvollar.py</code></p><pre><code class="language-python">gap = input(&quot;Gap: &quot;)
+zich = gap.replace(&quot; &quot;, &quot;&quot;)
+a_soni = gap.lower().count(&quot;a&quot;)
+print(f&quot;Simvollar: {len(zich)}&quot;)
+print(f&quot;a harfi: {a_soni}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python simvollar.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Gap: <kbd>Ali Samarqandda yashaydi</kbd>
+Simvollar: 22
+a harfi: 7
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> <code>gap.replace(&quot; &quot;, &quot;&quot;)</code> har bir bo&#39;sh joyni bo&#39;sh satrga almashtiradi, ya&#39;ni olib tashlaydi; hosil bo&#39;lgan satrning uzunligini <code>len()</code> o&#39;lchaydi. <code>gap.lower()</code> gapni kichik harflarga o&#39;tkazadi, shundan keyin <code>.count(&quot;a&quot;)</code> katta «A» ni ham sanaydi. Hisobni avval o&#39;zgaruvchilarga yozib oldik, shuning uchun jingalak qavslar ichida qisqa yozuvlar qoldi: <code>{len(zich)}</code> va <code>{a_soni}</code>.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Bo&#39;sh joylarni olib tashlamasdan, ularning sonini ayirsa ham bo&#39;ladi: <code>len(gap) - gap.count(&quot; &quot;)</code>.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>.lower()</code> yozilmasa (<code>gap.count(&quot;a&quot;)</code>), javob 6 chiqadi: «Ali» so&#39;zidagi katta «A» sanalmay qoladi.</p>
+</details><h3 id="3-vazifa-teskarisiga-ham-o-39-sha-so-39-z">3-vazifa. Teskarisiga ham o&#39;sha so&#39;z</h3>
+<p>«Kiyik», «non», «qiziq» so&#39;zlarini teskarisiga o&#39;qib ko&#39;ring: yana o&#39;sha so&#39;zning o&#39;zi chiqadi. Bunday so&#39;z <em>palindrom</em> deyiladi. Dastur foydalanuvchi kiritgan so&#39;zni teskarisiga aylantirib chiqarsin va so&#39;z palindrommi-yo&#39;qmi, shuni <code>True</code> yoki <code>False</code> deb aytsin. Katta-kichik harfning farqi bo&#39;lmasin: «Kiyik» ham palindrom.</p>
+<pre><code class="language-text">So&#39;z: Kiyik
+Teskarisi: kiyik
+True
+</code></pre>
+<details>
+<summary>Maslahat</summary><p><code>soz[::-1]</code> satrni teskarisiga aylantiradi. <code>==</code> ikki satr tengmi-yo&#39;qmi, shuni tekshiradi va <code>True</code> yoki <code>False</code> beradi. Katta harf xalaqit bermasligi uchun nima qilish kerakligini «Metodlar» bo&#39;limidan toping.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>palindrom.py</code></p><pre><code class="language-python">soz = input(&quot;So&#39;z: &quot;)
+soz = soz.strip().lower()
+teskari = soz[::-1]
+print(f&quot;Teskarisi: {teskari}&quot;)
+print(soz == teskari)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python palindrom.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>So&#39;z: <kbd>Kiyik</kbd>
+Teskarisi: kiyik
+True
+</samp></pre></div>
+<p>Palindrom bo&#39;lmagan so&#39;z bilan:</p>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python palindrom.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>So&#39;z: <kbd>olma</kbd>
+Teskarisi: amlo
+False
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> <code>.strip().lower()</code> so&#39;zni tozalaydi: <code>&quot;Kiyik&quot;</code> dan <code>&quot;kiyik&quot;</code> hosil bo&#39;ladi. <code>soz[::-1]</code> uni oxiridan boshiga qarab o&#39;qiydi. <code>soz == teskari</code> ikki satrni solishtiradi: ular bir xil bo&#39;lsa — <code>True</code>, aks holda — <code>False</code>.</p>
+<p><strong>Boshqa yo&#39;l.</strong> <code>teskari</code> o&#39;zgaruvchisisiz, bir qatorda: <code>print(soz == soz[::-1])</code>.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>.lower()</code> unutilsa, <code>Kiyik</code> uchun <code>False</code> chiqadi: teskarisi — <code>kiyiK</code>, Python uchun esa <code>K</code> va <code>k</code> — har xil simvollar. Yana bir xato — <code>==</code> o&#39;rniga <code>=</code> yozish: <code>=</code> qiymat beradi, <code>==</code> esa solishtiradi.</p>
+</details><h2 id="qo-39-shimcha-manbalar">Qo&#39;shimcha manbalar</h2>
+<ul>
+<li><a href="/lessons/python/variables-and-types/">2-dars: O&#39;zgaruvchilar va ma&#39;lumot turlari</a> (UZ) — satr turi, <code>input()</code> va turni o&#39;zgartirish.</li>
+<li><a href="https://docs.python.org/3/tutorial/introduction.html#tut-strings" target="_blank" rel="noopener">The Python Tutorial: «Text»</a> (EN; <a href="https://docs.python.org/ru/3/tutorial/introduction.html#tut-strings" target="_blank" rel="noopener">ruscha tarjimasi</a> — RU) — Python mualliflarining o&#39;z qo&#39;llanmasi: qo&#39;shtirnoqlar, indeks va kesim, shu darsdagi chiziqli rasm bilan. f-satr haqida — <a href="https://docs.python.org/3/tutorial/inputoutput.html#tut-f-strings" target="_blank" rel="noopener">«Formatted string literals»</a> bo&#39;limida (EN; <a href="https://docs.python.org/ru/3/tutorial/inputoutput.html#tut-f-strings" target="_blank" rel="noopener">ruscha tarjimasi</a> — RU).</li>
+<li><a href="https://docs.python.org/3/builtins/stdtypes.html#string-methods" target="_blank" rel="noopener">Python hujjatlari: «String Methods»</a> (EN) — satrning barcha metodlari; <code>.title()</code> ning apostrof bilan muammosi ham shu yerda yozilgan.</li>
+<li><a href="https://python.sariq.dev/ozgaruvchilar-va-malumot-turlari/05-string" target="_blank" rel="noopener">python.sariq.dev: «String (matn)»</a> (UZ) — shu mavzu boshqa muallif bayonida, video va qo&#39;shimcha mashqlar bilan: Anvar Narzullaevning «Dasturlash asoslari» ochiq kursidan. U yerda satrlar ko&#39;pincha apostrof ichida yozilgan — bu ham to&#39;g&#39;ri.</li>
+</ul>
+<p>Havolalar 2026-12-22 da tekshirilgan.</p>
+<p><strong>Keyingi dars:</strong> Shartlar: if, elif, else — dastur vaziyatga qarab o&#39;zi qaror qabul qiladi.</p>
+</div><p class="v3-muted v3-checked">Bu sahifadagi kod Python 3.15 bilan tekshirilgan: natijalar shu versiyadan olingan. Boshqa versiyada xato xabarlari biroz boshqacha yozilishi mumkin.</p>
+    <nav class="v3-pn" aria-label="Kursdagi darslar">
+      <a class="v3-pn-prev" href="/lessons/python/variables-and-types/" rel="prev"><small>← Oldingi</small><b>O&#39;zgaruvchilar va ma&#39;lumot turlari</b></a>
+      
+    </nav>
+  </div>
+  <aside class="v3-side" aria-labelledby="v3-syl-h">
+    <h2 class="label" id="v3-syl-h"><a href="/lessons/python/">Python asoslari</a> · 3 ta dars</h2>
+    <ol class="v3-syl">
+    <li><a class="v3-syl-row" href="/lessons/python/first-program/"><span class="v3-syl-n">1-dars</span><span class="v3-syl-t">Birinchi dastur</span><span class="v3-syl-d">1:04</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/variables-and-types/"><span class="v3-syl-n">2-dars</span><span class="v3-syl-t">O&#39;zgaruvchilar va ma&#39;lumot turlari</span><span class="v3-syl-d">1:10</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><span class="v3-syl-row" aria-current="page"><span class="v3-syl-n">3-dars</span><span class="v3-syl-t">Satrlar: matn bilan ishlash</span><span class="v3-syl-d">1:12</span><span class="v3-syl-x"></span></span></li>
+  </ol>
+  </aside>
+</div>
+<div class="v3-band"><section class="frame v3-band-in" aria-label="Yangi darslar va yangiliklarni kuzatib boring.">
+  <p>Yangi darslar va yangiliklarni kuzatib boring.</p>
+  <div class="v3-band-btns"><a class="btn btn-blue" href="https://t.me/nfactorialuz" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg> Telegram kanal</a></div>
+</section></div>
+</main>
+<footer class="frame v3-foot" data-tma-hide>
+  <div class="v3-foot-brand">
+    <span class="lockup"><svg class="nf-logo lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/><circle cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span>
+    <span class="v3-foot-tag">Ilm bilan o&#39;s!</span>
+    <ul class="v3-social" aria-label="Ijtimoiy tarmoqlar"><li><a href="https://t.me/nfactorialuz" target="_blank" rel="me noopener" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg></a></li></ul>
+  </div>
+  <nav class="v3-foot-col" aria-label="Kompaniya"><span class="label">Kompaniya</span><a href="/projects/">Loyihalar</a><a href="/about/">Biz haqimizda</a><a href="/contact/">Aloqa</a></nav>
+  <nav class="v3-foot-col" aria-label="Bilim"><span class="label">Bilim</span><a href="/lessons/">Darslar</a><a href="/blog/">Blog</a><a href="/podcast/">Podkast</a><a href="/news/">Yangiliklar</a></nav>
+  <div class="v3-foot-col" data-lang-switch><span class="label">Til</span><a href="/lessons/python/strings/" hreflang="uz" lang="uz" data-lang="uz" aria-current="true">O&#39;zbekcha</a></div>
+  <div class="v3-foot-bottom mono"><span>© 2026 nFactorial</span><a href="#top">Tepaga qaytish ↑</a></div>
+</footer>
+</body>
+</html>
