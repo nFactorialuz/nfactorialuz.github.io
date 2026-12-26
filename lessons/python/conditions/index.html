@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shartlar: if, elif, else — Python asoslari — nFactorial</title>
+<meta name="description" content="Python&#39;da shartlar: taqqoslash amallari, if, else va elif, blok va chekinish, and, or, not, foydalanuvchi javobini tekshirish — misollar, vazifalar va yechimlari bilan.">
+<link rel="canonical" href="https://nfactorial.uz/lessons/python/conditions/">
+<link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/python/conditions/">
+<link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/python/conditions/">
+<meta property="og:site_name" content="nFactorial">
+<meta property="og:title" content="Shartlar: if, elif, else — Python asoslari — nFactorial">
+<meta property="og:description" content="Python&#39;da shartlar: taqqoslash amallari, if, else va elif, blok va chekinish, and, or, not, foydalanuvchi javobini tekshirish — misollar, vazifalar va yechimlari bilan.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://nfactorial.uz/lessons/python/conditions/">
+<meta property="og:image" content="https://nfactorial.uz/assets/content/courses/python/lessons/04-conditions/python-4-dars-shartlar-if-elif-else.jpg">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBF9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121311">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Blog" href="/rss/blog.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Yangiliklar" href="/rss/news.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Podkast" href="/rss/podcast.xml">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('nf_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark')}catch(e){}})()</script>
+<link rel="preload" href="/assets/figtree-latin-wght-normal-D_ZTVpCC.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/main-225cqIb2.css">
+<script type="module" src="/assets/main-DpGkkwwa.js"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Shartlar: if, elif, else","description":"Python'da shartlar: taqqoslash amallari, if, else va elif, blok va chekinish, and, or, not, foydalanuvchi javobini tekshirish — misollar, vazifalar va yechimlari bilan.","thumbnailUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/04-conditions/python-4-dars-shartlar-if-elif-else.jpg","contentUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/04-conditions/python-4-dars-shartlar-if-elif-else.mp4","encodingFormat":"video/mp4","uploadDate":"2026-12-22","duration":"PT1M15S","url":"https://nfactorial.uz/lessons/python/conditions/","publisher":{"@type":"Organization","name":"nFactorial","url":"https://nfactorial.uz","logo":{"@type":"ImageObject","url":"https://nfactorial.uz/favicon.svg"}},"isAccessibleForFree":true,"inLanguage":"uz"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bosh sahifa","item":"https://nfactorial.uz/"},{"@type":"ListItem","position":2,"name":"Darslar","item":"https://nfactorial.uz/lessons/"},{"@type":"ListItem","position":3,"name":"Boshlang'ich","item":"https://nfactorial.uz/lessons/beginner/"},{"@type":"ListItem","position":4,"name":"Python asoslari","item":"https://nfactorial.uz/lessons/python/"},{"@type":"ListItem","position":5,"name":"Shartlar: if, elif, else","item":"https://nfactorial.uz/lessons/python/conditions/"}]}</script>
+
+</head>
+<body class="v3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="v3glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="v3barg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AB0FF" stop-opacity=".95"/><stop offset="1" stop-color="#1976D2" stop-opacity=".35"/></linearGradient><linearGradient id="v3wave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BD65E"/><stop offset="1" stop-color="#2E9E4F"/></linearGradient></defs></svg>
+<a class="v3-skip" href="#content">Asosiy kontentga o&#39;tish</a>
+<div class="v3-top"><header class="frame v3-head">
+  <a class="v3-logo" href="/" aria-label="nFactorial — Bosh sahifa"><span class="lockup"><svg class="nf-logo nf-logo--anim lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><mask id="nf-m-head" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="60"><path class="nf-logo-mask" d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3V12L44.6 15.5V33.3" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#nf-m-head)"><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/></g><circle class="nf-logo-dot" cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span></a>
+  <nav id="site-nav" class="v3-nav hidden" aria-label="Menyu">
+    <a class="v3-nav-link" href="/projects/">Loyihalar</a><a class="v3-nav-link" href="/lessons/" aria-current="page">Darslar</a><a class="v3-nav-link" href="/blog/">Blog</a><a class="v3-nav-link" href="/podcast/">Podkast</a><a class="v3-nav-link" href="/about/">Biz haqimizda</a>
+    <div class="v3-nav-extra">
+      <a class="btn" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="v3-langs mono" data-lang-switch><a href="/lessons/python/conditions/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    </div>
+  </nav>
+  <div class="v3-tools">
+    <button type="button" class="v3-icon-btn" data-theme-toggle aria-label="Tungi/kunduzgi rejim"><span class="v3-ico-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg></span><span class="v3-ico-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span></button>
+    <div class="v3-langs v3-langs--head mono" data-lang-switch><a href="/lessons/python/conditions/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    <a class="btn v3-head-cta" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button type="button" class="v3-icon-btn v3-menu-btn" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menyu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header></div>
+<div id="lang-banner" class="v3-banner" hidden>
+  <span>Bu sahifa siz tanlagan tilda ham mavjud.</span>
+  <a href="#" data-banner-link class="u">O&#39;tish</a>
+  <button type="button" data-banner-dismiss class="v3-banner-x" aria-label="Yopish">✕</button>
+</div>
+<main id="content">
+<div class="v3-paper"><header class="frame v3-ph">
+  <div class="v3-ph-text">
+    <nav class="v3-crumbs" aria-label="Sahifa yo&#39;li"><ol><li><a href="/">Bosh sahifa</a></li><li><a href="/lessons/">Darslar</a></li><li><a href="/lessons/beginner/">Boshlang&#39;ich</a></li><li><a href="/lessons/python/">Python asoslari</a></li><li aria-current="page">Shartlar: if, elif, else</li></ol></nav>
+    <p class="label v3-ph-label"><span>4-dars · 1:15</span><span class="v3-lvl v3-lv1"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" class="v3-bars"><rect x="0.5" y="8" width="3" height="3.5" rx=".6" fill="currentColor" fill-opacity="1"/><rect x="4.5" y="4.5" width="3" height="7" rx=".6" fill="currentColor" fill-opacity="0.25"/><rect x="8.5" y="1" width="3" height="10.5" rx=".6" fill="currentColor" fill-opacity="0.25"/></svg>Boshlang&#39;ich</span></p>
+    <h1 class="v3-ph-h1">Shartlar: if, elif, else</h1>
+    
+    
+  </div>
+  
+</header></div>
+<div class="frame v3-article">
+  <div class="v3-main">
+    <figure class="v3-player">
+  <video controls preload="none" playsinline width="1920" height="1080" poster="/assets/content/courses/python/lessons/04-conditions/python-4-dars-shartlar-if-elif-else.jpg" aria-label="Shartlar: if, elif, else">
+    <source src="/assets/content/courses/python/lessons/04-conditions/python-4-dars-shartlar-if-elif-else.mp4" type="video/mp4">
+    <a href="/assets/content/courses/python/lessons/04-conditions/python-4-dars-shartlar-if-elif-else.mp4">Videoni ochish</a>
+  </video>
+</figure>
+    <div class="v3-prose"><p>O&#39;tgan darsda satrlar bilan ishladik va yo&#39;l-yo&#39;lakay <code>True</code> hamda <code>False</code> javoblarini ko&#39;rdik: <code>&quot;havo&quot; in gap</code>, <code>&quot;16&quot;.isdigit()</code>, <code>a == b</code>. Lekin dasturlarimiz hali ham bitta yo&#39;ldan yuradi: birinchi qatordan oxirgisigacha hamma buyruq har safar bajariladi. Bu darsda dasturni tanlashga o&#39;rgatamiz: shart bajarilsa — bir ishni, bajarilmasa — boshqa ishni qiladi. Dars oxirida dasturingiz to&#39;plangan ballga qarab baho qo&#39;yadi; foydalanuvchi son o&#39;rniga so&#39;z yozib yuborsa esa, xato bilan to&#39;xtab qolmasdan, uni ogohlantiradi.</p>
+<p>Atrofimizdagi dasturlarning deyarli hammasi shunday qarorlar ustiga qurilgan. Bankomat PIN-kod to&#39;g&#39;ri bo&#39;lsagina pul beradi. Internet-do&#39;kon xarid ma&#39;lum summadan oshsa, yetkazib berish uchun pul olmaydi. Telefon quvvati 20 foizdan pastga tushsa, ogohlantiradi. Bularning har birida bitta savol bor, javobi esa — «ha» yoki «yo&#39;q».</p>
+<p>Odatdagidek, har bir misol — alohida fayl. Uni o&#39;zingiz yozib, ishga tushirib ko&#39;ring. Python&#39;ni o&#39;rnatish va faylni ishga tushirish tartibi kurs sahifasidagi <a href="/lessons/python/#boshlashdan-oldin">«Boshlashdan oldin»</a> bo&#39;limida yozilgan.</p>
+<h2 id="taqqoslash-javobi-true-yoki-false-bo-39-lgan-savol">Taqqoslash: javobi True yoki False bo&#39;lgan savol</h2>
+<p>Qaror savoldan boshlanadi: «yosh 18 dan kattami?», «parol to&#39;g&#39;rimi?», «pul yetadimi?». Python&#39;da bunday savol <strong>taqqoslash amallari</strong> (comparison operators) bilan yoziladi. Asosiylari oltita:</p>
+<ul>
+<li><code>==</code> — tengmi?</li>
+<li><code>!=</code> — teng emasmi?</li>
+<li><code>&lt;</code> — kichikmi?</li>
+<li><code>&gt;</code> — kattami?</li>
+<li><code>&lt;=</code> — kichik yoki tengmi?</li>
+<li><code>&gt;=</code> — katta yoki tengmi?</li>
+</ul>
+<p>Javob — 2-darsdan tanish mantiqiy qiymat (<code>bool</code>): <code>True</code> («rost», ya&#39;ni «ha») yoki <code>False</code> («yolg&#39;on», ya&#39;ni «yo&#39;q»).</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>taqqoslash.py</code></p><pre><code class="language-python">yosh = 16
+print(yosh == 16)
+print(yosh != 16)
+print(yosh &gt; 18)
+print(yosh &lt;= 16)
+print(yosh &lt; 18)
+print(yosh &gt;= 21)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python taqqoslash.py</code></p><p class="v3-ex-note">Linux va macOS&#39;da: <code>python3 taqqoslash.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>True
+False
+False
+True
+True
+False
+</samp></pre></div>
+<p>Har bir <code>print()</code> bitta savolning javobini chiqardi:</p>
+<ul>
+<li><code>yosh == 16</code> — «<code>yosh</code> 16 ga tengmi?» Ha: <code>True</code>.</li>
+<li><code>yosh != 16</code> — «<code>yosh</code> 16 ga teng emasmi?» Yo&#39;q, teng: <code>False</code>.</li>
+<li><code>yosh &gt; 18</code> — «18 dan kattami?» Yo&#39;q: <code>False</code>.</li>
+<li><code>yosh &lt;= 16</code> — «16 dan kichik yoki unga tengmi?» Teng, demak <code>True</code>. <code>yosh &lt; 16</code> deb so&#39;rasak, javob <code>False</code> bo&#39;lardi.</li>
+<li><code>yosh &lt; 18</code> — <code>True</code>, <code>yosh &gt;= 21</code> — <code>False</code>.</li>
+</ul>
+<p>Matematikadagi ≠, ≤ va ≥ kompyuter klaviaturasida yo&#39;q, Python ham ularni tanimaydi: telefonda yozib qo&#39;ysangiz, 3-darsdagi <code>invalid character</code> xatosi chiqadi. Shuning uchun ular ikkita simvol bilan yoziladi: <code>!=</code>, <code>&lt;=</code>, <code>&gt;=</code>. <code>=</code> doim ikkinchi o&#39;rinda turadi: <code>=&lt;</code> yoki <code>=&gt;</code> deb yozilsa, Python <code>SyntaxError: invalid syntax</code> deb to&#39;xtaydi.</p>
+<h3 id="va-biri-beradi-biri-so-39-raydi">= va ==: biri beradi, biri so&#39;raydi</h3>
+<p>O&#39;tgan darsda <code>==</code> ni ishlatib ko&#39;rib, u bilan batafsil tanishishni shu darsga qoldirgan edik. Uni bitta <code>=</code> bilan adashtirmang: bular — ikki xil amal.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>tengmi.py</code></p><pre><code class="language-python">ball = 5
+print(ball == 5)
+print(ball == 4)
+javob = ball == 4
+print(javob)
+print(type(javob))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python tengmi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>True
+False
+False
+&lt;class &#39;bool&#39;&gt;
+</samp></pre></div>
+<ul>
+<li><code>ball = 5</code> — buyruq: «5 ni <code>ball</code> nomiga yoz». Bu — 2-darsdagi qiymat berish.</li>
+<li><code>ball == 5</code> — savol: «<code>ball</code> 5 ga tengmi?» U hech narsani o&#39;zgartirmaydi, faqat javob beradi.</li>
+<li><code>javob = ball == 4</code> qatorida ikkalasi ham bor. 2-darsda ko&#39;rganimizdek, Python avval <code>=</code> ning o&#39;ng tomonini hisoblaydi: <code>ball == 4</code> — bu <code>False</code>. Keyin shu javobni <code>javob</code> nomiga yozadi.</li>
+</ul>
+<p>Demak, taqqoslashning natijasi — oddiy qiymat, turi — <code>bool</code>. Uni ekranga chiqarish ham, o&#39;zgaruvchida saqlash ham mumkin.</p>
+<h3 id="satrlar-va-har-xil-turlar">Satrlar va har xil turlar</h3>
+<p>Faqat sonlar emas, boshqa qiymatlar ham taqqoslanadi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>har_xil.py</code></p><pre><code class="language-python">print(&quot;olma&quot; == &quot;olma&quot;)
+print(&quot;Olma&quot; == &quot;olma&quot;)
+print(&quot;5&quot; == 5)
+print(5 == 5.0)
+print(0.1 + 0.2 == 0.3)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python har_xil.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>True
+False
+False
+True
+False
+</samp></pre></div>
+<ul>
+<li>Ikki satr hamma simvollari bir xil bo&#39;lsagina teng. 3-darsda ko&#39;rganimizdek, katta va kichik harf — boshqa-boshqa simvollar, shuning uchun <code>&quot;Olma&quot;</code> bilan <code>&quot;olma&quot;</code> teng emas.</li>
+<li><code>&quot;5&quot; == 5</code> — <code>False</code>, xato xabari ham yo&#39;q. Satr hech qachon songa teng bo&#39;lmaydi — ichida raqam yozilgan bo&#39;lsa ham. <code>input()</code> har doim satr qaytarishini eslang: dars oxirida bunga qaytamiz.</li>
+<li><code>5 == 5.0</code> — <code>True</code>: butun son bilan kasr son qiymatiga qarab taqqoslanadi.</li>
+<li><code>0.1 + 0.2 == 0.3</code> — <code>False</code>! 2-darsda ko&#39;rdik: kasr sonlar taxminan saqlanadi va <code>0.1 + 0.2</code> aslida <code>0.30000000000000004</code> ga teng. Kasr sonlarni <code>==</code> bilan taqqoslashdan oldin yaxlitlang: <code>round(0.1 + 0.2, 2) == 0.3</code> — <code>True</code>.</li>
+</ul>
+<h2 id="if-shart-bajarilsa">if: shart bajarilsa</h2>
+<p>Savol berishni o&#39;rgandik. Endi javobga qarab ish qilamiz. Buning uchun <code>if</code> bor — inglizcha «agar». U bilan dasturga shunday deymiz: «agar shart bajarilsa, mana bu buyruqlarni bajar». <strong>Shart</strong> (condition) — javobi <code>True</code> yoki <code>False</code> bo&#39;lgan ifoda; hozircha bu — taqqoslash. Javob <code>True</code> bo&#39;lsa, «shart bajarildi» deymiz, <code>False</code> bo&#39;lsa — «bajarilmadi».</p>
+<p>Internet-do&#39;kon 100 000 so&#39;m va undan qimmat xaridni o&#39;z hisobidan yetkazib beradi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>yetkazish.py</code></p><pre><code class="language-python">jami = 120000
+if jami &gt;= 100000:
+    print(&quot;Tabriklaymiz!&quot;)
+    print(&quot;Yetkazib berish bizdan.&quot;)
+print(&quot;Xaridingiz uchun rahmat.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python yetkazish.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Tabriklaymiz!
+Yetkazib berish bizdan.
+Xaridingiz uchun rahmat.
+</samp></pre></div>
+<p>Bu yerda uchta yangi narsa bor:</p>
+<ol>
+<li><strong><code>if jami &gt;= 100000:</code></strong> — avval <code>if</code>, keyin shart, oxirida <strong>ikki nuqta</strong>. Ikki nuqta «shart tugadi, endi bajariladigan buyruqlar keladi» degani.</li>
+<li><strong>Keyingi ikki qator to&#39;rtta bo&#39;sh joy bilan boshlanadi.</strong> Qator boshidagi bu bo&#39;sh joylar <strong>chekinish</strong> (indentation) deyiladi. Bir xil chekinish bilan ketma-ket yozilgan qatorlar — <strong>blok</strong> (block). Blok <code>if</code> ga tegishli: u shart <code>True</code> bo&#39;lsagina ishlaydi.</li>
+<li><strong>Oxirgi qator chekinishsiz yozilgan.</strong> U blokka kirmaydi: <code>if</code> dan keyin keladi va har doim ishlaydi.</li>
+</ol>
+<p>Bo&#39;sh joylarni sanash oson bo&#39;lishi uchun ularni nuqta bilan ko&#39;rsatamiz (kodda nuqta yozilmaydi):</p>
+<pre><code class="language-text">if jami &gt;= 100000:
+····print(&quot;Tabriklaymiz!&quot;)   ← blok
+····print(&quot;Yetkazib …&quot;)      ← blok
+print(&quot;Xaridingiz …&quot;)        ← keyin
+</code></pre>
+<p>120 000 soni 100 000 dan katta: shart bajarildi, shuning uchun blokdagi ikkala qator ham ishladi. Endi shart bajarilmaydigan holatni ko&#39;ramiz. Birinchi qatordagi sonni o&#39;zgartirib, faylni saqlang va qayta ishga tushiring:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>yetkazish.py</code></p><pre><code class="language-python">jami = 45000
+if jami &gt;= 100000:
+    print(&quot;Tabriklaymiz!&quot;)
+    print(&quot;Yetkazib berish bizdan.&quot;)
+print(&quot;Xaridingiz uchun rahmat.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python yetkazish.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Xaridingiz uchun rahmat.
+</samp></pre></div>
+<p><code>45000 &gt;= 100000</code> — <code>False</code>. Python blokdagi ikkala qatorni tashlab o&#39;tdi va blokdan keyingi qatordan davom etdi.</p>
+<p>Chekinish haqida bilib qo&#39;ying:</p>
+<ul>
+<li><strong>Python&#39;da chekinish bezak emas.</strong> Blok qayerda boshlanib, qayerda tugashini aynan u bildiradi. 2- va 3-darslardagi hamma qatorlar chap chetdan boshlangani ham shundan: ularda blok yo&#39;q edi.</li>
+<li><strong>Chekinish — to&#39;rtta bo&#39;sh joy.</strong> Python boshqa sonni ham qabul qiladi, lekin Python dasturchilari to&#39;rttaga kelishgan. Bu kursda ham doim shunday yozamiz.</li>
+<li><strong>Blokning hamma qatori bir xil chekinishda bo&#39;ladi.</strong> Biri to&#39;rtta, biri ikkita bo&#39;sh joy bilan boshlansa, Python xato beradi.</li>
+<li>Chekinishni bo&#39;sh joy tugmasini to&#39;rt marta bosib yoki Tab tugmasi bilan yozasiz: Visual Studio Code ham, Programiz sahifasi ham Tab bosilganda to&#39;rtta bo&#39;sh joy qo&#39;yadi. Ular ikki nuqtadan keyin Enter bosilganda yangi qatorni ham o&#39;zi chekinish bilan boshlaydi; blokdan chiqish uchun shu bo&#39;sh joylarni o&#39;chirasiz.</li>
+</ul>
+<p>Shart o&#39;rnida <code>True</code> yoki <code>False</code> beradigan har qanday ifoda turishi mumkin. O&#39;tgan darsdagi <code>&quot;havo&quot; in gap</code> yoki <code>.isdigit()</code> ham shartga yaraydi — buni dars oxirida ishlatamiz.</p>
+<h2 id="else-aks-holda">else: aks holda</h2>
+<p><code>if</code> shart bajarilganda nima qilishni aytadi. Shart bajarilmaganda boshqa ish qilish kerak bo&#39;lsa, <code>else</code> qo&#39;shiladi — «aks holda»:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>harorat.py</code></p><pre><code class="language-python">harorat = 30
+if harorat &gt; 25:
+    print(&quot;Bugun issiq.&quot;)
+else:
+    print(&quot;Bugun salqin.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python harorat.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Bugun issiq.
+</samp></pre></div>
+<p>Dastur ikkiga ayrilgan yo&#39;l boshida turgan yo&#39;lovchiga o&#39;xshaydi: yo&#39;l ikkita, u esa faqat bittasidan yuradi.</p>
+<pre><code class="language-text">          harorat &gt; 25
+          /          \
+       True          False
+        |              |
+    if bloki      else bloki
+</code></pre>
+<ul>
+<li><code>else</code> ning sharti yo&#39;q: unga <code>if</code> ning sharti <code>False</code> bo&#39;lgandagina navbat keladi. Undan keyin ham ikki nuqta qo&#39;yiladi.</li>
+<li><code>else</code> o&#39;zining <code>if</code> i bilan bir ustunda yoziladi — bu yerda chap chetdan. Uning ham o&#39;z bloki bor.</li>
+<li>Ikki blokdan har doim bittasi ishlaydi: ikkalasi ham emas, hech biri ham emas.</li>
+<li>Birinchi qatorni <code>harorat = 18</code> deb o&#39;zgartirib ko&#39;ring: <code>Bugun salqin.</code> chiqadi.</li>
+<li>Harorat roppa-rosa 25 bo&#39;lsa-chi? <code>25 &gt; 25</code> — <code>False</code>, demak yana <code>Bugun salqin.</code> chiqadi. Chegaradagi qiymat qaysi tomonga o&#39;tishini <code>&gt;</code> yoki <code>&gt;=</code> hal qiladi: shart yozganda buni har doim o&#39;ylab ko&#39;ring.</li>
+</ul>
+<p>Shartning ichida hisoblash ham bo&#39;lishi mumkin. Son juftmi yoki toqmi — buni 2-darsdagi qoldiq amali (<code>%</code>) aytadi: juft son 2 ga qoldiqsiz bo&#39;linadi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>juft_toq.py</code></p><pre><code class="language-python">son = 7
+if son % 2 == 0:
+    print(f&quot;{son} - juft son&quot;)
+else:
+    print(f&quot;{son} - toq son&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python juft_toq.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>7 - toq son
+</samp></pre></div>
+<p>Python avval arifmetik amalni bajaradi, keyin taqqoslaydi: <code>7 % 2</code> — 7 ni 2 ga bo&#39;lgandagi qoldiq, ya&#39;ni <code>1</code>. <code>1 == 0</code> — <code>False</code>, shuning uchun <code>else</code> bloki ishladi. <code>son</code> ni 10 qilsangiz, qoldiq <code>0</code> bo&#39;ladi va <code>10 - juft son</code> chiqadi.</p>
+<h2 id="elif-yo-39-llar-ikkitadan-ko-39-p-bo-39-lsa">elif: yo&#39;llar ikkitadan ko&#39;p bo&#39;lsa</h2>
+<p>Hayotda yo&#39;llar ko&#39;pincha ikkitadan ko&#39;p bo&#39;ladi. Masalan, test natijasiga baho qo&#39;yamiz: 86 va undan yuqori ball — «5», 71 dan — «4», 56 dan — «3», undan pasti — «2». Buning uchun <code>if</code> bilan <code>else</code> orasiga <code>elif</code> qo&#39;shiladi. <code>elif</code> — <code>else if</code> ning qisqartmasi: «aks holda, agar».</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>baho.py</code></p><pre><code class="language-python">ball = 75
+if ball &gt;= 86:
+    print(&quot;Baho: 5&quot;)
+elif ball &gt;= 71:
+    print(&quot;Baho: 4&quot;)
+elif ball &gt;= 56:
+    print(&quot;Baho: 3&quot;)
+else:
+    print(&quot;Baho: 2&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python baho.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Baho: 4
+</samp></pre></div>
+<p><code>if</code>, <code>elif</code> va <code>else</code> birgalikda bitta zanjir hosil qiladi. Python uning shartlarini yuqoridan pastga, birma-bir tekshiradi:</p>
+<pre><code class="language-text">ball &gt;= 86 ?  — ha →  Baho: 5
+     | yo&#39;q
+ball &gt;= 71 ?  — ha →  Baho: 4
+     | yo&#39;q
+ball &gt;= 56 ?  — ha →  Baho: 3
+     | yo&#39;q
+   else       →       Baho: 2
+</code></pre>
+<ol>
+<li><code>75 &gt;= 86</code> — <code>False</code>. Keyingi shartga o&#39;tadi.</li>
+<li><code>75 &gt;= 71</code> — <code>True</code>. Shu blok ishlaydi: <code>Baho: 4</code>. Zanjir shu yerda tugaydi.</li>
+<li><code>75 &gt;= 56</code> ham <code>True</code> bo&#39;lar edi, lekin Python unga yetib bormaydi.</li>
+</ol>
+<p>Bunday zanjirning qoidalari:</p>
+<ul>
+<li>U bitta <code>if</code> bilan boshlanadi. <code>elif</code> istalgancha bo&#39;lishi mumkin. <code>else</code> — eng oxirida, ko&#39;pi bilan bitta; u bo&#39;lmasa ham bo&#39;ladi.</li>
+<li><strong>Birinchi bajarilgan shart yutadi:</strong> uning bloki ishlaydi, qolgan shartlar tekshirilmaydi ham.</li>
+<li>Hech bir shart bajarilmasa, <code>else</code> bloki ishlaydi. <code>else</code> ham bo&#39;lmasa, hech bir blok ishlamaydi.</li>
+<li><code>elif ball &gt;= 71</code> qatoriga «va 86 dan kichik» deb qo&#39;shish shart emas. Python bu qatorga yetib kelgan bo&#39;lsa, <code>ball &gt;= 86</code> bajarilmagani aniq.</li>
+</ul>
+<p><code>ball</code> ni 90, 60 va 40 qilib sinab ko&#39;ring: <code>Baho: 5</code>, <code>Baho: 3</code> va <code>Baho: 2</code> chiqadi.</p>
+<p>86, 71 va 56 — shu dasturning o&#39;z qoidasi: ularni misol uchun tanladik. Maktabingiz yoki o&#39;quv markazingizda chegaralar boshqacha bo&#39;lsa, sonlarni o&#39;zgartirasiz, xolos.</p>
+<p>Nega <code>elif</code>? Uchta alohida <code>if</code> yozsa bo&#39;lmaydimi? Sinab ko&#39;ramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>uchta_if.py</code></p><pre><code class="language-python">ball = 75
+if ball &gt;= 86:
+    print(&quot;Baho: 5&quot;)
+if ball &gt;= 71:
+    print(&quot;Baho: 4&quot;)
+if ball &gt;= 56:
+    print(&quot;Baho: 3&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python uchta_if.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Baho: 4
+Baho: 3
+</samp></pre></div>
+<p>Bitta o&#39;quvchiga ikkita baho chiqdi. Har bir <code>if</code> — mustaqil savol: Python uchalasini ham tekshiradi, 75 esa 71 dan ham, 56 dan ham katta. <code>elif</code> oldingi shartlar bajarilmagandagina tekshiriladi, shuning uchun zanjirdan doim bitta javob chiqadi.</p>
+<h2 id="and-or-not-shartlarni-birlashtiramiz">and, or, not: shartlarni birlashtiramiz</h2>
+<p>Ba&#39;zan bitta savol yetmaydi: «bola 7 yoshga to&#39;lgan <strong>va</strong> hali 18 ga to&#39;lmaganmi?», «bugun shanba <strong>yoki</strong> yakshanbami?». Shartlarni <strong>mantiqiy amallar</strong> (logical operators) birlashtiradi. Ular uchta:</p>
+<ul>
+<li><code>and</code> — «va»: ikkala shart ham <code>True</code> bo&#39;lsagina javob <code>True</code>.</li>
+<li><code>or</code> — «yoki»: shartlardan kamida bittasi <code>True</code> bo&#39;lsa, javob <code>True</code>.</li>
+<li><code>not</code> — «emas»: javobni teskarisiga aylantiradi.</li>
+</ul>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>mantiq.py</code></p><pre><code class="language-python">yosh = 15
+talaba = False
+print(yosh &gt;= 7 and yosh &lt;= 17)
+print(yosh &lt; 7 or yosh &gt;= 65)
+print(not talaba)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python mantiq.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>True
+False
+True
+</samp></pre></div>
+<ul>
+<li><code>yosh &gt;= 7 and yosh &lt;= 17</code> — 15 soni 7 dan ham kichik emas, 17 dan ham katta emas. Ikkala shart bajarildi: <code>True</code>.</li>
+<li><code>yosh &lt; 7 or yosh &gt;= 65</code> — 15 soni 7 dan kichik emas, 65 ga ham yetmagan. Ikkala shart ham bajarilmadi: <code>False</code>. Bittasi bajarilganda ham javob <code>True</code> bo&#39;lar edi.</li>
+<li><code>not talaba</code> — <code>talaba</code> ning qiymati <code>False</code>, <code>not</code> uni teskarisiga aylantirdi: <code>True</code>. <code>not</code> ko&#39;pincha <code>True</code> yoki <code>False</code> qaytaradigan metod oldida keladi: <code>not javob.isdigit()</code> — «javob raqamlardan iborat emas».</li>
+</ul>
+<p>Endi ularni <code>if</code> bilan ishlatamiz. Muzeyning qoidasi shunday: 7 yoshga to&#39;lgan, lekin hali 18 ga to&#39;lmaganlarga chipta — 10 000 so&#39;m; 7 yoshga to&#39;lmagan bolalar va 65 yoshga to&#39;lgan kattalar chiptasiz kiradi; qolganlarga chipta — 20 000 so&#39;m.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>chipta.py</code></p><pre><code class="language-python">yosh = 15
+
+if yosh &gt;= 7 and yosh &lt;= 17:
+    print(&quot;Chipta: 10 000 so&#39;m&quot;)
+elif yosh &lt; 7 or yosh &gt;= 65:
+    print(&quot;Chipta kerak emas&quot;)
+else:
+    print(&quot;Chipta: 20 000 so&#39;m&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python chipta.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Chipta: 10 000 so&#39;m
+</samp></pre></div>
+<ul>
+<li>Birinchi shartda <code>and</code> turibdi: yosh bir vaqtda 7 dan kichik bo&#39;lmasligi va 17 dan oshmasligi kerak. 15 uchun ikkalasi ham to&#39;g&#39;ri, shuning uchun birinchi blok ishladi va zanjir tugadi.</li>
+<li>Ikkinchi shartda <code>or</code> turibdi: kichkina bola ham, keksa odam ham chiptasiz kiradi. Qoidada «bolalar <strong>va</strong> kattalar» deyilgan, kodda esa <code>or</code> yozilgan: bitta odam bir vaqtda ham 7 ga to&#39;lmagan, ham 65 ga to&#39;lgan bo&#39;la olmaydi. <code>and</code> yozilsa, bu shart hech qachon bajarilmaydi.</li>
+<li><code>yosh</code> ni 5, 70 va 30 qilib sinab ko&#39;ring: <code>Chipta kerak emas</code>, <code>Chipta kerak emas</code> va <code>Chipta: 20 000 so&#39;m</code> chiqadi.</li>
+<li>Python&#39;da «7 dan 17 gacha» degan shartni matematikadagi kabi yozsa ham bo&#39;ladi: <code>7 &lt;= yosh &lt;= 17</code>. Bu — <code>yosh &gt;= 7 and yosh &lt;= 17</code> ning o&#39;zi.</li>
+</ul>
+<p>Bitta shartda <code>and</code> ham, <code>or</code> ham uchrasa-chi? 2-darsdagi <code>2 + 3 * 4</code> da ko&#39;paytirish qo&#39;shishdan kuchliroq edi: Python uni <code>2 + (3 * 4)</code> deb o&#39;qiydi. Bu yerda ham shunday: <code>and</code> — <code>or</code> dan kuchliroq, <code>not</code> esa — ikkalasidan ham.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>qavs_tartibi.py</code></p><pre><code class="language-python">print(True or False and False)
+print((True or False) and False)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python qavs_tartibi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>True
+False
+</samp></pre></div>
+<p>Birinchi qatorni Python <code>True or (False and False)</code> deb o&#39;qiydi: qavs ichi — <code>False</code>, <code>True or False</code> esa — <code>True</code>. Ikkinchi qatorda qavsni o&#39;zimiz boshqa joyga qo&#39;ydik: <code>True or False</code> — <code>True</code>, <code>True and False</code> esa — <code>False</code>. Buni yodlab o&#39;tirmang: <code>and</code> bilan <code>or</code> aralashgan joyda qavs qo&#39;ying — kodni o&#39;qigan odam ham adashmaydi.</p>
+<p>Taqqoslash amallari esa <code>not</code>, <code>and</code> va <code>or</code> ning uchalasidan ham kuchliroq. Shuning uchun <code>yosh &gt;= 7 and yosh &lt;= 17</code> da qavs kerak emas: Python avval ikkala taqqoslashning javobini topadi, keyin ularni <code>and</code> bilan birlashtiradi.</p>
+<h2 id="foydalanuvchi-javobiga-shart-qo-39-yamiz">Foydalanuvchi javobiga shart qo&#39;yamiz</h2>
+<p>Shu paytgacha tekshiriladigan qiymatni kodning o&#39;ziga yozdik, boshqa qiymatni sinash uchun esa faylni o&#39;zgartirdik. Endi qiymatni 2-darsdagi <code>input()</code> bilan foydalanuvchidan so&#39;raymiz: dastur bitta, javoblar har xil.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>baho_savol.py</code></p><pre><code class="language-python">ball = int(input(&quot;Ball: &quot;))
+if ball &gt;= 86:
+    print(&quot;Baho: 5&quot;)
+elif ball &gt;= 71:
+    print(&quot;Baho: 4&quot;)
+elif ball &gt;= 56:
+    print(&quot;Baho: 3&quot;)
+else:
+    print(&quot;Baho: 2&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python baho_savol.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Ball: <kbd>90</kbd>
+Baho: 5
+</samp></pre></div>
+<p>Dasturni yana ikki marta ishga tushiramiz — faylga tegmasdan:</p>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python baho_savol.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Ball: <kbd>75</kbd>
+Baho: 4
+</samp></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python baho_savol.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Ball: <kbd>40</kbd>
+Baho: 2
+</samp></pre></div>
+<p>Birinchi qatordagi <code>int()</code> ga e&#39;tibor bering. <code>input()</code> har doim satr qaytaradi, satrni esa son bilan <code>&gt;=</code> orqali taqqoslab bo&#39;lmaydi. Shuning uchun javobni avval songa aylantirdik — 2-darsdagi kabi. <code>int()</code> unutilsa nima bo&#39;lishini xatolar bo&#39;limida ko&#39;ramiz.</p>
+<h3 id="javob-son-bo-39-lmasa-isdigit">Javob son bo&#39;lmasa: isdigit()</h3>
+<p>Foydalanuvchi <code>16</code> o&#39;rniga <code>o&#39;n olti</code> deb yozsa, <code>int()</code> dasturni <code>ValueError</code> bilan to&#39;xtatadi — buni 2-darsda ko&#39;rgan edik. 3-darsda esa <code>.isdigit()</code> bilan tanishdik: u satr faqat raqamlardan iboratmi-yo&#39;qmi, shuni aytadi. O&#39;shanda «javob <code>False</code> bo&#39;lsa nima qilamiz?» degan savolni shu darsga qoldirgan edik. Endi qo&#39;limizda <code>if</code> bor:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>yosh_sorash.py</code></p><pre><code class="language-python">javob = input(&quot;Yoshingiz nechada? &quot;)
+javob = javob.strip()
+if javob.isdigit():
+    yosh = int(javob)
+    print(f&quot;Kelasi yil: {yosh + 1}&quot;)
+else:
+    print(&quot;Raqam bilan yozing.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python yosh_sorash.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Yoshingiz nechada? <kbd>16</kbd>
+Kelasi yil: 17
+</samp></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python yosh_sorash.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Yoshingiz nechada? <kbd>o&#39;n olti</kbd>
+Raqam bilan yozing.
+</samp></pre></div>
+<ul>
+<li>Javobni darrov <code>int()</code> ga bermadik. Avval uni <code>.strip()</code> bilan ortiqcha bo&#39;sh joylardan tozaladik, keyin <code>.isdigit()</code> bilan tekshirdik.</li>
+<li><code>javob.isdigit()</code> ning o&#39;zi <code>True</code> yoki <code>False</code> qaytaradi, shuning uchun u — tayyor shart. <code>== True</code> deb yozish kerak emas.</li>
+<li><code>int(javob)</code> faqat <code>if</code> blokining ichida turibdi: Python unga javob raqamlardan iborat bo&#39;lgandagina yetib boradi. Demak, foydalanuvchi so&#39;z yozganda dastur endi <code>ValueError</code> bilan to&#39;xtamaydi.</li>
+<li>Aks holda dastur xato bilan to&#39;xtamaydi, foydalanuvchiga nima qilish kerakligini aytadi.</li>
+</ul>
+<p>Ikkita narsani bilib qo&#39;ying. Birinchisi: <code>.isdigit()</code> manfiy son va kasr sonni o&#39;tkazmaydi — 3-darsda ko&#39;rganimizdek, <code>&quot;-5&quot;.isdigit()</code> — <code>False</code>. Yosh, ball yoki mahsulot soni uchun bu to&#39;g&#39;ri keladi, harorat uchun esa yo&#39;q. Ikkinchisi: dasturimiz ogohlantiradi-yu, tugaydi. Savolni to&#39;g&#39;ri javob kelguncha qayta-qayta berishni 6-darsda o&#39;rganamiz.</p>
+<h3 id="blok-ichida-blok">Blok ichida blok</h3>
+<p>Blok ichidagi buyruq yana bir <code>if</code> bo&#39;lishi mumkin. Avval javob son ekanini tekshiramiz, son bo&#39;lsa — uning qiymatiga qaraymiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>ball_tekshir.py</code></p><pre><code class="language-python">javob = input(&quot;Ball: &quot;).strip()
+if javob.isdigit():
+    ball = int(javob)
+    if ball &gt;= 56:
+        print(&quot;O&#39;tdingiz!&quot;)
+    else:
+        print(&quot;O&#39;tmadingiz.&quot;)
+else:
+    print(&quot;Raqam bilan yozing.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python ball_tekshir.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Ball: <kbd>75</kbd>
+O&#39;tdingiz!
+</samp></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python ball_tekshir.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Ball: <kbd>40</kbd>
+O&#39;tmadingiz.
+</samp></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python ball_tekshir.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Ball: <kbd>a&#39;lo</kbd>
+Raqam bilan yozing.
+</samp></pre></div>
+<p>Birinchi qatorda <code>.strip()</code> ni <code>input()</code> ning ketidan yozdik: bu — oldingi misoldagi ikki qatorning qisqa ko&#39;rinishi.</p>
+<p>Ichkaridagi <code>if</code> tashqaridagi <code>if</code> ning bloki ichida turibdi, shuning uchun uning o&#39;zi to&#39;rtta bo&#39;sh joy bilan, bloki esa sakkizta bo&#39;sh joy bilan yozilgan. Har bir yangi daraja — yana to&#39;rtta bo&#39;sh joy. Qaysi <code>else</code> qaysi <code>if</code> ga tegishli ekanini ham chekinish ko&#39;rsatadi: ular bir ustunda turadi. Oxirgi <code>else</code> chap chetda, demak u birinchi <code>if</code> ga tegishli.</p>
+<h3 id="satrni-taqqoslash-katta-kichik-harf">Satrni taqqoslash: katta-kichik harf</h3>
+<p>Javob har doim ham son bo&#39;lavermaydi. Satrni satr bilan taqqoslaganda uni hech narsaga aylantirish kerak emas:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>parol.py</code></p><pre><code class="language-python">parol = input(&quot;Parol: &quot;)
+if parol == &quot;Anor2026&quot;:
+    print(&quot;Xush kelibsiz!&quot;)
+else:
+    print(&quot;Parol noto&#39;g&#39;ri.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python parol.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Parol: <kbd>Anor2026</kbd>
+Xush kelibsiz!
+</samp></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python parol.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Parol: <kbd>anor2026</kbd>
+Parol noto&#39;g&#39;ri.
+</samp></pre></div>
+<p>Ikkinchi safar birgina harf kichik yozildi — va satrlar teng chiqmadi. Parol uchun bu to&#39;g&#39;ri: unda katta-kichik harf farq qilishi kerak. (Haqiqiy dasturlarda parol kodning ichiga bunday ochiq yozib qo&#39;yilmaydi; bu — mashq.)</p>
+<p>Ko&#39;p hollarda esa harfning katta-kichikligi muhim emas: foydalanuvchi «ha», «Ha» yoki «HA» deb yozsa ham, biz uchun bu — bitta javob. Bunday javobni taqqoslashdan oldin 3-darsdagi <code>.strip()</code> va <code>.lower()</code> bilan bir ko&#39;rinishga keltiramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>davom.py</code></p><pre><code class="language-python">javob = input(&quot;Davom etamizmi? &quot;)
+javob = javob.strip().lower()
+if javob == &quot;ha&quot;:
+    print(&quot;Davom etamiz.&quot;)
+else:
+    print(&quot;Xayr!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python davom.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Davom etamizmi? <kbd>  HA</kbd>
+Davom etamiz.
+</samp></pre></div>
+<p><code>&quot;  HA&quot;</code> satri tozalangach <code>&quot;ha&quot;</code> ga aylandi va shart bajarildi. Tozalanmaganda <code>&quot;  HA&quot; == &quot;ha&quot;</code> — <code>False</code> bo&#39;lar edi.</p>
+<h2 id="ko-39-p-uchraydigan-xatolar">Ko&#39;p uchraydigan xatolar</h2>
+<p><strong>1. <code>==</code> o&#39;rniga <code>=</code> yozilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_teng.py</code></p><pre><code class="language-python">ball = 5
+if ball = 5:
+    print(&quot;A&#39;lo!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_teng.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>  File &quot;/home/ali/darslar/xato_teng.py&quot;, line 2
+    if ball = 5:
+       ^^^^^^^^
+SyntaxError: invalid syntax. Maybe you meant &#39;==&#39; or &#39;:=&#39; instead of &#39;=&#39;?
+</samp></pre></div>
+<p><code>if</code> dan keyin savol turishi kerak, biz esa qiymat berish buyrug&#39;ini yozdik. Python bu safar maslahat ham beryapti: <code>Maybe you meant &#39;==&#39; or &#39;:=&#39; instead of &#39;=&#39;?</code> — «balki <code>=</code> o&#39;rniga <code>==</code> yoki <code>:=</code> demoqchi edingizmi?». Bizga <code>==</code> kerak. (<code>:=</code> — boshqa amal, bu kursda u kerak bo&#39;lmaydi.) Bu — <code>SyntaxError</code>, demak, 3-darsda ko&#39;rganimizdek, dasturning birorta ham qatori bajarilmaydi.</p>
+<p><strong>2. Ikki nuqta unutilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_ikki_nuqta.py</code></p><pre><code class="language-python">ball = 5
+if ball == 5
+    print(&quot;A&#39;lo!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_ikki_nuqta.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>  File &quot;/home/ali/darslar/xato_ikki_nuqta.py&quot;, line 2
+    if ball == 5
+                ^
+SyntaxError: expected &#39;:&#39;
+</samp></pre></div>
+<p><code>expected &#39;:&#39;</code> — «<code>:</code> kutilgan edi». <code>^</code> ikki nuqta turishi kerak bo&#39;lgan joyni ko&#39;rsatyapti. <code>if</code>, <code>elif</code> va <code>else</code> qatorlarining har biri ikki nuqta bilan tugaydi. <code>else</code> ga shart yozib yuborilganda ham (<code>else ball &lt; 5:</code>) shu xabar chiqadi: <code>else</code> dan keyin darrov ikki nuqta kelishi kerak.</p>
+<p><strong>3. Blok chekinishsiz yozilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_chekinish.py</code></p><pre><code class="language-python">ball = 5
+if ball == 5:
+print(&quot;A&#39;lo!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_chekinish.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>  File &quot;/home/ali/darslar/xato_chekinish.py&quot;, line 3
+    print(&quot;A&#39;lo!&quot;)
+    ^^^^^
+IndentationError: expected an indented block after &#39;if&#39; statement on line 2
+</samp></pre></div>
+<p><code>IndentationError</code> — chekinish xatosi. <code>expected an indented block after &#39;if&#39; statement on line 2</code> — «2-qatordagi <code>if</code> dan keyin chekinish bilan yozilgan blok kutilgan edi». <code>print</code> oldiga to&#39;rtta bo&#39;sh joy qo&#39;ying.</p>
+<p>Chekinish bilan bog&#39;liq yana ikkita xabarni uchratishingiz mumkin:</p>
+<ul>
+<li><code>IndentationError: unexpected indent</code> — «kutilmagan chekinish»: qator hech qanday sababsiz, <code>if</code> siz o&#39;ngga surilgan.</li>
+<li><code>IndentationError: unindent does not match any outer indentation level</code> — bitta blokning qatorlari har xil chekinishda: masalan, biri to&#39;rtta, keyingisi ikkita bo&#39;sh joy bilan boshlangan.</li>
+</ul>
+<p>Ikkalasining davosi bitta: blokning hamma qatorini bir ustunga keltiring. Qatorlar bir ustunda ko&#39;rinsa-yu, xato baribir chiqsa (uning nomi <code>TabError</code> bo&#39;lishi ham mumkin), qatorlardan birining boshida bo&#39;sh joylar o&#39;rnida Tab turibdi: bunday muharrirlar ham bor. Chekinishni o&#39;chirib, bo&#39;sh joylar bilan qayta yozing.</p>
+<p><strong>4. Blokka tegishli qator blokdan tashqarida qolgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_blok.py</code></p><pre><code class="language-python">jami = 45000
+if jami &gt;= 100000:
+    print(&quot;Tabriklaymiz!&quot;)
+print(&quot;Yetkazib berish bizdan.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_blok.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Yetkazib berish bizdan.
+</samp></pre></div>
+<p>Xato xabari yo&#39;q — shunisi xavfli. Xarid 45 000 so&#39;mlik, dastur esa yetkazib berishni baribir do&#39;kon hisobiga yozdi. Sababi: oxirgi qator chekinishsiz yozilgan, demak u <code>if</code> ga tegishli emas va har doim ishlaydi. Python siz nimani nazarda tutganingizni bilmaydi: u faqat chekinishga qaraydi. Shart bajarilgandagina ishlashi kerak bo&#39;lgan har bir qatorni blokning ichiga yozing.</p>
+<p><strong>5. Javob songa aylantirilmagan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_taqqos.py</code></p><pre><code class="language-python">yosh = input(&quot;Yoshingiz nechada? &quot;)
+if yosh &gt;= 18:
+    print(&quot;Siz voyaga yetgansiz.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_taqqos.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi; ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Yoshingiz nechada? <kbd>16</kbd>
+Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_taqqos.py&quot;, line 2, in &lt;module&gt;
+    if yosh &gt;= 18:
+       ^^^^^^^^^^
+TypeError: &#39;&gt;=&#39; not supported between instances of &#39;str&#39; and &#39;int&#39;
+</samp></pre></div>
+<p><code>TypeError</code> — 2-darsdan tanish tur xatosi. <code>&#39;&gt;=&#39; not supported between instances of &#39;str&#39; and &#39;int&#39;</code> — «<code>str</code> bilan <code>int</code> orasida <code>&gt;=</code> amali ishlamaydi». <code>yosh</code> ichida <code>16</code> soni emas, <code>&quot;16&quot;</code> satri turibdi: <code>input()</code> har doim satr qaytaradi. Javobni songa aylantiring: <code>yosh = int(input(&quot;Yoshingiz nechada? &quot;))</code>.</p>
+<p><code>==</code> bilan bundan ham yomon: xato xabari chiqmaydi. <code>yosh == 18</code> sharti foydalanuvchi <code>18</code> deb yozganda ham <code>False</code> bo&#39;ladi, chunki <code>&quot;18&quot;</code> satri <code>18</code> soniga teng emas. Dastur to&#39;xtamaydi, lekin <code>if</code> bloki hech qachon ishlamaydi.</p>
+<p><strong>6. <code>or</code> dan keyin shart to&#39;liq yozilmagan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_yoki.py</code></p><pre><code class="language-python">kun = &quot;dushanba&quot;
+if kun == &quot;shanba&quot; or &quot;yakshanba&quot;:
+    print(&quot;Dam olish kuni!&quot;)
+else:
+    print(&quot;Ish kuni.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_yoki.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Dam olish kuni!
+</samp></pre></div>
+<p>Dushanba dam olish kuni bo&#39;lib chiqdi — xato xabarisiz. Biz o&#39;zbekcha gapdagidek yozdik: «kun shanba yoki yakshanba bo&#39;lsa». Python esa <code>or</code> ning ikki tomonini alohida-alohida o&#39;qiydi: chapda <code>kun == &quot;shanba&quot;</code> — bu savol, o&#39;ngda esa <code>&quot;yakshanba&quot;</code> — savol emas, oddiy satr. Shart o&#39;rnida turgan bo&#39;sh bo&#39;lmagan satrni va noldan farqli sonni Python «rost» deb qabul qiladi (bo&#39;sh satr va <code>0</code> esa — «yolg&#39;on»). Demak, <code>or</code> ning o&#39;ng tomoni doim «rost» va shart har doim bajariladi.</p>
+<p><code>or</code> va <code>and</code> ning har ikki tomonida to&#39;liq savol tursin: <code>if kun == &quot;shanba&quot; or kun == &quot;yakshanba&quot;:</code>. Sonlar bilan ham shunday: <code>if x == 1 or 2:</code> emas, <code>if x == 1 or x == 2:</code>.</p>
+<p><strong>7. Zanjirdagi shartlar noto&#39;g&#39;ri tartibda.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_tartib.py</code></p><pre><code class="language-python">ball = 90
+if ball &gt;= 56:
+    print(&quot;Baho: 3&quot;)
+elif ball &gt;= 71:
+    print(&quot;Baho: 4&quot;)
+elif ball &gt;= 86:
+    print(&quot;Baho: 5&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_tartib.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Baho: 3
+</samp></pre></div>
+<p>90 ball uchun «3»! Zanjirda birinchi bajarilgan shart yutadi, <code>90 &gt;= 56</code> esa — <code>True</code>: Python qolgan shartlarga qaramadi ham. Bu tartibda «4» va «5» hech qachon chiqmaydi. Zanjirni bajarilishi eng qiyin shartdan boshlang: <code>&gt;=</code> bilan — eng katta sondan (86, 71, 56), <code>&lt;</code> bilan — eng kichigidan.</p>
+<h2 id="yangi-so-39-zlar">Yangi so&#39;zlar</h2>
+<ul>
+<li><strong>Shart</strong> (condition) — javobi <code>True</code> yoki <code>False</code> bo&#39;lgan ifoda: <code>yosh &gt;= 18</code>.</li>
+<li><strong>Taqqoslash amali</strong> (comparison operator) — ikki qiymatni taqqoslaydigan amal: <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>.</li>
+<li><strong>Mantiqiy amal</strong> (logical operator) — shartlarni birlashtiradigan yoki teskarisiga aylantiradigan amal: <code>and</code>, <code>or</code>, <code>not</code>.</li>
+<li><strong>Blok</strong> (block) — <code>if</code>, <code>elif</code> yoki <code>else</code> ga tegishli, bir xil chekinish bilan yozilgan qatorlar.</li>
+<li><strong>Chekinish</strong> (indentation) — qator boshidagi bo&#39;sh joylar; odatda to&#39;rtta.</li>
+</ul>
+<h2 id="xulosa">Xulosa</h2>
+<ul>
+<li>Taqqoslash amallari — <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code> — savol beradi, javobi — <code>True</code> yoki <code>False</code>. <code>=</code> qiymat beradi, <code>==</code> esa «tengmi?» deb so&#39;raydi.</li>
+<li><code>if shart:</code> dan keyin chekinish bilan yozilgan qatorlar — blok: u shart bajarilsagina ishlaydi. Chekinish — to&#39;rtta bo&#39;sh joy; blok qayerda tugashini ham u bildiradi.</li>
+<li><code>else</code> — shart bajarilmaganda ishlaydigan blok. <code>elif</code> yo&#39;llarni ko&#39;paytiradi: shartlar yuqoridan pastga tekshiriladi va birinchi bajarilgani yutadi.</li>
+<li><code>and</code> — ikkala shart ham, <code>or</code> — kamida bittasi, <code>not</code> — teskarisi. Ular aralashgan joyda qavs qo&#39;ying.</li>
+<li><code>input()</code> ning javobi — satr: son bilan taqqoslashdan oldin uni <code>int()</code> bilan aylantiring, undan ham oldin <code>.isdigit()</code> bilan tekshiring. Satr javobni <code>.strip()</code> va <code>.lower()</code> bilan tozalang.</li>
+</ul>
+<h2 id="vazifalar">Vazifalar</h2>
+<p>Avval o&#39;zingiz yechib ko&#39;ring. Qiynalsangiz, maslahatni oching. Yechimni esa eng oxirida, o&#39;z javobingiz bilan solishtirish uchun oching.</p>
+<h3 id="1-vazifa-musbat-manfiy-yoki-nol">1-vazifa. Musbat, manfiy yoki nol</h3>
+<p>Dastur foydalanuvchidan butun son so&#39;rasin va u musbatmi, manfiymi yoki nolmi — shuni aytsin:</p>
+<pre><code class="language-text">Son: -7
+Manfiy son
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Javob uchta bo&#39;lishi mumkin, demak <code>if</code>, <code>elif</code> va <code>else</code> kerak. Sonni <code>0</code> bilan taqqoslang. Bu yerda <code>.isdigit()</code> ishlatmang: u minusli sonni o&#39;tkazmaydi.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>ishora.py</code></p><pre><code class="language-python">son = int(input(&quot;Son: &quot;))
+if son &gt; 0:
+    print(&quot;Musbat son&quot;)
+elif son &lt; 0:
+    print(&quot;Manfiy son&quot;)
+else:
+    print(&quot;Nol&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python ishora.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Son: <kbd>-7</kbd>
+Manfiy son
+</samp></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python ishora.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Son: <kbd>0</kbd>
+Nol
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> <code>int()</code> javobni butun songa aylantiradi; u minusni ham tushunadi: <code>int(&quot;-7&quot;)</code> — <code>-7</code>. Son noldan katta bo&#39;lsa, birinchi blok ishlaydi. Bo&#39;lmasa, <code>elif</code> uni noldan kichikmi deb tekshiradi. Ikkala shart ham bajarilmasa, bitta imkoniyat qoladi: son nolga teng. Shuning uchun <code>else</code> ga shart kerak emas.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Shartlarni boshqa tartibda yozsa ham bo&#39;ladi: avval <code>if son == 0:</code>, keyin <code>elif son &gt; 0:</code>, oxirida <code>else:</code> — manfiy sonlar uchun. Bu yerda bitta son ikkita shartga birdan to&#39;g&#39;ri kelmaydi, shuning uchun tartibning ahamiyati yo&#39;q.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> Faqat <code>if son &gt; 0:</code> va <code>else:</code> yozish: unda nol ham «manfiy son» bo&#39;lib chiqadi. Nol musbat ham, manfiy ham emas — unga alohida yo&#39;l kerak.</p>
+</details><h3 id="2-vazifa-kabisa-yili">2-vazifa. Kabisa yili</h3>
+<p>Odatda yilda 365 kun bor, kabisa yilida esa — 366: fevralga 29-kun qo&#39;shiladi. Qoida shunday:</p>
+<ul>
+<li>yil 4 ga qoldiqsiz bo&#39;linsa — kabisa yili;</li>
+<li>lekin 100 ga ham bo&#39;linsa — kabisa emas;</li>
+<li>lekin 400 ga ham bo&#39;linsa — baribir kabisa.</li>
+</ul>
+<p>Masalan, 2024 va 2000 — kabisa yillari, 2026 va 1900 — oddiy yillar. Dastur yilni so&#39;rasin va javob bersin:</p>
+<pre><code class="language-text">Yil: 2024
+Kabisa yili
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>«Qoldiqsiz bo&#39;linadi» degani — <code>yil % 4 == 0</code>. Qoidaning oxiridan boshlang: zanjirda avval eng kam uchraydigan holatni — 400 ga bo&#39;linishni — tekshiring, keyin 100 ni, oxirida 4 ni.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>kabisa.py</code></p><pre><code class="language-python">yil = int(input(&quot;Yil: &quot;))
+if yil % 400 == 0:
+    print(&quot;Kabisa yili&quot;)
+elif yil % 100 == 0:
+    print(&quot;Oddiy yil&quot;)
+elif yil % 4 == 0:
+    print(&quot;Kabisa yili&quot;)
+else:
+    print(&quot;Oddiy yil&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kabisa.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Yil: <kbd>2024</kbd>
+Kabisa yili
+</samp></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kabisa.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Yil: <kbd>1900</kbd>
+Oddiy yil
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> Zanjirda birinchi bajarilgan shart yutadi, shuning uchun qoidaning eng kuchli qismini eng yuqoriga qo&#39;ydik:</p>
+<ol>
+<li>400 ga bo&#39;linadigan yil — kabisa: 2000.</li>
+<li>Bu qatorga yetib kelgan yil 400 ga bo&#39;linmaydi. U 100 ga bo&#39;linsa — oddiy yil: 1900.</li>
+<li>Bu yerga yetib kelgan yil 100 ga bo&#39;linmaydi. U 4 ga bo&#39;linsa — kabisa: 2024.</li>
+<li>Qolgan hamma yillar — oddiy: 2026.</li>
+</ol>
+<p><strong>Boshqa yo&#39;l.</strong> Butun qoidani <code>and</code>, <code>or</code> va <code>not</code> bilan bitta shartga yozish mumkin. Uchta savolning javobini avval o&#39;zgaruvchilarga yozib olamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>kabisa_mantiq.py</code></p><pre><code class="language-python">yil = int(input(&quot;Yil: &quot;))
+b4 = yil % 4 == 0
+b100 = yil % 100 == 0
+b400 = yil % 400 == 0
+if (b4 and not b100) or b400:
+    print(&quot;Kabisa yili&quot;)
+else:
+    print(&quot;Oddiy yil&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kabisa_mantiq.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Yil: <kbd>2000</kbd>
+Kabisa yili
+</samp></pre></div>
+<p><code>b4</code>, <code>b100</code> va <code>b400</code> ning har biri — <code>True</code> yoki <code>False</code>: yil 4 ga, 100 ga va 400 ga bo&#39;linadimi (<code>b</code> — «bo&#39;linadi» so&#39;zidan). Shart qoidaning o&#39;zini aytadi: «4 ga bo&#39;linadi va 100 ga bo&#39;linmaydi, yoki 400 ga bo&#39;linadi».</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> Faqat <code>yil % 4 == 0</code> ni tekshirish: unda 1900 ham kabisa yili bo&#39;lib chiqadi. Yana bir xato — zanjirni 4 dan boshlash: 1900 soni 4 ga bo&#39;linadi, birinchi shart bajariladi va Python 100 haqidagi shartga yetib bormaydi.</p>
+</details><h3 id="3-vazifa-kalkulyator">3-vazifa. Kalkulyator</h3>
+<p>Dastur ikkita butun sonni va ular orasidagi amalni so&#39;rasin: <code>+</code>, <code>-</code>, <code>*</code> yoki <code>/</code>. Keyin natijani chiqarsin:</p>
+<pre><code class="language-text">Birinchi son: 12
+Amal (+ - * /): /
+Ikkinchi son: 4
+Natija: 3.0
+</code></pre>
+<p>Nolga bo&#39;lib bo&#39;lmaydi. Foydalanuvchi shunday qilmoqchi bo&#39;lsa, dastur xato bilan to&#39;xtamasin, buni o&#39;zi aytsin. Notanish amal yozilsa ham ogohlantirsin.</p>
+<details>
+<summary>Maslahat</summary><p>Amal — satr: uni <code>==</code> bilan <code>&quot;+&quot;</code>, <code>&quot;-&quot;</code>, <code>&quot;*&quot;</code> va <code>&quot;/&quot;</code> ga taqqoslang. Har bir amalga zanjirda bittadan yo&#39;l kerak, notanish amal uchun — <code>else</code>. Nolga bo&#39;lishni bo&#39;lishning o&#39;zidan oldin tekshiring: <code>amal == &quot;/&quot; and b == 0</code>.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>kalkulyator.py</code></p><pre><code class="language-python">a = int(input(&quot;Birinchi son: &quot;))
+amal = input(&quot;Amal (+ - * /): &quot;)
+amal = amal.strip()
+b = int(input(&quot;Ikkinchi son: &quot;))
+if amal == &quot;+&quot;:
+    print(f&quot;Natija: {a + b}&quot;)
+elif amal == &quot;-&quot;:
+    print(f&quot;Natija: {a - b}&quot;)
+elif amal == &quot;*&quot;:
+    print(f&quot;Natija: {a * b}&quot;)
+elif amal == &quot;/&quot; and b == 0:
+    print(&quot;0 ga bo&#39;linmaydi.&quot;)
+elif amal == &quot;/&quot;:
+    print(f&quot;Natija: {a / b}&quot;)
+else:
+    print(&quot;Bunday amal yo&#39;q.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kalkulyator.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Birinchi son: <kbd>12</kbd>
+Amal (+ - * /): <kbd>/</kbd>
+Ikkinchi son: <kbd>4</kbd>
+Natija: 3.0
+</samp></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kalkulyator.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Birinchi son: <kbd>7</kbd>
+Amal (+ - * /): <kbd>/</kbd>
+Ikkinchi son: <kbd>0</kbd>
+0 ga bo&#39;linmaydi.
+</samp></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kalkulyator.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Birinchi son: <kbd>5</kbd>
+Amal (+ - * /): <kbd>x</kbd>
+Ikkinchi son: <kbd>8</kbd>
+Bunday amal yo&#39;q.
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> Sonlarni <code>int()</code> bilan aylantirdik, amalni esa — yo&#39;q: u satr bo&#39;lib qoladi va satr bilan taqqoslanadi. Uni faqat <code>.strip()</code> bilan tozaladik: <code>+</code> dan keyin bo&#39;sh joy yozilib qolsa, <code>&quot;+ &quot; == &quot;+&quot;</code> — <code>False</code> bo&#39;lar edi. Zanjir amalga mos yo&#39;lni topadi. Bo&#39;lish uchun ikkita yo&#39;l bor, va ularning tartibi muhim: avval «bo&#39;lish va ikkinchi son nol» tekshiriladi, shundan keyingina — oddiy bo&#39;lish. <code>12 / 4</code> ning natijasi <code>3</code> emas, <code>3.0</code>: 2-darsda ko&#39;rganimizdek, <code>/</code> har doim kasr son beradi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Nolni blok ichidagi alohida <code>if</code> bilan tekshirish — «Blok ichida blok» bo&#39;limidagi kabi. Bunda bo&#39;lish uchun bitta yo&#39;l qoladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>kalkulyator_blok.py</code></p><pre><code class="language-python">a = int(input(&quot;Birinchi son: &quot;))
+amal = input(&quot;Amal (+ - * /): &quot;)
+amal = amal.strip()
+b = int(input(&quot;Ikkinchi son: &quot;))
+if amal == &quot;+&quot;:
+    print(f&quot;Natija: {a + b}&quot;)
+elif amal == &quot;-&quot;:
+    print(f&quot;Natija: {a - b}&quot;)
+elif amal == &quot;*&quot;:
+    print(f&quot;Natija: {a * b}&quot;)
+elif amal == &quot;/&quot;:
+    if b == 0:
+        print(&quot;0 ga bo&#39;linmaydi.&quot;)
+    else:
+        print(f&quot;Natija: {a / b}&quot;)
+else:
+    print(&quot;Bunday amal yo&#39;q.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kalkulyator_blok.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Birinchi son: <kbd>7</kbd>
+Amal (+ - * /): <kbd>/</kbd>
+Ikkinchi son: <kbd>0</kbd>
+0 ga bo&#39;linmaydi.
+</samp></pre></div>
+<p>Kasr sonlar bilan ham hisoblash uchun <code>int()</code> o&#39;rniga <code>float()</code> yozing.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> Nolni tekshirmaslik: unda <code>7 / 0</code> dasturni <code>ZeroDivisionError</code> (nolga bo&#39;lish xatosi) bilan to&#39;xtatadi: <code>division by zero</code>. Yana bir xato — ikki yo&#39;lning o&#39;rnini almashtirish: <code>elif amal == &quot;/&quot;:</code> yuqorida tursa, u har qanday bo&#39;lishni o&#39;ziga oladi va nol haqidagi shartga navbat kelmaydi.</p>
+</details><h2 id="qo-39-shimcha-manbalar">Qo&#39;shimcha manbalar</h2>
+<ul>
+<li><a href="/lessons/python/strings/">3-dars: Satrlar: matn bilan ishlash</a> (UZ) — <code>in</code> va <code>.isdigit()</code> ning <code>True</code> yoki <code>False</code> javoblari, javobni <code>.strip()</code> va <code>.lower()</code> bilan tozalash.</li>
+<li><a href="https://docs.python.org/3/tutorial/controlflow.html#tut-if" target="_blank" rel="noopener">The Python Tutorial: «if Statements»</a> (EN; <a href="https://docs.python.org/ru/3/tutorial/controlflow.html#tut-if" target="_blank" rel="noopener">ruscha tarjimasi</a> — RU) — Python mualliflarining o&#39;z qo&#39;llanmasi: <code>if</code>, <code>elif</code> va <code>else</code> bitta qisqa misolda. Shartlarning o&#39;zi haqida — <a href="https://docs.python.org/3/tutorial/datastructures.html#tut-conditions" target="_blank" rel="noopener">«More on Conditions»</a> bo&#39;limida (EN; <a href="https://docs.python.org/ru/3/tutorial/datastructures.html#tut-conditions" target="_blank" rel="noopener">ruscha tarjimasi</a> — RU): <code>and</code>, <code>or</code> va <code>not</code> ning bajarilish tartibi, <code>a &lt; b == c</code> kabi ketma-ket taqqoslash.</li>
+<li><a href="https://docs.python.org/3/builtins/stdtypes.html#truth" target="_blank" rel="noopener">Python hujjatlari: «Truth Value Testing»</a> (EN) — Python shart o&#39;rnida nimani «rost», nimani «yolg&#39;on» deb qabul qilishi; undan keyingi ikki bo&#39;limda — mantiqiy amallar va taqqoslash amallarining to&#39;liq jadvali.</li>
+<li><a href="https://python.sariq.dev/shartlar/10-if-else" target="_blank" rel="noopener">python.sariq.dev: «if-else»</a> va <a href="https://python.sariq.dev/shartlar/11-if-elif-else" target="_blank" rel="noopener">«Bir nechta shartlarni tekshirish»</a> (UZ) — shu mavzu boshqa muallif bayonida, qo&#39;shimcha mashqlar bilan: Anvar Narzullaevning «Dasturlash asoslari» ochiq kursidan. U yerda shartlar sikl va ro&#39;yxatdan keyin o&#39;tilgan, shuning uchun ba&#39;zi misollarda <code>for</code> uchraydi — u bilan keyingi darsda tanishamiz.</li>
+</ul>
+<p>Havolalar 2026-12-22 da tekshirilgan.</p>
+<p><strong>Keyingi dars:</strong> Sikl: for — bitta buyruqni dastur o&#39;zi ko&#39;p marta takrorlaydi.</p>
+</div><p class="v3-muted v3-checked">Bu sahifadagi kod Python 3.15 bilan tekshirilgan: natijalar shu versiyadan olingan. Boshqa versiyada xato xabarlari biroz boshqacha yozilishi mumkin.</p>
+    <nav class="v3-pn" aria-label="Kursdagi darslar">
+      <a class="v3-pn-prev" href="/lessons/python/strings/" rel="prev"><small>← Oldingi</small><b>Satrlar: matn bilan ishlash</b></a>
+      <a class="v3-pn-next" href="/lessons/python/for-loop/" rel="next"><small>Keyingi →</small><b>Sikl: for</b></a>
+    </nav>
+  </div>
+  <aside class="v3-side" aria-labelledby="v3-syl-h">
+    <h2 class="label" id="v3-syl-h"><a href="/lessons/python/">Python asoslari</a> · 12 ta dars</h2>
+    <ol class="v3-syl">
+    <li><a class="v3-syl-row" href="/lessons/python/first-program/"><span class="v3-syl-n">1-dars</span><span class="v3-syl-t">Birinchi dastur</span><span class="v3-syl-d">1:04</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/variables-and-types/"><span class="v3-syl-n">2-dars</span><span class="v3-syl-t">O&#39;zgaruvchilar va ma&#39;lumot turlari</span><span class="v3-syl-d">1:10</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/strings/"><span class="v3-syl-n">3-dars</span><span class="v3-syl-t">Satrlar: matn bilan ishlash</span><span class="v3-syl-d">1:12</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><span class="v3-syl-row" aria-current="page"><span class="v3-syl-n">4-dars</span><span class="v3-syl-t">Shartlar: if, elif, else</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"></span></span></li><li><a class="v3-syl-row" href="/lessons/python/for-loop/"><span class="v3-syl-n">5-dars</span><span class="v3-syl-t">Sikl: for</span><span class="v3-syl-d">1:20</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/while-loop/"><span class="v3-syl-n">6-dars</span><span class="v3-syl-t">Sikl: while</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/lists/"><span class="v3-syl-n">7-dars</span><span class="v3-syl-t">Ro&#39;yxatlar</span><span class="v3-syl-d">1:13</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/dictionaries/"><span class="v3-syl-n">8-dars</span><span class="v3-syl-t">Lug&#39;atlar</span><span class="v3-syl-d">1:17</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/functions/"><span class="v3-syl-n">9-dars</span><span class="v3-syl-t">Funksiyalar</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/files/"><span class="v3-syl-n">10-dars</span><span class="v3-syl-t">Fayllar bilan ishlash</span><span class="v3-syl-d">1:08</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/modules-and-pip/"><span class="v3-syl-n">11-dars</span><span class="v3-syl-t">Modullar va pip: tayyor kodni ulaymiz</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/word-count-project/"><span class="v3-syl-n">12-dars</span><span class="v3-syl-t">Kichik loyiha: matndagi so&#39;zlarni sanaymiz</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+  </ol>
+  </aside>
+</div>
+<div class="v3-band"><section class="frame v3-band-in" aria-label="Yangi darslar va yangiliklarni kuzatib boring.">
+  <p>Yangi darslar va yangiliklarni kuzatib boring.</p>
+  <div class="v3-band-btns"><a class="btn btn-blue" href="https://t.me/nfactorialuz" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg> Telegram kanal</a></div>
+</section></div>
+</main>
+<footer class="frame v3-foot" data-tma-hide>
+  <div class="v3-foot-brand">
+    <span class="lockup"><svg class="nf-logo lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/><circle cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span>
+    <span class="v3-foot-tag">Ilm bilan o&#39;s!</span>
+    <ul class="v3-social" aria-label="Ijtimoiy tarmoqlar"><li><a href="https://t.me/nfactorialuz" target="_blank" rel="me noopener" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg></a></li></ul>
+  </div>
+  <nav class="v3-foot-col" aria-label="Kompaniya"><span class="label">Kompaniya</span><a href="/projects/">Loyihalar</a><a href="/about/">Biz haqimizda</a><a href="/contact/">Aloqa</a></nav>
+  <nav class="v3-foot-col" aria-label="Bilim"><span class="label">Bilim</span><a href="/lessons/">Darslar</a><a href="/blog/">Blog</a><a href="/podcast/">Podkast</a><a href="/news/">Yangiliklar</a></nav>
+  <div class="v3-foot-col" data-lang-switch><span class="label">Til</span><a href="/lessons/python/conditions/" hreflang="uz" lang="uz" data-lang="uz" aria-current="true">O&#39;zbekcha</a></div>
+  <div class="v3-foot-bottom mono"><span>© 2026 nFactorial</span><a href="#top">Tepaga qaytish ↑</a></div>
+</footer>
+</body>
+</html>

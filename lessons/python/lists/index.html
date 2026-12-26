@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ro&#39;yxatlar — Python asoslari — nFactorial</title>
+<meta name="description" content="Python&#39;da ro&#39;yxatlar: indeks va kesim, append, insert, remove, pop, ro&#39;yxat bo&#39;ylab sikl, sum, min, max, sorted, split va join — misollar, vazifalar va yechimlari bilan.">
+<link rel="canonical" href="https://nfactorial.uz/lessons/python/lists/">
+<link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/python/lists/">
+<link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/python/lists/">
+<meta property="og:site_name" content="nFactorial">
+<meta property="og:title" content="Ro&#39;yxatlar — Python asoslari — nFactorial">
+<meta property="og:description" content="Python&#39;da ro&#39;yxatlar: indeks va kesim, append, insert, remove, pop, ro&#39;yxat bo&#39;ylab sikl, sum, min, max, sorted, split va join — misollar, vazifalar va yechimlari bilan.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://nfactorial.uz/lessons/python/lists/">
+<meta property="og:image" content="https://nfactorial.uz/assets/content/courses/python/lessons/07-lists/python-7-dars-royxatlar.jpg">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBF9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121311">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Blog" href="/rss/blog.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Yangiliklar" href="/rss/news.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Podkast" href="/rss/podcast.xml">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('nf_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark')}catch(e){}})()</script>
+<link rel="preload" href="/assets/figtree-latin-wght-normal-D_ZTVpCC.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/main-225cqIb2.css">
+<script type="module" src="/assets/main-DpGkkwwa.js"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Ro'yxatlar","description":"Python'da ro'yxatlar: indeks va kesim, append, insert, remove, pop, ro'yxat bo'ylab sikl, sum, min, max, sorted, split va join — misollar, vazifalar va yechimlari bilan.","thumbnailUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/07-lists/python-7-dars-royxatlar.jpg","contentUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/07-lists/python-7-dars-royxatlar.mp4","encodingFormat":"video/mp4","uploadDate":"2026-12-22","duration":"PT1M13S","url":"https://nfactorial.uz/lessons/python/lists/","publisher":{"@type":"Organization","name":"nFactorial","url":"https://nfactorial.uz","logo":{"@type":"ImageObject","url":"https://nfactorial.uz/favicon.svg"}},"isAccessibleForFree":true,"inLanguage":"uz"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bosh sahifa","item":"https://nfactorial.uz/"},{"@type":"ListItem","position":2,"name":"Darslar","item":"https://nfactorial.uz/lessons/"},{"@type":"ListItem","position":3,"name":"Boshlang'ich","item":"https://nfactorial.uz/lessons/beginner/"},{"@type":"ListItem","position":4,"name":"Python asoslari","item":"https://nfactorial.uz/lessons/python/"},{"@type":"ListItem","position":5,"name":"Ro'yxatlar","item":"https://nfactorial.uz/lessons/python/lists/"}]}</script>
+
+</head>
+<body class="v3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="v3glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="v3barg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AB0FF" stop-opacity=".95"/><stop offset="1" stop-color="#1976D2" stop-opacity=".35"/></linearGradient><linearGradient id="v3wave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BD65E"/><stop offset="1" stop-color="#2E9E4F"/></linearGradient></defs></svg>
+<a class="v3-skip" href="#content">Asosiy kontentga o&#39;tish</a>
+<div class="v3-top"><header class="frame v3-head">
+  <a class="v3-logo" href="/" aria-label="nFactorial — Bosh sahifa"><span class="lockup"><svg class="nf-logo nf-logo--anim lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><mask id="nf-m-head" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="60"><path class="nf-logo-mask" d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3V12L44.6 15.5V33.3" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#nf-m-head)"><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/></g><circle class="nf-logo-dot" cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span></a>
+  <nav id="site-nav" class="v3-nav hidden" aria-label="Menyu">
+    <a class="v3-nav-link" href="/projects/">Loyihalar</a><a class="v3-nav-link" href="/lessons/" aria-current="page">Darslar</a><a class="v3-nav-link" href="/blog/">Blog</a><a class="v3-nav-link" href="/podcast/">Podkast</a><a class="v3-nav-link" href="/about/">Biz haqimizda</a>
+    <div class="v3-nav-extra">
+      <a class="btn" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="v3-langs mono" data-lang-switch><a href="/lessons/python/lists/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    </div>
+  </nav>
+  <div class="v3-tools">
+    <button type="button" class="v3-icon-btn" data-theme-toggle aria-label="Tungi/kunduzgi rejim"><span class="v3-ico-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg></span><span class="v3-ico-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span></button>
+    <div class="v3-langs v3-langs--head mono" data-lang-switch><a href="/lessons/python/lists/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    <a class="btn v3-head-cta" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button type="button" class="v3-icon-btn v3-menu-btn" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menyu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header></div>
+<div id="lang-banner" class="v3-banner" hidden>
+  <span>Bu sahifa siz tanlagan tilda ham mavjud.</span>
+  <a href="#" data-banner-link class="u">O&#39;tish</a>
+  <button type="button" data-banner-dismiss class="v3-banner-x" aria-label="Yopish">✕</button>
+</div>
+<main id="content">
+<div class="v3-paper"><header class="frame v3-ph">
+  <div class="v3-ph-text">
+    <nav class="v3-crumbs" aria-label="Sahifa yo&#39;li"><ol><li><a href="/">Bosh sahifa</a></li><li><a href="/lessons/">Darslar</a></li><li><a href="/lessons/beginner/">Boshlang&#39;ich</a></li><li><a href="/lessons/python/">Python asoslari</a></li><li aria-current="page">Ro&#39;yxatlar</li></ol></nav>
+    <p class="label v3-ph-label"><span>7-dars · 1:13</span><span class="v3-lvl v3-lv1"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" class="v3-bars"><rect x="0.5" y="8" width="3" height="3.5" rx=".6" fill="currentColor" fill-opacity="1"/><rect x="4.5" y="4.5" width="3" height="7" rx=".6" fill="currentColor" fill-opacity="0.25"/><rect x="8.5" y="1" width="3" height="10.5" rx=".6" fill="currentColor" fill-opacity="0.25"/></svg>Boshlang&#39;ich</span></p>
+    <h1 class="v3-ph-h1">Ro&#39;yxatlar</h1>
+    
+    
+  </div>
+  
+</header></div>
+<div class="frame v3-article">
+  <div class="v3-main">
+    <figure class="v3-player">
+  <video controls preload="none" playsinline width="1920" height="1080" poster="/assets/content/courses/python/lessons/07-lists/python-7-dars-royxatlar.jpg" aria-label="Ro&#39;yxatlar">
+    <source src="/assets/content/courses/python/lessons/07-lists/python-7-dars-royxatlar.mp4" type="video/mp4">
+    <a href="/assets/content/courses/python/lessons/07-lists/python-7-dars-royxatlar.mp4">Videoni ochish</a>
+  </video>
+</figure>
+    <div class="v3-prose"><p>O&#39;tgan darsda <code>while</code> sikli bilan tanishdik: dastur shart bajarilar ekan, bir ishni takrorlayveradi. Lekin har bir o&#39;zgaruvchimizda hali ham bittadan qiymat turibdi: bitta son yoki bitta satr. Bu darsda ko&#39;p qiymatni bitta nom ostida saqlaydigan <strong>ro&#39;yxat</strong> (<code>list</code>) bilan tanishamiz: unga element qo&#39;shamiz, undan element o&#39;chiramiz, uni sikl bilan aylanib chiqamiz va saralaymiz. Dars oxirida dasturingiz bir qatorga yozilgan baholarni o&#39;qib, ularning o&#39;rtachasini hisoblab bera oladi.</p>
+<p>Hayotda qiymatlar ko&#39;pincha yakka emas, guruh bo&#39;lib keladi: sinf jurnalidagi baholar, bozorlik ro&#39;yxati, telefondagi kontaktlar, pleylistdagi qo&#39;shiqlar. O&#39;ttiz o&#39;quvchining bahosi uchun o&#39;ttizta o&#39;zgaruvchi yaratish juda noqulay. Buning ustiga, qiymatlar nechta bo&#39;lishini oldindan bilmasligimiz ham mumkin. Ro&#39;yxat ikkala muammoni ham hal qiladi.</p>
+<p>Odatdagidek, har bir misol — alohida fayl. Uni o&#39;zingiz yozib, ishga tushirib ko&#39;ring. Python&#39;ni o&#39;rnatish va faylni ishga tushirish tartibi kurs sahifasidagi <a href="/lessons/python/#boshlashdan-oldin">«Boshlashdan oldin»</a> bo&#39;limida yozilgan.</p>
+<h2 id="beshta-o-39-zgaruvchi-o-39-rniga-bitta-ro-39-yxat">Beshta o&#39;zgaruvchi o&#39;rniga bitta ro&#39;yxat</h2>
+<p>Ali bu hafta matematikadan beshta baho oldi. Ularning o&#39;rtachasini hisoblamoqchimiz. Hozirgacha o&#39;rganganlarimiz bilan har bir bahoga alohida o&#39;zgaruvchi kerak bo&#39;ladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>besh_baho.py</code></p><pre><code class="language-python">baho1 = 4
+baho2 = 5
+baho3 = 3
+baho4 = 5
+baho5 = 5
+jami = baho1 + baho2 + baho3
+jami = jami + baho4 + baho5
+print(jami / 5)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python besh_baho.py</code></p><p class="v3-ex-note">Linux va macOS&#39;da: <code>python3 besh_baho.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>4.4
+</samp></pre></div>
+<p>Dastur ishlaydi, lekin noqulay. Oltinchi baho qo&#39;shilsa, uch joyni o&#39;zgartirish kerak: yangi o&#39;zgaruvchi yaratish, uni yig&#39;indiga qo&#39;shish va <code>5</code> ni <code>6</code> ga almashtirish. Baholar o&#39;ttizta bo&#39;lsa-chi? Ularni sikl bilan aylanib chiqa olmaymiz ham: <code>baho1</code> va <code>baho2</code> — alohida nomlar, Python ularni bir-biriga bog&#39;liq deb bilmaydi.</p>
+<p>Endi shu baholarni bitta ro&#39;yxatga yozamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>baholar.py</code></p><pre><code class="language-python">baholar = [4, 5, 3, 5, 5]
+print(baholar)
+print(len(baholar))
+print(sum(baholar))
+print(sum(baholar) / len(baholar))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python baholar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[4, 5, 3, 5, 5]
+5
+22
+4.4
+</samp></pre></div>
+<ul>
+<li><code>baholar</code> — bitta nom, uning ostida esa beshta qiymat turibdi. Ro&#39;yxat kvadrat qavs ichida yoziladi, qiymatlar vergul bilan ajratiladi.</li>
+<li><code>len(baholar)</code> baholar nechtaligini aytadi. 3-darsda satr uzunligini ham shu funksiya bilan o&#39;lchagan edik.</li>
+<li><code>sum(baholar)</code> hamma bahoni qo&#39;shib beradi. Bu funksiya bilan quyida, «Sonlar ro&#39;yxati» bo&#39;limida yaqinroq tanishamiz.</li>
+<li>Oltinchi baho qo&#39;shilsa, faqat birinchi qator o&#39;zgaradi: qavs ichiga yana bitta son yoziladi. Qolgan qatorlar o&#39;ttizta baho bilan ham o&#39;zgarishsiz ishlayveradi.</li>
+</ul>
+<p>Ro&#39;yxat bilan 3-darsda qisqa uchrashgan edik: <code>.split()</code> gapni so&#39;zlar ro&#39;yxatiga ajratgan edi. Endi uni boshidan, batafsil o&#39;rganamiz.</p>
+<h2 id="ro-39-yxat-yasash">Ro&#39;yxat yasash</h2>
+<p><strong>Ro&#39;yxat</strong> (inglizcha <em>list</em>) — bitta nom ostida, tartib bilan turgan bir nechta qiymat. Har bir qiymat ro&#39;yxatning <strong>elementi</strong> deyiladi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>royxat_yasash.py</code></p><pre><code class="language-python">savat = [&quot;olma&quot;, &quot;anor&quot;, &quot;nok&quot;]
+narxlar = [12000, 25000, 15000]
+aralash = [&quot;Ali&quot;, 16, 1.65, True]
+mehmonlar = []
+
+print(savat)
+print(len(savat))
+print(aralash)
+print(len(mehmonlar))
+print(type(savat))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python royxat_yasash.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[&#39;olma&#39;, &#39;anor&#39;, &#39;nok&#39;]
+3
+[&#39;Ali&#39;, 16, 1.65, True]
+0
+&lt;class &#39;list&#39;&gt;
+</samp></pre></div>
+<ul>
+<li>Element har qanday turdagi qiymat bo&#39;lishi mumkin: satr, butun son, kasr son, mantiqiy qiymat. Satrlar ro&#39;yxat ichida ham qo&#39;shtirnoq bilan yoziladi.</li>
+<li>Bitta ro&#39;yxatda har xil turdagi qiymatlar ham tura oladi (<code>aralash</code>). Lekin amalda ro&#39;yxatga odatda bir xil narsalar yig&#39;iladi: faqat mevalar, faqat narxlar.</li>
+<li><code>print()</code> ro&#39;yxatni kvadrat qavslari va vergullari bilan chiqaradi. 3-darsda ko&#39;rganimizdek, ichidagi satrlarni Python apostrof ichida ko&#39;rsatadi: <code>&#39;olma&#39;</code> — bu o&#39;sha <code>&quot;olma&quot;</code>.</li>
+<li><code>len()</code> ro&#39;yxatda nechta element borligini aytadi.</li>
+<li><code>[]</code> — <strong>bo&#39;sh ro&#39;yxat</strong>: ichida bitta ham element yo&#39;q, uzunligi <code>0</code>. Mehmonlar hali kelmagan, lekin ro&#39;yxat tayyor. Bo&#39;sh satr (<code>&quot;&quot;</code>) kabi, u ham kerakli narsa: ko&#39;p dasturlar bo&#39;sh ro&#39;yxatdan boshlab, uni asta-sekin to&#39;ldirib boradi.</li>
+<li>Ro&#39;yxatning turi — <code>list</code>.</li>
+</ul>
+<p>Ro&#39;yxatga nomni ko&#39;plikda qo&#39;yish qulay: <code>baholar</code>, <code>narxlar</code>, <code>ismlar</code>. Shunda nomning o&#39;zi ichida ko&#39;p qiymat borligini aytib turadi.</p>
+<h2 id="indeks-va-kesim-satrdagi-kabi">Indeks va kesim: satrdagi kabi</h2>
+<p>3-darsda satrning simvolini indeks bilan olgan edik: <code>shahar[0]</code>. Ro&#39;yxatda ham xuddi shunday, faqat endi indeks simvolni emas, elementni ko&#39;rsatadi.</p>
+<p>Savatga yana ikkita meva solamiz. Ro&#39;yxat uzun bo&#39;lgani uchun uni ikki qatorga yozdik: kvadrat qavs yopilmaguncha Python buni bitta buyruq deb o&#39;qiydi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>royxat_indeks.py</code></p><pre><code class="language-python">savat = [&quot;olma&quot;, &quot;anor&quot;, &quot;nok&quot;,
+         &quot;uzum&quot;, &quot;behi&quot;]
+print(savat[0])
+print(savat[1])
+print(savat[-1])
+print(savat[1].upper())
+print(savat[1][0])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python royxat_indeks.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>olma
+anor
+behi
+ANOR
+a
+</samp></pre></div>
+<p>Sanoq bu yerda ham 0 dan boshlanadi:</p>
+<pre><code class="language-text">element:  olma  anor  nok  uzum  behi
+indeks:     0     1    2     3     4
+oxiridan:  -5    -4   -3    -2    -1
+</code></pre>
+<ul>
+<li><code>savat[0]</code> — birinchi element, <code>savat[1]</code> — ikkinchisi. Ro&#39;yxatda beshta element bor, oxirgi indeks esa — <code>4</code>.</li>
+<li>Manfiy indeks oxiridan sanaydi: <code>savat[-1]</code> — oxirgi element. Ro&#39;yxat qanchalik uzun bo&#39;lmasin, oxirgisini <code>[-1]</code> bilan olasiz.</li>
+<li><code>savat[1]</code> — oddiy satr: <code>&quot;anor&quot;</code>. Demak, u bilan satrga oid hamma ishni qilsa bo&#39;ladi. <code>savat[1].upper()</code> uning metodini chaqiradi. <code>savat[1][0]</code> esa chapdan o&#39;ngga o&#39;qiladi: avval <code>savat[1]</code> — bu <code>&quot;anor&quot;</code>, keyin shu satrning <code>[0]</code> simvoli — <code>&quot;a&quot;</code>.</li>
+</ul>
+<p>Kesim ham satrdagidek yoziladi: kvadrat qavs ichida ikkita indeks va ular orasida ikki nuqta.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>royxat_kesim.py</code></p><pre><code class="language-python">savat = [&quot;olma&quot;, &quot;anor&quot;, &quot;nok&quot;,
+         &quot;uzum&quot;, &quot;behi&quot;]
+print(savat[0:2])
+print(savat[2:])
+print(savat[-2:])
+print(savat[0:1])
+print(savat)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python royxat_kesim.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[&#39;olma&#39;, &#39;anor&#39;]
+[&#39;nok&#39;, &#39;uzum&#39;, &#39;behi&#39;]
+[&#39;uzum&#39;, &#39;behi&#39;]
+[&#39;olma&#39;]
+[&#39;olma&#39;, &#39;anor&#39;, &#39;nok&#39;, &#39;uzum&#39;, &#39;behi&#39;]
+</samp></pre></div>
+<p>3-darsdagi rasmni eslang: sonlar elementlarning emas, ular orasidagi chiziqlarning raqami.</p>
+<pre><code class="language-text"> | olma | anor | nok | uzum | behi |
+ 0      1      2     3      4      5
+</code></pre>
+<ul>
+<li><code>savat[0:2]</code> — 0- va 2-chiziqlar orasidagi elementlar. Ikkinchi indeksdagi element (<code>nok</code>) kesimga kirmaydi.</li>
+<li><code>savat[2:]</code> — 2-chiziqdan oxirigacha, <code>savat[-2:]</code> — oxirgi ikkita element.</li>
+<li>Kesim — doim yangi ro&#39;yxat, ichida bitta element bo&#39;lsa ham: <code>savat[0:1]</code> — <code>[&#39;olma&#39;]</code>. <code>savat[0]</code> esa ro&#39;yxat emas, elementning o&#39;zi: <code>&quot;olma&quot;</code>.</li>
+<li>Oxirgi qatorga qarang: <code>savat</code> ning o&#39;zi o&#39;zgarmadi.</li>
+</ul>
+<p>Qadam ham ishlaydi: <code>savat[::-1]</code> — o&#39;sha elementlar teskari tartibda.</p>
+<h2 id="elementni-almashtirish-ro-39-yxat-o-39-zgaradi">Elementni almashtirish: ro&#39;yxat o&#39;zgaradi</h2>
+<p>Shu paytgacha ro&#39;yxat satrga juda o&#39;xshadi. Endi — eng muhim farq. 3-darsda satrning bitta simvolini almashtirib bo&#39;lmasligini ko&#39;rdik: <code>soz[0] = &quot;S&quot;</code> deb yozganimizda Python <code>TypeError</code> bilan to&#39;xtagan edi. Ro&#39;yxatning elementini esa almashtirish mumkin.</p>
+<p>Ali «3» bahosini qayta topshirib, «4» ga to&#39;g&#39;riladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>baho_tuzatish.py</code></p><pre><code class="language-python">baholar = [4, 5, 3, 5, 5]
+baholar[2] = 4
+print(baholar)
+
+baholar[0] = baholar[0] + 1
+print(baholar)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python baho_tuzatish.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[4, 5, 4, 5, 5]
+[5, 5, 4, 5, 5]
+</samp></pre></div>
+<ul>
+<li><code>baholar[2] = 4</code> — «2-indeksdagi elementning o&#39;rniga <code>4</code> ni yoz». Bu ham qiymat berish, faqat <code>=</code> ning chap tomonida nom emas, ro&#39;yxatning bitta o&#39;rni turibdi.</li>
+<li><code>baholar[0] = baholar[0] + 1</code> — 2-darsdagi <code>yosh = yosh + 1</code> ning o&#39;zi: Python avval <code>=</code> ning o&#39;ng tomonini hisoblaydi (<code>4 + 1</code>), keyin natijani 0-indeksdagi o&#39;ringa yozadi.</li>
+<li>Yangi ro&#39;yxat yasalmadi: o&#39;sha ro&#39;yxatning o&#39;zi o&#39;zgardi.</li>
+</ul>
+<p><strong>Satr o&#39;zgarmaydi, ro&#39;yxat o&#39;zgaradi.</strong> Bu farq dars oxirigacha yana bir necha marta kerak bo&#39;ladi.</p>
+<p>2-darsda <code>1,65</code> deb yozganimizda chiqqan <code>(1, 65)</code> — <em>tuple</em> edi: ro&#39;yxatning Python oddiy qavs ichida ko&#39;rsatadigan, o&#39;zgarmaydigan qarindoshi. Bu darsda u bilan ishlamaymiz.</p>
+<h2 id="qo-39-shish-va-o-39-chirish-append-insert-remove-pop">Qo&#39;shish va o&#39;chirish: append, insert, remove, pop</h2>
+<p>Ro&#39;yxatning faqat elementlari emas, uzunligi ham o&#39;zgaradi: unga element qo&#39;shish va undan element o&#39;chirish mumkin. Buning uchun ro&#39;yxatning o&#39;z metodlari bor. Do&#39;konga borishdan oldin xaridlar ro&#39;yxatini tuzamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xaridlar.py</code></p><pre><code class="language-python">xaridlar = [&quot;non&quot;, &quot;sut&quot;]
+xaridlar.append(&quot;olma&quot;)
+print(xaridlar)
+
+xaridlar.insert(0, &quot;tuz&quot;)
+print(xaridlar)
+
+xaridlar.remove(&quot;sut&quot;)
+print(xaridlar)
+
+oxirgi = xaridlar.pop()
+print(oxirgi)
+print(xaridlar)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xaridlar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[&#39;non&#39;, &#39;sut&#39;, &#39;olma&#39;]
+[&#39;tuz&#39;, &#39;non&#39;, &#39;sut&#39;, &#39;olma&#39;]
+[&#39;tuz&#39;, &#39;non&#39;, &#39;olma&#39;]
+olma
+[&#39;tuz&#39;, &#39;non&#39;]
+</samp></pre></div>
+<ul>
+<li><code>.append(x)</code> — <code>x</code> ni ro&#39;yxatning oxiriga qo&#39;shadi. Eng ko&#39;p ishlatiladigan metod — shu.</li>
+<li><code>.insert(i, x)</code> — <code>x</code> ni <code>i</code>-indeksga qo&#39;yadi. O&#39;sha yerda turgan va undan keyingi elementlar bittadan o&#39;ngga suriladi. <code>insert(0, &quot;tuz&quot;)</code> elementni ro&#39;yxat boshiga qo&#39;ydi.</li>
+<li><code>.remove(x)</code> — qiymati <code>x</code> ga teng elementni o&#39;chiradi. Bunday elementlar bir nechta bo&#39;lsa, faqat birinchisi o&#39;chadi.</li>
+<li><code>.pop()</code> — oxirgi elementni ro&#39;yxatdan olib tashlaydi va uni qaytaradi: biz uni <code>oxirgi</code> nomiga yozib oldik. Qavs ichida indeks berilsa, o&#39;sha indeksdagi element olinadi: <code>xaridlar.pop(0)</code> — birinchisi.</li>
+</ul>
+<p><strong>Bu metodlar ro&#39;yxatning o&#39;zini o&#39;zgartiradi.</strong> 3-darsda satr metodlari asl satrga tegmasdan, yangi satr qaytargan edi, shuning uchun <code>ism = ism.upper()</code> deb yozar edik. Ro&#39;yxatda aksincha: <code>xaridlar.append(&quot;olma&quot;)</code> ning o&#39;zi yetarli, natijani hech qayerga yozib olish kerak emas. <code>xaridlar = xaridlar.append(&quot;olma&quot;)</code> deb yozish esa xato; sababini xatolar bo&#39;limida ko&#39;ramiz.</p>
+<p>Ro&#39;yxatda biror element bor-yo&#39;qligini 3-darsdan tanish <code>in</code> amali aytadi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xarid_bormi.py</code></p><pre><code class="language-python">xaridlar = [&quot;tuz&quot;, &quot;non&quot;, &quot;olma&quot;]
+print(&quot;non&quot; in xaridlar)
+print(&quot;sut&quot; in xaridlar)
+print(&quot;ol&quot; in xaridlar)
+print(&quot;sut&quot; not in xaridlar)
+
+if &quot;sut&quot; not in xaridlar:
+    xaridlar.append(&quot;sut&quot;)
+print(xaridlar)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xarid_bormi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>True
+False
+False
+True
+[&#39;tuz&#39;, &#39;non&#39;, &#39;olma&#39;, &#39;sut&#39;]
+</samp></pre></div>
+<ul>
+<li>Satrda <code>in</code> bo&#39;lakni qidirgan edi: <code>&quot;ol&quot; in &quot;olma&quot;</code> — <code>True</code>. Ro&#39;yxatda u butun elementni qidiradi: <code>&quot;ol&quot; in xaridlar</code> — <code>False</code>, chunki ro&#39;yxatda <code>&quot;ol&quot;</code> degan element yo&#39;q.</li>
+<li><code>not in</code> — teskari savol: «ichida yo&#39;qmi?». Bu — 4-darsdagi <code>not</code> va <code>in</code> birga.</li>
+<li>Oxirgi uch qatorda <code>in</code> shart ichida turibdi: sut ro&#39;yxatda yo&#39;q bo&#39;lsagina, uni qo&#39;shamiz. Shu tufayli bitta narsa ro&#39;yxatga ikki marta yozilib qolmaydi.</li>
+</ul>
+<h2 id="ro-39-yxat-bo-39-ylab-sikl">Ro&#39;yxat bo&#39;ylab sikl</h2>
+<p>5-darsda <code>for</code> sikli satrning simvollarini bittalab olgan edi. Ro&#39;yxat bilan ham xuddi shunday ishlaydi: sikl o&#39;zgaruvchisi navbat bilan har bir elementga teng bo&#39;ladi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xarid_sikli.py</code></p><pre><code class="language-python">xaridlar = [&quot;non&quot;, &quot;sut&quot;]
+xaridlar.append(&quot;olma&quot;)
+for narsa in xaridlar:
+    print(narsa)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xarid_sikli.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>non
+sut
+olma
+</samp></pre></div>
+<ul>
+<li><code>for narsa in xaridlar:</code> — «<code>xaridlar</code> dagi har bir element uchun». Birinchi takrorlanishda <code>narsa</code> — <code>&quot;non&quot;</code>, ikkinchisida — <code>&quot;sut&quot;</code>, uchinchisida — <code>&quot;olma&quot;</code>. Elementlar tugagach, sikl ham tugaydi.</li>
+<li>Sikl o&#39;zgaruvchisining nomini o&#39;zimiz tanlaymiz. Ro&#39;yxat nomi ko&#39;plikda, element nomi birlikda bo&#39;lsa, kod gapdek o&#39;qiladi: <code>for baho in baholar</code>, <code>for ism in ismlar</code>.</li>
+<li>Ro&#39;yxatda nechta element borligini bilishimiz shart emas: sikl hammasini o&#39;zi aylanib chiqadi.</li>
+</ul>
+<p>Elementning tartib raqami ham kerak bo&#39;lsa, 5-darsda satr bilan qilganimizdek, indekslar bo&#39;ylab yuramiz: <code>range(len(xaridlar))</code>.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>raqamlangan.py</code></p><pre><code class="language-python">xaridlar = [&quot;non&quot;, &quot;sut&quot;, &quot;olma&quot;]
+for i in range(len(xaridlar)):
+    print(f&quot;{i + 1}. {xaridlar[i]}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python raqamlangan.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>1. non
+2. sut
+3. olma
+</samp></pre></div>
+<p><code>xaridlar[i]</code> — shu indeksdagi element. Odamlar 1 dan sanagani uchun ekranga <code>i + 1</code> ni chiqardik.</p>
+<p>Indeks yana bir joyda kerak bo&#39;ladi: elementni sikl ichida almashtirishda. <code>for baho in baholar:</code> ichida <code>baho = baho + 1</code> deb yozish ro&#39;yxatni o&#39;zgartirmaydi: o&#39;zgaradigani — faqat <code>baho</code> nomining qiymati. Ro&#39;yxatning o&#39;zini <code>for i in range(len(baholar)):</code> ichidagi <code>baholar[i] = baholar[i] + 1</code> o&#39;zgartiradi.</p>
+<h3 id="sikl-ichida-ro-39-yxat-yig-39-amiz">Sikl ichida ro&#39;yxat yig&#39;amiz</h3>
+<p>5-darsda yig&#39;indini sikl ichida yig&#39;gan edik: <code>jami = 0</code> dan boshlab, har bir takrorlanishda unga son qo&#39;shardik. Ro&#39;yxat ham shunday yig&#39;iladi: bo&#39;sh ro&#39;yxatdan boshlaymiz va kerakli elementlarni <code>.append()</code> bilan qo&#39;shib boramiz. Masalan, baholar ichidan faqat «4» va «5» larni ajratib olamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>yaxshi_baholar.py</code></p><pre><code class="language-python">baholar = [4, 5, 3, 5, 2, 4]
+yaxshi = []
+for baho in baholar:
+    if baho &gt;= 4:
+        yaxshi.append(baho)
+print(yaxshi)
+print(len(yaxshi))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python yaxshi_baholar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[4, 5, 5, 4]
+4
+</samp></pre></div>
+<p><code>yaxshi</code> avval bo&#39;sh. Sikl har bir bahoni ko&#39;rib chiqadi; shart bajarilsa, baho yangi ro&#39;yxatning oxiriga qo&#39;shiladi. <code>baholar</code> ning o&#39;zi o&#39;zgarmaydi.</p>
+<p>Ro&#39;yxatning asosiy kuchi shunda: elementlar nechta bo&#39;lishini oldindan bilish shart emas. O&#39;tgan darsdagi <code>while True</code> va <code>break</code> yordamida foydalanuvchi «tamom» deb yozmaguncha so&#39;rayveramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>royxat_tuzish.py</code></p><pre><code class="language-python">xaridlar = []
+while True:
+    narsa = input(&quot;Nima olamiz? &quot;)
+    if narsa == &quot;tamom&quot;:
+        break
+    xaridlar.append(narsa)
+
+print(len(xaridlar), &quot;ta narsa:&quot;)
+for narsa in xaridlar:
+    print(&quot;-&quot;, narsa)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python royxat_tuzish.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Nima olamiz? <kbd>non</kbd>
+Nima olamiz? <kbd>sut</kbd>
+Nima olamiz? <kbd>olma</kbd>
+Nima olamiz? <kbd>tamom</kbd>
+3 ta narsa:
+- non
+- sut
+- olma
+</samp></pre></div>
+<p>Har bir javob ro&#39;yxatning oxiriga qo&#39;shiladi. «tamom» so&#39;zi kelganda <code>break</code> siklni to&#39;xtatadi, shuning uchun bu so&#39;zning o&#39;zi ro&#39;yxatga tushmaydi. Dasturni qayta ishga tushirib, o&#39;nta narsa yozing — u o&#39;ntasini ham eslab qoladi. Alohida o&#39;zgaruvchilar bilan bunday dastur yozib bo&#39;lmas edi: ular nechta kerakligini oldindan bilmaymiz.</p>
+<h2 id="sonlar-ro-39-yxati-sum-min-max">Sonlar ro&#39;yxati: sum, min, max</h2>
+<p>Sonlar ro&#39;yxati bilan eng ko&#39;p qilinadigan hisoblar uchun tayyor funksiyalar bor:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>baho_hisobi.py</code></p><pre><code class="language-python">baholar = [4, 5, 3, 5, 5]
+print(sum(baholar))
+print(min(baholar))
+print(max(baholar))
+print(baholar.count(5))
+
+ortacha = sum(baholar) / len(baholar)
+print(f&quot;O&#39;rtacha: {ortacha:.1f}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python baho_hisobi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>22
+3
+5
+3
+O&#39;rtacha: 4.4
+</samp></pre></div>
+<ul>
+<li><code>sum()</code> — elementlar yig&#39;indisi, <code>min()</code> — eng kichik element, <code>max()</code> — eng kattasi.</li>
+<li><code>.count(5)</code> — ro&#39;yxatda <code>5</code> necha marta uchrashini sanaydi. Bu metodni 3-darsda satrda ko&#39;rgan edik; u ro&#39;yxatda ham bor.</li>
+<li>O&#39;rtacha qiymat — yig&#39;indining elementlar soniga bo&#39;linmasi: <code>sum(baholar) / len(baholar)</code>. <code>:.1f</code> nuqtadan keyin bir xona qoldiradi (3-dars).</li>
+</ul>
+<p><code>sum()</code> — 5-darsda o&#39;zimiz yozgan siklning tayyor ko&#39;rinishi. U mana shu uch qatorning ishini qiladi:</p>
+<pre><code class="language-python">jami = 0
+for baho in baholar:
+    jami = jami + baho
+</code></pre>
+<p>Ro&#39;yxat bo&#39;sh bo&#39;lsa, ehtiyot bo&#39;ling. <code>sum([])</code> — <code>0</code>, <code>len([])</code> ham <code>0</code>, o&#39;rtachani hisoblashda esa nolga bo&#39;lish kelib chiqadi: dastur <code>ZeroDivisionError: division by zero</code> xatosi bilan to&#39;xtaydi (<code>ZeroDivisionError</code> — nolga bo&#39;lish xatosi). <code>min()</code> va <code>max()</code> ham bo&#39;sh ro&#39;yxatda xato beradi. Ro&#39;yxat foydalanuvchidan kelayotgan bo&#39;lsa, avval <code>len()</code> bilan uning bo&#39;sh emasligini tekshiring.</p>
+<p><code>min()</code> va <code>max()</code> satrlar ro&#39;yxati bilan ham ishlaydi: ular saralangan ro&#39;yxatda birinchi va oxirgi turadigan so&#39;zni beradi. Python&#39;ning bu tartibi alifbo tartibiga o&#39;xshaydi, lekin undan farq qiladi: qayerda — keyingi bo&#39;limda, saralash bilan birga ko&#39;ramiz.</p>
+<p>5-darsda yig&#39;indini <code>sum</code> deb nomlamaslikni aytgan edik; endi sababi ko&#39;rinib turibdi: <code>sum</code> degan o&#39;zgaruvchi paydo bo&#39;lsa, <code>sum()</code> funksiyasining o&#39;zi ishlamay qoladi. Ro&#39;yxatga ham <code>list</code> deb nom bermang: bu ham Python&#39;ning o&#39;z nomi.</p>
+<h2 id="saralash-sorted-va-sort">Saralash: sorted() va .sort()</h2>
+<p><strong>Saralash</strong> (inglizcha <em>sorting</em>) — ro&#39;yxatni tartibga solish: sonlarni kichigidan kattasiga, so&#39;zlarni alifbo bo&#39;yicha. Python&#39;da buning ikki yo&#39;li bor va ularning farqi muhim. Besh o&#39;quvchining testdan olgan ballarini saralaymiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>saralash.py</code></p><pre><code class="language-python">ballar = [72, 95, 58, 88, 64]
+tartibli = sorted(ballar)
+print(tartibli)
+print(ballar)
+print(sorted(ballar, reverse=True))
+
+ballar.sort()
+print(ballar)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python saralash.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[58, 64, 72, 88, 95]
+[72, 95, 58, 88, 64]
+[95, 88, 72, 64, 58]
+[58, 64, 72, 88, 95]
+</samp></pre></div>
+<ul>
+<li><code>sorted(ballar)</code> — funksiya. U saralangan <strong>yangi</strong> ro&#39;yxat qaytaradi; <code>ballar</code> ning o&#39;zi o&#39;zgarmaydi — buni natijaning ikkinchi qatori ko&#39;rsatib turibdi.</li>
+<li><code>reverse=True</code> — <code>sorted()</code> ga qavs ichida beriladigan qo&#39;shimcha ko&#39;rsatma: «teskari tartibda», ya&#39;ni kattasidan kichigiga.</li>
+<li><code>ballar.sort()</code> — metod. U shu ro&#39;yxatning <strong>o&#39;zini</strong> saralaydi: yangi ro&#39;yxat yasamaydi va hech narsa qaytarmaydi. Teskari tartib uchun: <code>ballar.sort(reverse=True)</code>.</li>
+</ul>
+<p>Qaysi birini tanlash kerak? Asl tartib hali kerak bo&#39;lsa — <code>sorted()</code>. Kerak bo&#39;lmasa — <code>.sort()</code>.</p>
+<p>Satrlar alifbo bo&#39;yicha saralanadi. Lekin bu yerda ikkita kutilmagan narsa bor:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>alifbo.py</code></p><pre><code class="language-python">ismlar = [&quot;Sardor&quot;, &quot;Ali&quot;, &quot;Malika&quot;]
+print(sorted(ismlar))
+
+mevalar = [&quot;olma&quot;, &quot;Behi&quot;, &quot;o&#39;rik&quot;]
+print(sorted(mevalar))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python alifbo.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[&#39;Ali&#39;, &#39;Malika&#39;, &#39;Sardor&#39;]
+[&#39;Behi&#39;, &quot;o&#39;rik&quot;, &#39;olma&#39;]
+</samp></pre></div>
+<p>Ismlar kutilganidek saralandi. Mevalarda esa <code>Behi</code> boshiga chiqib oldi, <code>o&#39;rik</code> <code>olma</code> dan oldin keldi. Sababi: Python o&#39;zbek alifbosini bilmaydi. U so&#39;zlarni simvolma-simvol, har bir simvolning kompyuterdagi raqami (kodi) bo&#39;yicha solishtiradi. Bu raqamlarda lotin alifbosining hamma katta harflari kichik harflardan oldin, apostrof esa harflardan oldin turadi.</p>
+<ul>
+<li><code>Behi</code> katta harf bilan boshlangani uchun boshiga chiqdi. Katta-kichik harf aralash bo&#39;lsa, saralashdan oldin so&#39;zlarni bir xil ko&#39;rinishga keltiring: sikl ichida har bir so&#39;zning <code>.lower()</code> ini yangi ro&#39;yxatga yig&#39;ing va o&#39;sha ro&#39;yxatni saralang. (<code>.lower()</code> — satrning metodi, ro&#39;yxatda u yo&#39;q.)</li>
+<li>Alifboda <code>o&#39;</code>, <code>g&#39;</code>, <code>sh</code> va <code>ch</code> — bittadan harf, har birining o&#39;z o&#39;rni bor. Python uchun esa ular — ikkitadan simvol (3-dars). <code>o&#39;rik</code> da <code>o</code> dan keyin apostrof keladi, apostrof esa <code>l</code> dan oldin turadi — shuning uchun <code>o&#39;rik</code> <code>olma</code> dan oldinga o&#39;tib qoldi. So&#39;zlarni aynan o&#39;zbek alifbosi bo&#39;yicha saralash bu kursdan tashqarida qoladi.</li>
+</ul>
+<p>Endi bu va oldingi bo&#39;limdagi funksiyalarni birga ishlatamiz: test natijalaridan jami ballni, eng yuqori ballni va eng yaxshi uchta natijani chiqaramiz.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>natijalar.py</code></p><pre><code class="language-python">ballar = [72, 95, 58, 88, 64]
+print(sum(ballar))
+print(max(ballar))
+print(sorted(ballar))
+
+tartib = sorted(ballar, reverse=True)
+print(tartib[:3])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python natijalar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>377
+95
+[58, 64, 72, 88, 95]
+[95, 88, 72]
+</samp></pre></div>
+<p><code>tartib</code> — kattasidan kichigiga saralangan ro&#39;yxat. Uning dastlabki uchta elementi (<code>[:3]</code>) — eng yaxshi uchta natija. Saralash va kesim birga ko&#39;p ishlatiladi: «eng arzon beshta mahsulot», «eng ko&#39;p ball to&#39;plagan o&#39;nta o&#39;yinchi».</p>
+<h2 id="matn-va-ro-39-yxat-split-va-join">Matn va ro&#39;yxat: split() va join()</h2>
+<p>3-darsda <code>.split()</code> gapni so&#39;zlarga ajratgan edi. Endi uning natijasi nima ekanini bilamiz: bu — satrlar ro&#39;yxati. Qavs ichida ajratuvchi berilsa, satr o&#39;sha ajratuvchi turgan joylardan bo&#39;linadi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>ajratish.py</code></p><pre><code class="language-python">gap = &quot;Laylo bog&#39;dan olma terdi&quot;
+print(gap.split())
+
+sana = &quot;1991-09-01&quot;
+print(sana.split(&quot;-&quot;))
+
+javob = &quot;5,4,5,3&quot;
+print(javob.split(&quot;,&quot;))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python ajratish.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[&#39;Laylo&#39;, &quot;bog&#39;dan&quot;, &#39;olma&#39;, &#39;terdi&#39;]
+[&#39;1991&#39;, &#39;09&#39;, &#39;01&#39;]
+[&#39;5&#39;, &#39;4&#39;, &#39;5&#39;, &#39;3&#39;]
+</samp></pre></div>
+<ul>
+<li>Qavs bo&#39;sh bo&#39;lsa, satr bo&#39;sh joylardan bo&#39;linadi.</li>
+<li><code>sana.split(&quot;-&quot;)</code> satrni har bir <code>-</code> dan bo&#39;ladi. 3-darsda sanadan yil, oy va kunni kesim bilan, indekslarni sanab ajratgan edik; bu yo&#39;l osonroq.</li>
+<li><code>&quot;bog&#39;dan&quot;</code> qo&#39;shtirnoq ichida chiqdi, chunki uning ichida apostrof bor (3-dars). Bu ham oddiy satr.</li>
+<li><strong>Bo&#39;laklar — har doim satr:</strong> <code>&#39;1991&#39;</code>, <code>&#39;5&#39;</code>. <code>.split()</code> hech qachon son bermaydi. Bu juda ko&#39;p uchraydigan xatoning sababi; uni xatolar bo&#39;limida ko&#39;ramiz.</li>
+</ul>
+<p>Teskari ishni — ro&#39;yxatni bitta satrga ulashni — <code>.join()</code> metodi qiladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>birlashtirish.py</code></p><pre><code class="language-python">xaridlar = [&quot;non&quot;, &quot;sut&quot;, &quot;olma&quot;]
+print(&quot;, &quot;.join(xaridlar))
+print(&quot; &quot;.join(xaridlar))
+print(&quot;-&quot;.join(xaridlar))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python birlashtirish.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>non, sut, olma
+non sut olma
+non-sut-olma
+</samp></pre></div>
+<p><code>.join()</code> — ro&#39;yxatning emas, satrning metodi: nuqtadan oldin ajratuvchi turadi, qavs ichida esa — ro&#39;yxat. <code>&quot;, &quot;.join(xaridlar)</code> — «elementlarni orasiga vergul va bo&#39;sh joy qo&#39;yib ula». Natija — oddiy satr. Ro&#39;yxatni ekranga qavssiz va apostrofsiz chiqarishning eng oson yo&#39;li shu.</p>
+<p><code>.join()</code> faqat satrlar ro&#39;yxatini ulay oladi. Ro&#39;yxatda son bo&#39;lsa, <code>TypeError</code> chiqadi: sonlarni avval <code>str()</code> bilan satrga aylantirish kerak.</p>
+<p><code>.split()</code> va <code>.join()</code> birga juda foydali. Satrni o&#39;zgartirib bo&#39;lmaydi, lekin uni ro&#39;yxatga ajratib, har bir bo&#39;lagi ustida ishlab, qayta ulash mumkin. 3-darsda <code>.title()</code> o&#39;zbekcha ism-familiyani buzishini ko&#39;rgan edik (<code>Ra&#39;No</code>). Endi buni to&#39;g&#39;ri qila olamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>bosh_harf.py</code></p><pre><code class="language-python">ism = &quot;ra&#39;no karimova&quot;
+natija = []
+for soz in ism.split():
+    natija.append(soz.capitalize())
+print(natija)
+print(&quot; &quot;.join(natija))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python bosh_harf.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[&quot;Ra&#39;no&quot;, &#39;Karimova&#39;]
+Ra&#39;no Karimova
+</samp></pre></div>
+<p><code>ism.split()</code> ikkita so&#39;z beradi. Sikl har birining birinchi harfini <code>.capitalize()</code> bilan katta qilib, yangi ro&#39;yxatga qo&#39;shadi. <code>&quot; &quot;.join(natija)</code> esa ularni yana bitta satrga ulaydi.</p>
+<h3 id="eng-uzun-so-39-z">Eng uzun so&#39;z</h3>
+<p>Endi so&#39;zlar ro&#39;yxati bilan haqiqiy masala yechamiz: gapdagi eng uzun so&#39;zni topamiz.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>eng_uzun_soz.py</code></p><pre><code class="language-python">gap = &quot;Laylo bog&#39;dan qizil olma terdi&quot;
+sozlar = gap.split()
+
+eng_uzun = &quot;&quot;
+for soz in sozlar:
+    if len(soz) &gt; len(eng_uzun):
+        eng_uzun = soz
+
+print(len(sozlar), &quot;ta so&#39;z&quot;)
+print(&quot;Eng uzuni:&quot;, eng_uzun)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python eng_uzun_soz.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>5 ta so&#39;z
+Eng uzuni: bog&#39;dan
+</samp></pre></div>
+<p><code>eng_uzun</code> — «hozircha topilgan eng uzun so&#39;z». Avval u bo&#39;sh satr, uzunligi 0. Sikl so&#39;zlarni birma-bir ko&#39;radi va navbatdagi so&#39;z undan uzunroq bo&#39;lsa, <code>eng_uzun</code> ga shu so&#39;zni yozadi:</p>
+<ol>
+<li><code>Laylo</code> — 5 ta simvol, 5 &gt; 0: <code>eng_uzun</code> endi <code>&quot;Laylo&quot;</code>.</li>
+<li><code>bog&#39;dan</code> — 7 ta simvol (apostrof ham sanaladi), 7 &gt; 5: <code>eng_uzun</code> endi <code>&quot;bog&#39;dan&quot;</code>.</li>
+<li><code>qizil</code>, <code>olma</code>, <code>terdi</code> — 7 dan uzun emas: hech narsa o&#39;zgarmaydi.</li>
+</ol>
+<p>Sikl tugaganda <code>eng_uzun</code> da butun gapdagi eng uzun so&#39;z qoladi. <code>max()</code> ning ishini bu yerda o&#39;zimiz bajardik, faqat sonlarni emas, so&#39;zlarning uzunligini solishtirdik. Bir xil uzunlikdagi so&#39;zlar bo&#39;lsa, birinchisi qoladi: <code>&gt;</code> faqat uzunroq so&#39;zni o&#39;tkazadi.</p>
+<p>3-darsda gapni so&#39;zlarga ajratgan edik. Bu darsda so&#39;zlarni ro&#39;yxatda saqladik va ular ichidan keraklisini topdik. Keyingi darsda nima necha marta uchrashini lug&#39;at yordamida sanashni o&#39;rganamiz: avval so&#39;zdagi harflarni. Butun bir matndagi so&#39;zlarni esa kurs oxiridagi loyihada sanaymiz.</p>
+<h2 id="ikki-nom-bitta-ro-39-yxat">Ikki nom, bitta ro&#39;yxat</h2>
+<p>Ali xaridlar ro&#39;yxatini tuzdi. Malika undan nusxa olib, o&#39;zinikiga shokolad qo&#39;shmoqchi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>nusxa.py</code></p><pre><code class="language-python">ali_royxati = [&quot;non&quot;, &quot;sut&quot;]
+malika_royxati = ali_royxati
+malika_royxati.append(&quot;shokolad&quot;)
+print(ali_royxati)
+print(malika_royxati)
+
+sardor_royxati = ali_royxati.copy()
+sardor_royxati.append(&quot;olma&quot;)
+print(ali_royxati)
+print(sardor_royxati)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python nusxa.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[&#39;non&#39;, &#39;sut&#39;, &#39;shokolad&#39;]
+[&#39;non&#39;, &#39;sut&#39;, &#39;shokolad&#39;]
+[&#39;non&#39;, &#39;sut&#39;, &#39;shokolad&#39;]
+[&#39;non&#39;, &#39;sut&#39;, &#39;shokolad&#39;, &#39;olma&#39;]
+</samp></pre></div>
+<p>Natijaning birinchi ikki qatoriga qarang: shokolad Alining ro&#39;yxatida ham paydo bo&#39;ldi!</p>
+<p>2-darsda aytganimizdek, o&#39;zgaruvchi — qiymatga berilgan nom. (O&#39;sha darsdagi «quti» o&#39;xshatishi bu yerda yaramaydi: bitta ro&#39;yxat ikkita qutida tura olmaydi, ikkita nomi esa bo&#39;la oladi.) <code>malika_royxati = ali_royxati</code> qatori yangi ro&#39;yxat yasamaydi: u bor ro&#39;yxatga ikkinchi nom beradi.</p>
+<pre><code class="language-text">ali_royxati -----+
+                 +--&gt; [&quot;non&quot;, &quot;sut&quot;]
+malika_royxati --+
+</code></pre>
+<p>Ro&#39;yxat bitta, nomi ikkita — bir odamning ismi va laqabi kabi. Qaysi nom orqali o&#39;zgartirmaylik, o&#39;zgaradigani — o&#39;sha yagona ro&#39;yxat.</p>
+<p>Haqiqiy nusxani <code>.copy()</code> metodi yasaydi: <code>ali_royxati.copy()</code> — elementlari xuddi shunday bo&#39;lgan <strong>yangi</strong> ro&#39;yxat. Shuning uchun Sardor qo&#39;shgan olma Alining ro&#39;yxatiga tushmadi. Kesim ham yangi ro&#39;yxat berishini ko&#39;rgan edik, shu sababli nusxani <code>ali_royxati[:]</code> deb ham olsa bo&#39;ladi (ikkala indeks ham yozilmagan kesim: boshidan oxirigacha).</p>
+<p>Sonlar va satrlar bilan nega bunday bo&#39;lmagan edi? Chunki ularning o&#39;zini o&#39;zgartirib bo&#39;lmaydi. <code>b = a</code> dan keyin <code>b = b + 1</code> deb yozsak, <code>b</code> nomiga yangi qiymat yoziladi, <code>a</code> ga esa hech narsa bo&#39;lmaydi. Ro&#39;yxatni esa joyida o&#39;zgartirish mumkin (<code>.append()</code>, <code>baholar[2] = 4</code>), shuning uchun bir nom orqali qilingan o&#39;zgarish ikkinchisida ham ko&#39;rinadi.</p>
+<h2 id="amalda-qayerda-ishlatiladi">Amalda qayerda ishlatiladi</h2>
+<p><strong>Kundalik ilovalar.</strong> Savat, pleylist, chatlar ro&#39;yxati — foydalanuvchi ko&#39;radigan har bir ro&#39;yxat bilan shu darsdagi ishlar qilinadi: oxiriga qo&#39;shiladi, o&#39;chiriladi, saralanadi. Telegram uchun bot yozsangiz, buni o&#39;zingiz ko&#39;rasiz: yangi xabarlar dasturingizga bittalab emas, ro&#39;yxat bo&#39;lib keladi. Telegram&#39;ning Bot API hujjatida <code>getUpdates</code> so&#39;rovi yangiliklar ro&#39;yxatini («an Array of Update objects») qaytarishi yozilgan.</p>
+<p><strong>Python&#39;ning o&#39;zi.</strong> Python&#39;ning ko&#39;p tayyor vositalari javobni ro&#39;yxat qilib qaytaradi: <code>.split()</code> va <code>sorted()</code> ni ko&#39;rdik. Ko&#39;p qatorli matn bilan ishlaydigan dasturlar ham uni odatda qatorlar ro&#39;yxatiga aylantirib oladi. Matnni 3-darsdagi <code>\n</code> — yangi qatorga o&#39;tish — bo&#39;yicha bo&#39;lsak, har bir qator alohida element bo&#39;ladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>matn_qatorlari.py</code></p><pre><code class="language-python">matn = &quot;non\nsut\nolma&quot;
+qatorlar = matn.split(&quot;\n&quot;)
+print(qatorlar)
+print(len(qatorlar), &quot;ta qator&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python matn_qatorlari.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[&#39;non&#39;, &#39;sut&#39;, &#39;olma&#39;]
+3 ta qator
+</samp></pre></div>
+<p>10-darsda xuddi shu ishni fayldan o&#39;qilgan matn bilan qilamiz.</p>
+<p><strong>Jadvallar: pandas.</strong> pandas — jadvallar bilan ishlash uchun Python&#39;ga qo&#39;shimcha o&#39;rnatiladigan mashhur kutubxona, ya&#39;ni boshqalar yozgan tayyor kod. Unda jadvalning har bir ustunini ro&#39;yxat qilib berish mumkin: ismlar ro&#39;yxati, yoshlar ro&#39;yxati. pandas&#39;ning boshlovchilar uchun qo&#39;llanmasidagi birinchi jadval ham shunday yasalgan: uchta ustun — uchta ro&#39;yxat. pandas bilan «Ma&#39;lumotlar tahlili asoslari» kursida ishlaymiz.</p>
+<p><strong>Ichkarida: o&#39;sadigan massiv.</strong> Python ro&#39;yxatni xotirada qanday saqlaydi? Python hujjatlariga ko&#39;ra, python.org&#39;dan o&#39;rnatiladigan Python&#39;da (u CPython deb ataladi) ro&#39;yxat — uzunligi o&#39;zgara oladigan massiv (array): elementlarning xotiradagi manzillari ketma-ket, yonma-yon yozib qo&#39;yilgan. Bundan ikki narsa kelib chiqadi:</p>
+<ul>
+<li>Element indeks bo&#39;yicha bir zumda topiladi. <code>baholar[2]</code> ham, million elementli ro&#39;yxatning oxirgi elementi ham bir xil tez olinadi: Python ro&#39;yxatni boshidan sanab chiqmaydi.</li>
+<li><code>.append()</code> uchun joy zaxirasi bilan olinadi. Massiv to&#39;lganda Python uni biroz ortig&#39;i bilan kattalashtiradi, shuning uchun keyingi bir necha <code>.append()</code> tez o&#39;tadi.</li>
+</ul>
+<p>Massiv nima va u qanday o&#39;sishini «Ma&#39;lumotlar tuzilmalari (Data structures)» kursining 1-darsi ochib beradi.</p>
+<h2 id="ko-39-p-uchraydigan-xatolar">Ko&#39;p uchraydigan xatolar</h2>
+<p><strong>1. Indeks ro&#39;yxat chegarasidan chiqib ketgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_royxat_indeks.py</code></p><pre><code class="language-python">ismlar = [&quot;Ali&quot;, &quot;Malika&quot;, &quot;Sardor&quot;]
+print(len(ismlar))
+print(ismlar[3])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_royxat_indeks.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>3
+Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_royxat_indeks.py&quot;, line 3, in &lt;module&gt;
+    print(ismlar[3])
+          ~~~~~~^^^
+IndexError: list index out of range
+</samp></pre></div>
+<p><code>IndexError</code> — indeks xatosi: <code>list index out of range</code> — «indeks ro&#39;yxat chegarasidan tashqarida». Bu 3-darsdagi xatoning o&#39;zi: ro&#39;yxatda uchta element bor, lekin sanoq 0 dan boshlangani uchun oxirgi indeks — <code>2</code>. Oxirgi element kerak bo&#39;lsa, <code>ismlar[-1]</code> deb yozing.</p>
+<p>Bo&#39;sh ro&#39;yxatda esa hatto <code>[0]</code> ham yo&#39;q: undan element olishga urinish ham shu xatoni beradi.</p>
+<p>Yo&#39;q indeksga qiymat berib ham bo&#39;lmaydi: <code>ismlar[3] = &quot;Laylo&quot;</code> — yana <code>IndexError</code> (<code>list assignment index out of range</code>). Ro&#39;yxat <code>=</code> bilan uzaymaydi; yangi element <code>.append()</code> bilan qo&#39;shiladi.</p>
+<p><strong>2. <code>.sort()</code> ning natijasi nomga yozilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_sort.py</code></p><pre><code class="language-python">baholar = [4, 5, 3, 5, 5]
+baholar = baholar.sort()
+print(baholar)
+print(baholar[0])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_sort.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>None
+Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_sort.py&quot;, line 4, in &lt;module&gt;
+    print(baholar[0])
+          ~~~~~~~^^^
+TypeError: &#39;NoneType&#39; object is not subscriptable
+</samp></pre></div>
+<p>Avval ekranga <code>None</code> chiqdi. <code>None</code> — Python&#39;ning «hech narsa yo&#39;q» degan maxsus qiymati. <code>.sort()</code> ro&#39;yxatni joyida saralaydi va hech narsa qaytarmaydi, ya&#39;ni <code>None</code> qaytaradi. Biz shu <code>None</code> ni <code>baholar</code> nomiga yozdik va ro&#39;yxatimizni yo&#39;qotdik.</p>
+<p>Keyingi qator esa dasturni to&#39;xtatdi: <code>&#39;NoneType&#39; object is not subscriptable</code> — «<code>None</code> dan indeks bilan element olib bo&#39;lmaydi». Bu xabarni ko&#39;rsangiz, yuqoriroqdan ro&#39;yxat nomiga <code>None</code> yozilgan qatorni qidiring.</p>
+<p>To&#39;g&#39;risi — ikki yo&#39;ldan biri: <code>baholar.sort()</code> (nomga qayta yozmasdan) yoki <code>baholar = sorted(baholar)</code>. <code>.append()</code>, <code>.insert()</code> va <code>.remove()</code> ham <code>None</code> qaytaradi, demak <code>xaridlar = xaridlar.append(&quot;olma&quot;)</code> ham ro&#39;yxatni yo&#39;qotadi. Bu yerda satr metodlaridan qolgan odat chalg&#39;itadi: satrda <code>ism = ism.upper()</code> deb yozish shart edi, ro&#39;yxat metodlarida esa bunday yozish — xato.</p>
+<p>Teskari xato ham bor: <code>sorted(baholar)</code> ni yozib, natijasini hech qayerga yozib olmaslik. <code>sorted()</code> ro&#39;yxatga tegmaydi, shuning uchun <code>baholar</code> avvalgidek qoladi — 3-darsdagi <code>ism.upper()</code> kabi.</p>
+<p><strong>3. <code>b = a</code> — nusxa emas.</strong> Yuqorida ko&#39;rdik: <code>=</code> yangi ro&#39;yxat yasamaydi, bor ro&#39;yxatga ikkinchi nom beradi. Shuning uchun <code>tartibli = ballar</code> dan keyin yozilgan <code>tartibli.sort()</code> <code>ballar</code> ni ham saralab qo&#39;yadi — xato xabarisiz. Asl tartib ham kerak bo&#39;lsa: <code>tartibli = sorted(ballar)</code> yoki <code>tartibli = ballar.copy()</code>.</p>
+<p><strong>4. <code>.split()</code> bergan ro&#39;yxatda sonlar emas, satrlar turadi.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_split.py</code></p><pre><code class="language-python">javob = &quot;5 4 5 3&quot;
+baholar = javob.split()
+print(baholar)
+print(sum(baholar))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_split.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>[&#39;5&#39;, &#39;4&#39;, &#39;5&#39;, &#39;3&#39;]
+Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_split.py&quot;, line 4, in &lt;module&gt;
+    print(sum(baholar))
+          ~~~^^^^^^^^^
+TypeError: unsupported operand type(s) for +: &#39;int&#39; and &#39;str&#39;
+</samp></pre></div>
+<p>Birinchi <code>print()</code> hammasini ko&#39;rsatib turibdi: elementlar apostrof ichida, demak ular — satr. <code>sum()</code> hisobni <code>0</code> dan boshlaydi va unga <code>&quot;5&quot;</code> ni qo&#39;shmoqchi bo&#39;ladi. Son bilan satrni esa qo&#39;shib bo&#39;lmaydi: bu xabarni 2-darsda ko&#39;rgan edik.</p>
+<p>Bundan ham yomoni — xato xabari chiqmaydigan holat:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_matn_son.py</code></p><pre><code class="language-python">narxlar = &quot;9000 12000 800&quot;.split()
+print(max(narxlar))
+print(sorted(narxlar))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_matn_son.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>9000
+[&#39;12000&#39;, &#39;800&#39;, &#39;9000&#39;]
+</samp></pre></div>
+<p>Eng katta narx — <code>9000</code>, eng arzoni (saralangan ro&#39;yxatning boshidagisi) esa — <code>12000</code>?! Python bu yerda sonlarni emas, satrlarni solishtirdi. Satrlar esa so&#39;zlar kabi, birinchi simvolidan boshlab solishtiriladi: <code>&quot;9&quot;</code> raqami <code>&quot;1&quot;</code> dan keyin turadi, demak <code>&quot;9000&quot;</code> satri <code>&quot;12000&quot;</code> dan «katta».</p>
+<p>Davosi: har bir bo&#39;lakni <code>int()</code> bilan songa aylantirib, yangi ro&#39;yxat yig&#39;ing.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>matndan_son.py</code></p><pre><code class="language-python">bolaklar = &quot;9000 12000 800&quot;.split()
+narxlar = []
+for bolak in bolaklar:
+    narxlar.append(int(bolak))
+print(narxlar)
+print(max(narxlar))
+print(sorted(narxlar))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python matndan_son.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[9000, 12000, 800]
+12000
+[800, 9000, 12000]
+</samp></pre></div>
+<p>Endi ro&#39;yxatda apostroflar yo&#39;q: elementlar — sonlar, hisob ham to&#39;g&#39;ri.</p>
+<p><strong>5. Ro&#39;yxatda yo&#39;q element o&#39;chirilmoqda.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_remove.py</code></p><pre><code class="language-python">xaridlar = [&quot;non&quot;, &quot;sut&quot;]
+xaridlar.remove(&quot;olma&quot;)
+print(xaridlar)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_remove.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_remove.py&quot;, line 2, in &lt;module&gt;
+    xaridlar.remove(&quot;olma&quot;)
+    ~~~~~~~~~~~~~~~^^^^^^^^
+ValueError: list.remove(x): x not in list
+</samp></pre></div>
+<p><code>ValueError</code> — qiymat xatosi: <code>x not in list</code> — «bunday qiymat ro&#39;yxatda yo&#39;q». O&#39;chirishdan oldin tekshiring: <code>if &quot;olma&quot; in xaridlar:</code> va shu blok ichida <code>xaridlar.remove(&quot;olma&quot;)</code>. Bo&#39;sh ro&#39;yxatda <code>.pop()</code> ham xato beradi.</p>
+<p><strong>6. Sikl aylanib chiqayotgan ro&#39;yxatdan element o&#39;chirilmoqda.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_sikl_remove.py</code></p><pre><code class="language-python">baholar = [5, 2, 2, 4, 2]
+for baho in baholar:
+    if baho == 2:
+        baholar.remove(baho)
+print(baholar)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_sikl_remove.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[5, 4, 2]
+</samp></pre></div>
+<p>Hamma «2» larni o&#39;chirmoqchi edik, lekin bittasi qolib ketdi. Xato xabari ham yo&#39;q. Sababi: element o&#39;chirilganda undan keyingilar bittadan chapga suriladi, sikl esa keyingi o&#39;ringa o&#39;tib, surilib kelgan elementni «hatlab» ketadi.</p>
+<p>Qoida: sikl aylanib chiqayotgan ro&#39;yxatga shu sikl ichida element qo&#39;shmang va undan element o&#39;chirmang. Buning o&#39;rniga keraklilarini yangi ro&#39;yxatga yig&#39;ing — <code>yaxshi_baholar.py</code> da shunday qilgan edik. Yoki <code>for</code> o&#39;rniga <code>while</code> yozing: <code>while 2 in baholar:</code> va shu blok ichida <code>baholar.remove(2)</code>.</p>
+<h2 id="yangi-so-39-zlar">Yangi so&#39;zlar</h2>
+<ul>
+<li><strong>Ro&#39;yxat</strong> (list) — bitta nom ostida, tartib bilan turgan bir nechta qiymat: <code>[4, 5, 3]</code>.</li>
+<li><strong>Element</strong> (element) — ro&#39;yxatdagi bitta qiymat.</li>
+<li><strong>Bo&#39;sh ro&#39;yxat</strong> (empty list) — ichida bitta ham element yo&#39;q ro&#39;yxat: <code>[]</code>.</li>
+<li><strong>Saralash</strong> (sorting) — ro&#39;yxatni tartibga solish: sonlarni kichigidan kattasiga, so&#39;zlarni alifbo bo&#39;yicha.</li>
+<li><strong>None</strong> — Python&#39;ning «hech narsa yo&#39;q» degan maxsus qiymati. <code>.sort()</code> va <code>.append()</code> kabi metodlar shuni qaytaradi.</li>
+</ul>
+<h2 id="xulosa">Xulosa</h2>
+<ul>
+<li>Ro&#39;yxat ko&#39;p qiymatni bitta nom ostida, tartib bilan saqlaydi: <code>baholar = [4, 5, 3]</code>. Indeks, kesim, <code>len()</code> va <code>in</code> unda satrdagi kabi ishlaydi.</li>
+<li>Satrdan farqli ravishda, ro&#39;yxat o&#39;zgaradi: <code>baholar[2] = 4</code> elementni almashtiradi, <code>.append()</code> va <code>.insert()</code> qo&#39;shadi, <code>.remove()</code> va <code>.pop()</code> o&#39;chiradi. Bu metodlar ro&#39;yxatning o&#39;zini o&#39;zgartiradi, natijasini nomga yozmang.</li>
+<li><code>for element in royxat:</code> har bir elementni navbat bilan beradi. Yangi ro&#39;yxat bo&#39;sh ro&#39;yxatdan boshlab, sikl ichida <code>.append()</code> bilan yig&#39;iladi.</li>
+<li><code>sum()</code>, <code>min()</code>, <code>max()</code> sonlar ro&#39;yxatini hisoblaydi. <code>sorted()</code> saralangan yangi ro&#39;yxat qaytaradi, <code>.sort()</code> esa shu ro&#39;yxatning o&#39;zini saralaydi.</li>
+<li><code>.split()</code> satrni ro&#39;yxatga ajratadi (bo&#39;laklar — doim satr), <code>.join()</code> ro&#39;yxatni satrga ulaydi. <code>b = a</code> nusxa olmaydi, ikkinchi nom beradi; nusxa — <code>a.copy()</code>.</li>
+</ul>
+<h2 id="vazifalar">Vazifalar</h2>
+<p>Avval o&#39;zingiz yechib ko&#39;ring. Qiynalsangiz, maslahatni oching. Yechimni esa eng oxirida, o&#39;z javobingiz bilan solishtirish uchun oching.</p>
+<h3 id="1-vazifa-ismlar-ro-39-yxati">1-vazifa. Ismlar ro&#39;yxati</h3>
+<p>Beshta ismdan ro&#39;yxat tuzing: Sardor, Ali, Malika, Laylo, Bobur — aynan shu tartibda. Dastur birinchi va oxirgi ismni chiqarsin, keyin ro&#39;yxatga Zarinani qo&#39;shsin, ismlar nechta bo&#39;lganini aytsin va hammasini alifbo tartibida, har birini alohida qatorda chiqarsin:</p>
+<pre><code class="language-text">Birinchi: Sardor
+Oxirgi: Bobur
+Jami: 6 ta
+Ali
+Bobur
+Laylo
+Malika
+Sardor
+Zarina
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Birinchi element — <code>[0]</code>, oxirgisi — <code>[-1]</code>. Qo&#39;shish uchun <code>.append()</code>, sanash uchun <code>len()</code> kerak. Saralangan ro&#39;yxatni <code>sorted()</code> beradi; uni <code>for</code> sikli bilan aylanib chiqing.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>besh_ism.py</code></p><pre><code class="language-python">ismlar = [&quot;Sardor&quot;, &quot;Ali&quot;,
+          &quot;Malika&quot;, &quot;Laylo&quot;,
+          &quot;Bobur&quot;]
+print(&quot;Birinchi:&quot;, ismlar[0])
+print(&quot;Oxirgi:&quot;, ismlar[-1])
+
+ismlar.append(&quot;Zarina&quot;)
+print(&quot;Jami:&quot;, len(ismlar), &quot;ta&quot;)
+for ism in sorted(ismlar):
+    print(ism)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python besh_ism.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Birinchi: Sardor
+Oxirgi: Bobur
+Jami: 6 ta
+Ali
+Bobur
+Laylo
+Malika
+Sardor
+Zarina
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> <code>ismlar[0]</code> va <code>ismlar[-1]</code> ro&#39;yxatning ikki chetidagi elementlarni beradi. <code>.append(&quot;Zarina&quot;)</code> ro&#39;yxatning o&#39;zini uzaytiradi, shuning uchun <code>len()</code> endi <code>6</code> ni qaytaradi. <code>sorted(ismlar)</code> saralangan yangi ro&#39;yxat yasaydi, <code>for</code> sikli esa uning elementlarini bittalab chiqaradi. <code>ismlar</code> ning o&#39;zi avvalgi tartibida qoladi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Asl tartib kerak bo&#39;lmasa, ro&#39;yxatning o&#39;zini saralash mumkin: <code>ismlar.sort()</code>, keyin <code>for ism in ismlar:</code>. Sikl o&#39;rniga <code>.join()</code> ham bo&#39;ladi: <code>print(&quot;\n&quot;.join(sorted(ismlar)))</code> — ismlar orasiga yangi qatorga o&#39;tish simvoli qo&#39;yiladi.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> Oxirgi ismni <code>ismlar[5]</code> deb olishga urinish: beshta elementning indekslari 0 dan 4 gacha, shuning uchun bu — <code>IndexError</code>. Yana bir xato — <code>ismlar = ismlar.sort()</code> deb yozish: <code>ismlar</code> ga <code>None</code> yoziladi va sikl <code>TypeError</code> bilan to&#39;xtaydi.</p>
+</details><h3 id="2-vazifa-o-39-rtacha-baho">2-vazifa. O&#39;rtacha baho</h3>
+<p>Foydalanuvchi baholarni bir qatorda, bo&#39;sh joy bilan ajratib kiritadi. Dastur baholar sonini va ularning o&#39;rtachasini chiqarsin. O&#39;rtacha nuqtadan keyin bir xona bilan yozilsin:</p>
+<pre><code class="language-text">Baholar: 5 4 5 3 4
+Baholar soni: 5
+O&#39;rtacha: 4.2
+</code></pre>
+<details>
+<summary>Maslahat</summary><p><code>input()</code> bitta satr qaytaradi; uni <code>.split()</code> bilan bo&#39;laklarga ajrating. Bo&#39;laklar — satr, shuning uchun bo&#39;sh ro&#39;yxat yarating va sikl ichida har bir bo&#39;lakni <code>int()</code> bilan songa aylantirib, unga qo&#39;shing. O&#39;rtacha — <code>sum()</code> ning <code>len()</code> ga bo&#39;linmasi.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>baho_ortachasi.py</code></p><pre><code class="language-python">javob = input(&quot;Baholar: &quot;)
+baholar = []
+for bolak in javob.split():
+    baholar.append(int(bolak))
+
+soni = len(baholar)
+ortacha = sum(baholar) / soni
+print(f&quot;Baholar soni: {soni}&quot;)
+print(f&quot;O&#39;rtacha: {ortacha:.1f}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python baho_ortachasi.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Baholar: <kbd>5 4 5 3 4</kbd>
+Baholar soni: 5
+O&#39;rtacha: 4.2
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> <code>input()</code> butun qatorni bitta satr qilib beradi: <code>&quot;5 4 5 3 4&quot;</code>. <code>.split()</code> uni beshta satrga ajratadi: <code>[&#39;5&#39;, &#39;4&#39;, &#39;5&#39;, &#39;3&#39;, &#39;4&#39;]</code>. Sikl har bir bo&#39;lakni <code>int()</code> bilan songa aylantirib, <code>baholar</code> ro&#39;yxatiga qo&#39;shadi. Shundan keyin <code>sum()</code> va <code>len()</code> o&#39;z ishini qiladi: 21 / 5 — bu 4.2.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Faqat o&#39;rtacha kerak bo&#39;lsa, ro&#39;yxatsiz ham bo&#39;ladi: 5-darsdagi kabi <code>jami</code> va <code>soni</code> ni sikl ichida yig&#39;ish mumkin. Lekin sonlar ro&#39;yxatda tursa, ular bilan yana ko&#39;p ish qilsa bo&#39;ladi: <code>max(baholar)</code>, <code>sorted(baholar)</code>, <code>baholar.count(5)</code>.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>sum(javob.split())</code> deb yozish: bo&#39;laklar hali satr, shuning uchun <code>TypeError</code> chiqadi. Foydalanuvchi hech narsa yozmay Enter tugmasini bossa, ro&#39;yxat bo&#39;sh qoladi va dastur <code>ZeroDivisionError</code> bilan to&#39;xtaydi: bo&#39;lishdan oldin <code>if soni &gt; 0:</code> deb tekshirgan ma&#39;qul. Baholar vergul bilan kiritilsa (<code>5,4,5</code>), <code>.split()</code> ularni ajratmaydi va <code>int(&quot;5,4,5&quot;)</code> — <code>ValueError</code>; bunday javob uchun <code>.split(&quot;,&quot;)</code> kerak.</p>
+</details><h3 id="3-vazifa-takrorlarsiz-ro-39-yxat">3-vazifa. Takrorlarsiz ro&#39;yxat</h3>
+<p>Oilada har kim xaridlar ro&#39;yxatiga o&#39;zi xohlagan narsani yozdi va ba&#39;zi narsalar takrorlanib qoldi: non, sut, non, olma, sut, non. Takrorlarni olib tashlang: har bir narsa bir martadan qolsin, tartib esa buzilmasin — har bir narsa birinchi uchragan joyida tursin.</p>
+<pre><code class="language-text">[&#39;non&#39;, &#39;sut&#39;, &#39;olma&#39;]
+3 ta narsa
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Eski ro&#39;yxatdan o&#39;chirmang — yangisini yig&#39;ing. Bo&#39;sh ro&#39;yxat yarating, eski ro&#39;yxatni sikl bilan aylanib chiqing va elementni yangi ro&#39;yxatda hali yo&#39;q bo&#39;lsagina qo&#39;shing: <code>not in</code>.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>takrorsiz.py</code></p><pre><code class="language-python">xaridlar = [&quot;non&quot;, &quot;sut&quot;, &quot;non&quot;,
+            &quot;olma&quot;, &quot;sut&quot;, &quot;non&quot;]
+toza = []
+for narsa in xaridlar:
+    if narsa not in toza:
+        toza.append(narsa)
+print(toza)
+print(len(toza), &quot;ta narsa&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python takrorsiz.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[&#39;non&#39;, &#39;sut&#39;, &#39;olma&#39;]
+3 ta narsa
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> <code>toza</code> avval bo&#39;sh. Sikl <code>xaridlar</code> ni boshidan oxirigacha ko&#39;rib chiqadi:</p>
+<ol>
+<li><code>non</code> — <code>toza</code> da yo&#39;q, qo&#39;shiladi: <code>[&#39;non&#39;]</code>.</li>
+<li><code>sut</code> — yo&#39;q, qo&#39;shiladi: <code>[&#39;non&#39;, &#39;sut&#39;]</code>.</li>
+<li><code>non</code> — endi bor, o&#39;tkazib yuboriladi.</li>
+<li><code>olma</code> — yo&#39;q, qo&#39;shiladi: <code>[&#39;non&#39;, &#39;sut&#39;, &#39;olma&#39;]</code>.</li>
+<li><code>sut</code> va <code>non</code> — bor, o&#39;tkazib yuboriladi.</li>
+</ol>
+<p>Har bir narsa faqat birinchi uchraganida qo&#39;shilgani uchun tartib ham saqlanadi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Shartni <code>.count()</code> bilan ham yozsa bo&#39;ladi: <code>if toza.count(narsa) == 0:</code> — «<code>toza</code> da bu narsa nol marta uchrasa».</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> Takrorlarni <code>xaridlar</code> ning o&#39;zidan, shu ro&#39;yxat bo&#39;ylab yurayotgan sikl ichida <code>.remove()</code> bilan o&#39;chirishga urinish: sikl elementlarni hatlab ketadi (xatolar bo&#39;limi, 6-band). Yana bir xato — shartda ro&#39;yxatlarni adashtirish: <code>if narsa not in xaridlar:</code> hech qachon bajarilmaydi, chunki har bir narsa <code>xaridlar</code> da albatta bor, va <code>toza</code> bo&#39;sh qolaveradi.</p>
+</details><h2 id="qo-39-shimcha-manbalar">Qo&#39;shimcha manbalar</h2>
+<ul>
+<li><a href="/lessons/python/while-loop/">6-dars: Sikl: while</a> (UZ) — <code>while True</code> va <code>break</code>: ro&#39;yxatni foydalanuvchi javoblaridan yig&#39;ishda kerak bo&#39;ldi. Indeks, kesim va <code>.split()</code> — <a href="/lessons/python/strings/">3-dars: Satrlar</a> da (UZ).</li>
+<li><a href="https://docs.python.org/3/tutorial/introduction.html#tut-lists" target="_blank" rel="noopener">The Python Tutorial: «Lists»</a> (EN; <a href="https://docs.python.org/ru/3/tutorial/introduction.html#tut-lists" target="_blank" rel="noopener">ruscha tarjimasi</a> — RU) — Python mualliflarining o&#39;z qo&#39;llanmasi: ro&#39;yxat, indeks, kesim va «ikki nom, bitta ro&#39;yxat» qisqa misollarda. Ro&#39;yxatning hamma metodlari — <a href="https://docs.python.org/3/tutorial/datastructures.html#tut-morelists" target="_blank" rel="noopener">«More on Lists»</a> bo&#39;limida (EN; <a href="https://docs.python.org/ru/3/tutorial/datastructures.html#tut-morelists" target="_blank" rel="noopener">ruscha tarjimasi</a> — RU).</li>
+<li><a href="https://docs.python.org/3/faq/design.html#how-are-lists-implemented-in-cpython" target="_blank" rel="noopener">Python hujjatlari: «How are lists implemented in CPython?»</a> (EN) — ro&#39;yxat ichkarida o&#39;sadigan massiv ekani shu yerda yozilgan; <code>.sort()</code> nega hech narsa qaytarmasligi ham shu sahifada. pandas jadvali ro&#39;yxatlardan yasalishi — <a href="https://pandas.pydata.org/docs/getting_started/intro_tutorials/01_table_oriented.html" target="_blank" rel="noopener">pandas qo&#39;llanmasida</a> (EN), botga yangiliklar ro&#39;yxat bo&#39;lib kelishi — <a href="https://core.telegram.org/bots/api#getupdates" target="_blank" rel="noopener">Telegram Bot API hujjatida</a> (EN).</li>
+<li><a href="https://python.sariq.dev/ozgaruvchilar-va-malumot-turlari/07-lists" target="_blank" rel="noopener">python.sariq.dev: «List (ro&#39;yxat)»</a> (UZ) — shu mavzu boshqa muallif bayonida, qo&#39;shimcha mashqlar bilan: Anvar Narzullaevning «Dasturlash asoslari» ochiq kursidan. Saralash, kesim va nusxa olish — undan keyingi darsida.</li>
+</ul>
+<p>Havolalar 2026-12-22 da tekshirilgan.</p>
+<p><strong>Keyingi dars:</strong> Lug&#39;atlar — qiymatni tartib raqami bilan emas, nomi bilan saqlaymiz va sanashni o&#39;rganamiz.</p>
+</div><p class="v3-muted v3-checked">Bu sahifadagi kod Python 3.15 bilan tekshirilgan: natijalar shu versiyadan olingan. Boshqa versiyada xato xabarlari biroz boshqacha yozilishi mumkin.</p>
+    <nav class="v3-pn" aria-label="Kursdagi darslar">
+      <a class="v3-pn-prev" href="/lessons/python/while-loop/" rel="prev"><small>← Oldingi</small><b>Sikl: while</b></a>
+      <a class="v3-pn-next" href="/lessons/python/dictionaries/" rel="next"><small>Keyingi →</small><b>Lug&#39;atlar</b></a>
+    </nav>
+  </div>
+  <aside class="v3-side" aria-labelledby="v3-syl-h">
+    <h2 class="label" id="v3-syl-h"><a href="/lessons/python/">Python asoslari</a> · 12 ta dars</h2>
+    <ol class="v3-syl">
+    <li><a class="v3-syl-row" href="/lessons/python/first-program/"><span class="v3-syl-n">1-dars</span><span class="v3-syl-t">Birinchi dastur</span><span class="v3-syl-d">1:04</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/variables-and-types/"><span class="v3-syl-n">2-dars</span><span class="v3-syl-t">O&#39;zgaruvchilar va ma&#39;lumot turlari</span><span class="v3-syl-d">1:10</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/strings/"><span class="v3-syl-n">3-dars</span><span class="v3-syl-t">Satrlar: matn bilan ishlash</span><span class="v3-syl-d">1:12</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/conditions/"><span class="v3-syl-n">4-dars</span><span class="v3-syl-t">Shartlar: if, elif, else</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/for-loop/"><span class="v3-syl-n">5-dars</span><span class="v3-syl-t">Sikl: for</span><span class="v3-syl-d">1:20</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/while-loop/"><span class="v3-syl-n">6-dars</span><span class="v3-syl-t">Sikl: while</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><span class="v3-syl-row" aria-current="page"><span class="v3-syl-n">7-dars</span><span class="v3-syl-t">Ro&#39;yxatlar</span><span class="v3-syl-d">1:13</span><span class="v3-syl-x"></span></span></li><li><a class="v3-syl-row" href="/lessons/python/dictionaries/"><span class="v3-syl-n">8-dars</span><span class="v3-syl-t">Lug&#39;atlar</span><span class="v3-syl-d">1:17</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/functions/"><span class="v3-syl-n">9-dars</span><span class="v3-syl-t">Funksiyalar</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/files/"><span class="v3-syl-n">10-dars</span><span class="v3-syl-t">Fayllar bilan ishlash</span><span class="v3-syl-d">1:08</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/modules-and-pip/"><span class="v3-syl-n">11-dars</span><span class="v3-syl-t">Modullar va pip: tayyor kodni ulaymiz</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/word-count-project/"><span class="v3-syl-n">12-dars</span><span class="v3-syl-t">Kichik loyiha: matndagi so&#39;zlarni sanaymiz</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+  </ol>
+  </aside>
+</div>
+<div class="v3-band"><section class="frame v3-band-in" aria-label="Yangi darslar va yangiliklarni kuzatib boring.">
+  <p>Yangi darslar va yangiliklarni kuzatib boring.</p>
+  <div class="v3-band-btns"><a class="btn btn-blue" href="https://t.me/nfactorialuz" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg> Telegram kanal</a></div>
+</section></div>
+</main>
+<footer class="frame v3-foot" data-tma-hide>
+  <div class="v3-foot-brand">
+    <span class="lockup"><svg class="nf-logo lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/><circle cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span>
+    <span class="v3-foot-tag">Ilm bilan o&#39;s!</span>
+    <ul class="v3-social" aria-label="Ijtimoiy tarmoqlar"><li><a href="https://t.me/nfactorialuz" target="_blank" rel="me noopener" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg></a></li></ul>
+  </div>
+  <nav class="v3-foot-col" aria-label="Kompaniya"><span class="label">Kompaniya</span><a href="/projects/">Loyihalar</a><a href="/about/">Biz haqimizda</a><a href="/contact/">Aloqa</a></nav>
+  <nav class="v3-foot-col" aria-label="Bilim"><span class="label">Bilim</span><a href="/lessons/">Darslar</a><a href="/blog/">Blog</a><a href="/podcast/">Podkast</a><a href="/news/">Yangiliklar</a></nav>
+  <div class="v3-foot-col" data-lang-switch><span class="label">Til</span><a href="/lessons/python/lists/" hreflang="uz" lang="uz" data-lang="uz" aria-current="true">O&#39;zbekcha</a></div>
+  <div class="v3-foot-bottom mono"><span>© 2026 nFactorial</span><a href="#top">Tepaga qaytish ↑</a></div>
+</footer>
+</body>
+</html>

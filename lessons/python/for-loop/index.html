@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sikl: for — Python asoslari — nFactorial</title>
+<meta name="description" content="Python&#39;da for sikli: range(), sikl o&#39;zgaruvchisi, yig&#39;indi va ko&#39;paytmani sikl ichida yig&#39;ish, satr bo&#39;ylab sikl, sikl ichida if, sikl ichida sikl va n! — misollar, vazifalar va yechimlari bilan.">
+<link rel="canonical" href="https://nfactorial.uz/lessons/python/for-loop/">
+<link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/python/for-loop/">
+<link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/python/for-loop/">
+<meta property="og:site_name" content="nFactorial">
+<meta property="og:title" content="Sikl: for — Python asoslari — nFactorial">
+<meta property="og:description" content="Python&#39;da for sikli: range(), sikl o&#39;zgaruvchisi, yig&#39;indi va ko&#39;paytmani sikl ichida yig&#39;ish, satr bo&#39;ylab sikl, sikl ichida if, sikl ichida sikl va n! — misollar, vazifalar va yechimlari bilan.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://nfactorial.uz/lessons/python/for-loop/">
+<meta property="og:image" content="https://nfactorial.uz/assets/content/courses/python/lessons/05-for-loop/python-5-dars-sikl-for.jpg">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBF9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121311">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Blog" href="/rss/blog.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Yangiliklar" href="/rss/news.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Podkast" href="/rss/podcast.xml">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('nf_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark')}catch(e){}})()</script>
+<link rel="preload" href="/assets/figtree-latin-wght-normal-D_ZTVpCC.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/main-225cqIb2.css">
+<script type="module" src="/assets/main-DpGkkwwa.js"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Sikl: for","description":"Python'da for sikli: range(), sikl o'zgaruvchisi, yig'indi va ko'paytmani sikl ichida yig'ish, satr bo'ylab sikl, sikl ichida if, sikl ichida sikl va n! — misollar, vazifalar va yechimlari bilan.","thumbnailUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/05-for-loop/python-5-dars-sikl-for.jpg","contentUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/05-for-loop/python-5-dars-sikl-for.mp4","encodingFormat":"video/mp4","uploadDate":"2026-12-22","duration":"PT1M20S","url":"https://nfactorial.uz/lessons/python/for-loop/","publisher":{"@type":"Organization","name":"nFactorial","url":"https://nfactorial.uz","logo":{"@type":"ImageObject","url":"https://nfactorial.uz/favicon.svg"}},"isAccessibleForFree":true,"inLanguage":"uz"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bosh sahifa","item":"https://nfactorial.uz/"},{"@type":"ListItem","position":2,"name":"Darslar","item":"https://nfactorial.uz/lessons/"},{"@type":"ListItem","position":3,"name":"Boshlang'ich","item":"https://nfactorial.uz/lessons/beginner/"},{"@type":"ListItem","position":4,"name":"Python asoslari","item":"https://nfactorial.uz/lessons/python/"},{"@type":"ListItem","position":5,"name":"Sikl: for","item":"https://nfactorial.uz/lessons/python/for-loop/"}]}</script>
+
+</head>
+<body class="v3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="v3glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="v3barg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AB0FF" stop-opacity=".95"/><stop offset="1" stop-color="#1976D2" stop-opacity=".35"/></linearGradient><linearGradient id="v3wave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BD65E"/><stop offset="1" stop-color="#2E9E4F"/></linearGradient></defs></svg>
+<a class="v3-skip" href="#content">Asosiy kontentga o&#39;tish</a>
+<div class="v3-top"><header class="frame v3-head">
+  <a class="v3-logo" href="/" aria-label="nFactorial — Bosh sahifa"><span class="lockup"><svg class="nf-logo nf-logo--anim lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><mask id="nf-m-head" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="60"><path class="nf-logo-mask" d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3V12L44.6 15.5V33.3" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#nf-m-head)"><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/></g><circle class="nf-logo-dot" cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span></a>
+  <nav id="site-nav" class="v3-nav hidden" aria-label="Menyu">
+    <a class="v3-nav-link" href="/projects/">Loyihalar</a><a class="v3-nav-link" href="/lessons/" aria-current="page">Darslar</a><a class="v3-nav-link" href="/blog/">Blog</a><a class="v3-nav-link" href="/podcast/">Podkast</a><a class="v3-nav-link" href="/about/">Biz haqimizda</a>
+    <div class="v3-nav-extra">
+      <a class="btn" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="v3-langs mono" data-lang-switch><a href="/lessons/python/for-loop/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    </div>
+  </nav>
+  <div class="v3-tools">
+    <button type="button" class="v3-icon-btn" data-theme-toggle aria-label="Tungi/kunduzgi rejim"><span class="v3-ico-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg></span><span class="v3-ico-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span></button>
+    <div class="v3-langs v3-langs--head mono" data-lang-switch><a href="/lessons/python/for-loop/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    <a class="btn v3-head-cta" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button type="button" class="v3-icon-btn v3-menu-btn" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menyu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header></div>
+<div id="lang-banner" class="v3-banner" hidden>
+  <span>Bu sahifa siz tanlagan tilda ham mavjud.</span>
+  <a href="#" data-banner-link class="u">O&#39;tish</a>
+  <button type="button" data-banner-dismiss class="v3-banner-x" aria-label="Yopish">✕</button>
+</div>
+<main id="content">
+<div class="v3-paper"><header class="frame v3-ph">
+  <div class="v3-ph-text">
+    <nav class="v3-crumbs" aria-label="Sahifa yo&#39;li"><ol><li><a href="/">Bosh sahifa</a></li><li><a href="/lessons/">Darslar</a></li><li><a href="/lessons/beginner/">Boshlang&#39;ich</a></li><li><a href="/lessons/python/">Python asoslari</a></li><li aria-current="page">Sikl: for</li></ol></nav>
+    <p class="label v3-ph-label"><span>5-dars · 1:20</span><span class="v3-lvl v3-lv1"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" class="v3-bars"><rect x="0.5" y="8" width="3" height="3.5" rx=".6" fill="currentColor" fill-opacity="1"/><rect x="4.5" y="4.5" width="3" height="7" rx=".6" fill="currentColor" fill-opacity="0.25"/><rect x="8.5" y="1" width="3" height="10.5" rx=".6" fill="currentColor" fill-opacity="0.25"/></svg>Boshlang&#39;ich</span></p>
+    <h1 class="v3-ph-h1">Sikl: for</h1>
+    
+    
+  </div>
+  
+</header></div>
+<div class="frame v3-article">
+  <div class="v3-main">
+    <figure class="v3-player">
+  <video controls preload="none" playsinline width="1920" height="1080" poster="/assets/content/courses/python/lessons/05-for-loop/python-5-dars-sikl-for.jpg" aria-label="Sikl: for">
+    <source src="/assets/content/courses/python/lessons/05-for-loop/python-5-dars-sikl-for.mp4" type="video/mp4">
+    <a href="/assets/content/courses/python/lessons/05-for-loop/python-5-dars-sikl-for.mp4">Videoni ochish</a>
+  </video>
+</figure>
+    <div class="v3-prose"><p>O&#39;tgan darsda dasturni tanlashga o&#39;rgatdik: shart bajarilsa — bir blok, bajarilmasa — boshqasi ishlaydi. Lekin dasturlarimizda har bir qator hali ham ko&#39;pi bilan bir marta ishlaydi. Bu darsda dasturni takrorlashga o&#39;rgatamiz: <code>for</code> sikli bilan bitta blok biz necha marta desak, shuncha marta ishlaydi. Dars oxirida dasturingiz 1 dan 100 gacha bo&#39;lgan sonlarni qo&#39;shib beradi, ko&#39;paytirish jadvalini chiqaradi va 1-darsda oltita sonni qo&#39;lda yozib chiqib topganimiz 720 ni, ya&#39;ni 6! ni, o&#39;zi hisoblaydi — istalgan boshqa son uchun ham.</p>
+<p>Kompyuterning eng katta kuchi shunda: u bir ishni million marta takrorlasa ham charchamaydi va adashmaydi. Do&#39;kon kassasi savatdagi har bir mahsulotning narxini qo&#39;shib chiqadi. Elektron jurnal sinfdagi har bir o&#39;quvchining o&#39;rtacha bahosini hisoblaydi. Telefon har bir kontaktni ekranga chiqaradi. Bularning hammasida bitta ish ko&#39;p marta, har safar boshqa qiymat bilan bajariladi.</p>
+<p>Odatdagidek, har bir misol — alohida fayl. Uni o&#39;zingiz yozib, ishga tushirib ko&#39;ring. Python&#39;ni o&#39;rnatish va faylni ishga tushirish tartibi kurs sahifasidagi <a href="/lessons/python/#boshlashdan-oldin">«Boshlashdan oldin»</a> bo&#39;limida yozilgan.</p>
+<h2 id="takrorlash-beshta-print-o-39-rniga-bitta-sikl">Takrorlash: beshta print() o&#39;rniga bitta sikl</h2>
+<p>Stadiondagi muxlislar shiorni bir marta emas, qayta-qayta aytishadi. Dasturimiz ham «Olg&#39;a, O&#39;zbekiston!» ni besh marta chiqarsin. Hozirgacha buni shunday yozar edik:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>besh_marta.py</code></p><pre><code class="language-python">print(&quot;Olg&#39;a, O&#39;zbekiston!&quot;)
+print(&quot;Olg&#39;a, O&#39;zbekiston!&quot;)
+print(&quot;Olg&#39;a, O&#39;zbekiston!&quot;)
+print(&quot;Olg&#39;a, O&#39;zbekiston!&quot;)
+print(&quot;Olg&#39;a, O&#39;zbekiston!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python besh_marta.py</code></p><p class="v3-ex-note">Linux va macOS&#39;da: <code>python3 besh_marta.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Olg&#39;a, O&#39;zbekiston!
+Olg&#39;a, O&#39;zbekiston!
+Olg&#39;a, O&#39;zbekiston!
+Olg&#39;a, O&#39;zbekiston!
+Olg&#39;a, O&#39;zbekiston!
+</samp></pre></div>
+<p>Dastur ishlaydi, lekin unda bitta qator besh marta ko&#39;chirilgan. Shior yuz marta kerak bo&#39;lsa, yuz qator yozamiz. Shiorni o&#39;zgartirmoqchi bo&#39;lsak, uni har bir qatorda tuzatib chiqamiz. Takrorlashni Python&#39;ning o&#39;ziga topshirsa bo&#39;ladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>takror.py</code></p><pre><code class="language-python">for i in range(5):
+    print(&quot;Olg&#39;a, O&#39;zbekiston!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python takror.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Olg&#39;a, O&#39;zbekiston!
+Olg&#39;a, O&#39;zbekiston!
+Olg&#39;a, O&#39;zbekiston!
+Olg&#39;a, O&#39;zbekiston!
+Olg&#39;a, O&#39;zbekiston!
+</samp></pre></div>
+<p>Ikki qator — natija esa o&#39;sha. Bu — <strong>sikl</strong> (loop): bitta blok qayta-qayta ishlaydi. Sikl ikki qismdan iborat:</p>
+<ul>
+<li><strong>Birinchi qator</strong> — <code>for i in range(5):</code> — blok necha marta ishlashini aytadi: bu yerda besh marta. <code>i</code> va <code>range(5)</code> nima ekanini keyingi bo&#39;limda ko&#39;ramiz. Qator <code>if</code> dagidek ikki nuqta bilan tugaydi.</li>
+<li><strong>Blok</strong> — undan keyingi, to&#39;rtta bo&#39;sh joy bilan boshlangan qator. Blok va chekinish bilan 4-darsda tanishganmiz, qoidalari o&#39;sha. Farqi bitta: <code>if</code> ning bloki ko&#39;pi bilan bir marta ishlaydi, <code>for</code> ning bloki esa takrorlanadi.</li>
+</ul>
+<p>Blokning har bir ishlashi <strong>takrorlanish</strong> (iteration) deyiladi: bu siklda beshta takrorlanish bo&#39;ldi.</p>
+<p>Endi shior yuz marta kerak bo&#39;lsa, bitta sonni o&#39;zgartiramiz: <code>range(100)</code>. Kod uzaymaydi. Shiorni o&#39;zgartirish uchun ham bitta qatorni tuzatish yetadi.</p>
+<h2 id="for-va-range-sikl-o-39-zgaruvchisi">for va range(): sikl o&#39;zgaruvchisi</h2>
+<p>Birinchi siklda <code>i</code> ni yozdik-u, ishlatmadik. U nima ekanini bilish uchun uni ekranga chiqaramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>sanash.py</code></p><pre><code class="language-python">for i in range(5):
+    print(i)
+print(&quot;Tamom!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python sanash.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>0
+1
+2
+3
+4
+Tamom!
+</samp></pre></div>
+<ul>
+<li><code>range(5)</code> — beshta butun son: 0, 1, 2, 3, 4. (<code>range</code> — inglizcha «oraliq».)</li>
+<li><code>i</code> — <strong>sikl o&#39;zgaruvchisi</strong> (loop variable). Har bir takrorlanish oldidan <code>for</code> unga navbatdagi sonni yozadi: birinchi takrorlanishda <code>i</code> — <code>0</code>, ikkinchisida — <code>1</code>, beshinchisida — <code>4</code>. <code>i = 0</code>, <code>i = 1</code> deb o&#39;zimiz yozmadik: bu ishni <code>for</code> qiladi.</li>
+<li>Birinchi qatorni so&#39;zma-so&#39;z o&#39;qish mumkin: <code>for i in range(5):</code> — «<code>range(5)</code> dagi har bir <code>i</code> uchun». <code>for</code> — inglizcha «uchun», <code>in</code> — «ichida».</li>
+<li><code>print(&quot;Tamom!&quot;)</code> chekinishsiz yozilgan: u blokda emas. Shuning uchun u bir marta, sikl tugagandan keyin ishladi.</li>
+</ul>
+<pre><code class="language-text">takrorlanish:    1   2   3   4   5
+i ning qiymati:  0   1   2   3   4
+</code></pre>
+<p>Python siklni shunday bajaradi:</p>
+<ol>
+<li><code>for</code> qatoriga keladi, <code>range(5)</code> dan navbatdagi sonni olib, <code>i</code> ga yozadi.</li>
+<li>Blokdagi buyruqlarni bajaradi.</li>
+<li>Yana <code>for</code> qatoriga qaytadi. Navbatdagi son bor bo&#39;lsa, hammasi 1-banddan takrorlanadi. Sonlar tugagan bo&#39;lsa, Python blokdan keyingi qatorga o&#39;tadi.</li>
+</ol>
+<p><strong>Sanoq 0 dan boshlanadi, 5 ning o&#39;zi esa chiqmaydi.</strong> Bu sizga tanish: 3-darsda satrning indekslari ham 0 dan boshlangan, 8 ta simvolli satrning oxirgi indeksi esa 7 edi. <code>range(5)</code> ham shunday sanaydi: sonlar beshta, oxirgisi — <code>4</code>. Bu o&#39;xshashlik tasodif emasligini «Satr bo&#39;ylab sikl» bo&#39;limida ko&#39;ramiz.</p>
+<p>Sikl o&#39;zgaruvchisi — oddiy o&#39;zgaruvchi:</p>
+<ul>
+<li>Nomini o&#39;zingiz tanlaysiz: <code>for son in range(5):</code> deb yozsa ham bo&#39;ladi. Dasturchilar qisqa <code>i</code> ga o&#39;rganishgan. Lekin 2-darsdagi maslahat bu yerda ham o&#39;rinli: nom qiymat nimani bildirishini aytib tursa, kodni o&#39;qish oson bo&#39;ladi.</li>
+<li>Blok ichida uni chiqarish ham, u bilan hisoblash ham mumkin.</li>
+<li>Blokda bir nechta qator bo&#39;lishi mumkin. Ular bir xil chekinishda yoziladi va har bir takrorlanishda birin-ketin ishlaydi.</li>
+</ul>
+<p>Oxirgi ikki bandni keyingi misolda ko&#39;ramiz.</p>
+<h2 id="range-1-6-va-range-5-0-1-boshi-oxiri-qadami">range(1, 6) va range(5, 0, -1): boshi, oxiri, qadami</h2>
+<p>Odamlar 0 dan emas, 1 dan sanaydi. <code>range()</code> ga ikkita son berilsa, birinchisi — sanoq boshlanadigan son, ikkinchisi — sanoq to&#39;xtaydigan son: uni to&#39;xtash soni deymiz. Bozorda olmaning kilosi 12 000 so&#39;m; 1 kilodan 5 kilogacha qancha turishini chiqaramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>olma_narxi.py</code></p><pre><code class="language-python">narx = 12000
+for kg in range(1, 6):
+    summa = kg * narx
+    print(f&quot;{kg} kg: {summa} so&#39;m&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python olma_narxi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>1 kg: 12000 so&#39;m
+2 kg: 24000 so&#39;m
+3 kg: 36000 so&#39;m
+4 kg: 48000 so&#39;m
+5 kg: 60000 so&#39;m
+</samp></pre></div>
+<ul>
+<li><code>range(1, 6)</code> — 1, 2, 3, 4, 5. <strong>To&#39;xtash sonining o&#39;zi kirmaydi</strong> — xuddi 3-darsdagi <code>shahar[0:4]</code> kesimi 4-indeksdagi simvolni olmagani kabi. «1 dan 5 gacha» deyish uchun <code>range(1, 6)</code> deb yoziladi.</li>
+<li>Sikl o&#39;zgaruvchisini bu safar <code>kg</code> deb atadik: u kilogrammlar sonini bildiradi.</li>
+<li>Blokda ikki qator bor. Har bir takrorlanishda avval <code>summa</code> hisoblanadi, keyin ekranga chiqariladi. <code>kg</code> har safar boshqa bo&#39;lgani uchun <code>summa</code> ham har safar boshqa.</li>
+<li>Besh qatorli jadval uchun to&#39;rt qator kod yozdik. Yuz qatorli jadval uchun ham shu to&#39;rt qator yetadi: <code>range(1, 101)</code>.</li>
+</ul>
+<p>Uchinchi son — qadam: sanoq har safar nechtaga sakrashini aytadi. Futbol bo&#39;yicha jahon chempionati har to&#39;rt yilda bir marta o&#39;tkaziladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>chempionat.py</code></p><pre><code class="language-python">for yil in range(2010, 2027, 4):
+    print(yil)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python chempionat.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>2010
+2014
+2018
+2022
+2026
+</samp></pre></div>
+<p><code>range(2010, 2027, 4)</code> 2010 dan boshlaydi, to&#39;rttadan qo&#39;shib boradi va 2027 ga yetmay to&#39;xtaydi. 2026 ham chiqishi uchun to&#39;xtash sonini 2027 deb yozdik: <code>range(2010, 2026, 4)</code> 2022 da tugar edi.</p>
+<p>Qadam manfiy bo&#39;lsa, sanoq orqaga yuradi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>orqaga.py</code></p><pre><code class="language-python">for i in range(5, 0, -1):
+    print(i)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python orqaga.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>5
+4
+3
+2
+1
+</samp></pre></div>
+<p><code>range(5, 0, -1)</code> 5 dan boshlaydi, bittadan kamaytirib boradi va 0 ga yetmay to&#39;xtaydi. Qoida o&#39;sha: to&#39;xtash sonining o&#39;zi — <code>0</code> — chiqmaydi.</p>
+<p>Demak, <code>range()</code> ga bitta, ikkita yoki uchta son beriladi:</p>
+<ul>
+<li><code>range(5)</code> — 0, 1, 2, 3, 4. Bitta son berilsa, sanoq 0 dan boshlanadi.</li>
+<li><code>range(1, 6)</code> — 1, 2, 3, 4, 5.</li>
+<li><code>range(0, 10, 2)</code> — 0, 2, 4, 6, 8.</li>
+<li><code>range(5, 0, -1)</code> — 5, 4, 3, 2, 1.</li>
+</ul>
+<p>Yana bilib qo&#39;ying:</p>
+<ul>
+<li>Bu uch son sizga tanish: 3-darsdagi kesimda ham boshi, oxiri va qadami bor edi — <code>shahar[0:4]</code>, <code>shahar[::2]</code>. Kesimda ular ikki nuqta bilan, <code>range()</code> da esa vergul bilan ajratiladi.</li>
+<li><code>range()</code> faqat butun sonlar bilan ishlaydi: <code>range(0.5)</code> deb yozilsa, <code>TypeError</code> chiqadi.</li>
+<li>Orqaga sanashda <code>-1</code> ni unutmang. <code>range(5, 0)</code> da qadam yozilmagan, demak u <code>+1</code>: 5 dan yuqoriga sanab, 0 ga yetib bo&#39;lmaydi. Bu xato emas — bunday <code>range()</code> shunchaki bo&#39;sh: blok bir marta ham ishlamaydi.</li>
+<li><code>print(range(5))</code> sonlarni emas, <code>range(0, 5)</code> degan yozuvni chiqaradi. <code>range()</code> sonlarni oldindan yozib chiqmaydi: ularni sikl so&#39;raganda bittalab beradi.</li>
+</ul>
+<h2 id="natijani-yig-39-amiz-yig-39-indi-va-ko-39-paytma">Natijani yig&#39;amiz: yig&#39;indi va ko&#39;paytma</h2>
+<p>Shu paytgacha sikl har bir takrorlanishda nimadir chiqardi. Ko&#39;pincha esa bizga bitta yakuniy natija kerak: hamma narxlarning jami, hamma ballarning yig&#39;indisi. Kassir shunday ishlaydi: mahsulotlarni bittalab o&#39;tkazadi, ekrandagi summa esa har safar o&#39;sib boradi. Dasturda buning uchun siklga bitta o&#39;zgaruvchi qo&#39;shamiz: u natijani bir takrorlanishdan keyingisiga olib o&#39;tadi.</p>
+<h3 id="yig-39-indi">Yig&#39;indi</h3>
+<p>1 dan 5 gacha bo&#39;lgan sonlarni qo&#39;shamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>yigindi.py</code></p><pre><code class="language-python">jami = 0
+for i in range(1, 6):
+    jami = jami + i
+print(jami)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python yigindi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>15
+</samp></pre></div>
+<p>Bu to&#39;rt qatorda uch ish bor:</p>
+<ol>
+<li><strong>Sikldan oldin</strong> — <code>jami = 0</code>. Hali hech narsa qo&#39;shilmagan, shuning uchun yig&#39;indi noldan boshlanadi.</li>
+<li><strong>Sikl ichida</strong> — <code>jami = jami + i</code>. 2-darsdagi <code>yosh = yosh + 1</code> ni eslang: Python avval <code>=</code> ning o&#39;ng tomonini hisoblaydi, ya&#39;ni eski <code>jami</code> ga <code>i</code> ni qo&#39;shadi, keyin natijani yana <code>jami</code> ga yozadi.</li>
+<li><strong>Sikldan keyin</strong> — <code>print(jami)</code>. Sikl tugaganda <code>jami</code> da tayyor natija turadi.</li>
+</ol>
+<p>Takrorlanishlarni birma-bir kuzatamiz:</p>
+<ul>
+<li>sikldan oldin: <code>jami</code> — <code>0</code>;</li>
+<li>1-takrorlanish: <code>i</code> — 1, <code>jami</code> — 0 + 1, ya&#39;ni <code>1</code>;</li>
+<li>2-takrorlanish: <code>i</code> — 2, <code>jami</code> — 1 + 2, ya&#39;ni <code>3</code>;</li>
+<li>3-takrorlanish: <code>i</code> — 3, <code>jami</code> — 3 + 3, ya&#39;ni <code>6</code>;</li>
+<li>4-takrorlanish: <code>i</code> — 4, <code>jami</code> — 6 + 4, ya&#39;ni <code>10</code>;</li>
+<li>5-takrorlanish: <code>i</code> — 5, <code>jami</code> — 10 + 5, ya&#39;ni <code>15</code>.</li>
+</ul>
+<p>2-darsda o&#39;zgaruvchini ustiga nomi yozilgan quti deb tasavvur qilgan edik. <code>jami</code> — shunday quti: har bir takrorlanishda undagi son kattarog&#39;iga almashadi.</p>
+<p>Buni Python&#39;ning o&#39;zidan ham so&#39;rash mumkin. Blokning ichiga yana bitta <code>print()</code> qo&#39;yamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>yigindi_qadam.py</code></p><pre><code class="language-python">jami = 0
+for i in range(1, 6):
+    jami = jami + i
+    print(i, jami)
+print(&quot;Jami:&quot;, jami)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python yigindi_qadam.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>1 1
+2 3
+3 6
+4 10
+5 15
+Jami: 15
+</samp></pre></div>
+<p>Har bir qatorda ikki son bor: <code>i</code> va o&#39;sha paytdagi <code>jami</code>. Ikkinchi ustun — biz yuqorida qo&#39;lda hisoblagan sonlar. Sikl ichida nima bo&#39;layotganini tushunmay qolsangiz, shu usulni qo&#39;llang: blok ichiga vaqtincha <code>print()</code> qo&#39;yib, o&#39;zgaruvchilarni kuzating.</p>
+<p>Endi kattaroq masala: 1 dan 100 gacha bo&#39;lgan sonlarning yig&#39;indisi. Kodda bitta son o&#39;zgaradi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>yigindi_yuz.py</code></p><pre><code class="language-python">jami = 0
+for i in range(1, 101):
+    jami = jami + i
+print(jami)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python yigindi_yuz.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>5050
+</samp></pre></div>
+<p>Javobni tekshirib ko&#39;ramiz. Sonlarni ikki chetidan juftlaymiz: 1 + 100 = 101, 2 + 99 = 101, 3 + 98 = 101 va hokazo. Bunday juftlar 50 ta: 50 · 101 = 5050. To&#39;g&#39;ri. Sikl esa bunday yo&#39;l qidirmaydi: yuzta sonni birma-bir qo&#39;shib chiqadi — ko&#39;z ochib yumguncha. <code>range(1, 1000001)</code> deb yozsangiz, million sonni ham shunday qo&#39;shadi: <code>500000500000</code>.</p>
+<p>Uch narsani bilib qo&#39;ying:</p>
+<ul>
+<li><code>jami = jami + i</code> ni qisqaroq yozsa ham bo&#39;ladi: <code>jami += i</code> — 2-darsdagi <code>ball += 5</code> kabi.</li>
+<li>Yig&#39;indini <code>sum</code> deb nomlamang: bu — Python&#39;ning tayyor funksiyasi nomi (u bilan 7-darsda tanishamiz). 2-darsda aytganimizdek, tayyor funksiyaning nomini o&#39;zgaruvchiga bermaymiz.</li>
+<li><code>jami = 0</code> siklning ichida emas, undan oldin turishi shart. Sababini xatolar bo&#39;limida ko&#39;ramiz.</li>
+</ul>
+<h3 id="ko-39-paytma-n">Ko&#39;paytma: n!</h3>
+<p>1-darsda Python&#39;ni kalkulyator qilib ishlatib, <code>1 * 2 * 3 * 4 * 5 * 6</code> ni hisoblatgan edik: 720. Bu — 6!, «olti <strong>faktorial</strong>» (factorial): 1 dan 6 gacha bo&#39;lgan sonlarning ko&#39;paytmasi. Saytimizning nomi ham shundan: n! — «n faktorial». U n ta narsani necha xil tartibda terish mumkinligini bildiradi: uchta kitobni javonga 3! = 6 xil tartibda qo&#39;ysa bo&#39;ladi.</p>
+<p>O&#39;shanda oltita sonni qo&#39;lda yozib chiqdik. 20! uchun yigirmata son yozish kerak bo&#39;lardi. Sonni foydalanuvchi aytadigan bo&#39;lsa, bu usul umuman yaramaydi: nechta son yozishni oldindan bilmaymiz. Sikl bilan esa hammasi yig&#39;indidagidek, faqat ikki joyi boshqacha:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>faktorial.py</code></p><pre><code class="language-python">n = int(input(&quot;n: &quot;))
+natija = 1
+for i in range(1, n + 1):
+    natija = natija * i
+print(f&quot;{n}! = {natija}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python faktorial.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>n: <kbd>6</kbd>
+6! = 720
+</samp></pre></div>
+<ul>
+<li><code>n = int(input(&quot;n: &quot;))</code> — 4-darsdagi kabi: <code>input()</code> satr qaytaradi, <code>int()</code> uni butun songa aylantiradi. <code>n</code> — matematikadagi n! dan olingan nom.</li>
+<li><code>natija = 1</code> — birinchi farq: ko&#39;paytma noldan emas, birdan boshlanadi. Noldan boshlasak, <code>0 * 1</code>, <code>0 * 2</code> — natija nol bo&#39;lib qolaverar edi. Qo&#39;shishda «hali hech narsa yo&#39;q» degani — 0, ko&#39;paytirishda esa — 1.</li>
+<li><code>range(1, n + 1)</code> — 1 dan <code>n</code> gacha. To&#39;xtash soni kirmagani uchun <code>n</code> emas, <code>n + 1</code> deb yozdik: <code>n</code> 6 bo&#39;lsa, bu — <code>range(1, 7)</code>.</li>
+<li><code>natija = natija * i</code> — ikkinchi farq: <code>+</code> o&#39;rnida <code>*</code>. Har bir takrorlanishda natija navbatdagi songa ko&#39;paytiriladi.</li>
+<li>Oxirgi qator javobni 3-darsdagi f-satr bilan chiqaradi.</li>
+</ul>
+<pre><code class="language-text">i:        1   2   3    4    5    6
+natija:   1   2   6   24  120  720
+</code></pre>
+<p>1-darsdagi o&#39;sha 720 — lekin bu safar sonlarni biz emas, sikl ko&#39;paytirdi. Dasturni qayta ishga tushirib, 20 ni yozamiz. Kodga tegmaymiz:</p>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python faktorial.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>n: <kbd>20</kbd>
+20! = 2432902008176640000
+</samp></pre></div>
+<p>20! — 19 xonali son: ikki kvintilliondan ortiq. Yigirmata kitobni javonga shuncha xil tartibda terish mumkin. Buning uchun atigi 20 ta takrorlanish kerak bo&#39;ldi: faktorial juda tez o&#39;sadi.</p>
+<ul>
+<li>Python&#39;da butun son istalgancha katta bo&#39;la oladi. <code>n</code> ga 100 ni bering: 158 xonali son chiqadi. (<code>n</code> 1559 va undan katta bo&#39;lsa, dastur oxirgi qatorda <code>ValueError: Exceeds the limit (4300 digits)…</code> deb to&#39;xtaydi: Python 4300 xonadan uzun sonni ekranga chiqarmaydi. Hisobning o&#39;zi to&#39;g&#39;ri bajarilgan bo&#39;ladi.)</li>
+<li><code>n</code> ga 0 ni bersangiz, <code>range(1, 1)</code> bo&#39;sh bo&#39;ladi: sikl bir marta ham aylanmaydi va <code>natija</code> 1 ligicha qoladi. Matematikada ham shunday qabul qilingan: 0! = 1.</li>
+<li>Manfiy son uchun ham <code>1</code> chiqadi, holbuki manfiy sonning faktoriali yo&#39;q. Buni <code>if</code> bilan tekshirib, foydalanuvchini ogohlantirishni o&#39;zingiz qo&#39;shib ko&#39;ring.</li>
+</ul>
+<p>Bu hisobga hali qaytamiz: 9-darsda uni funksiyaga aylantiramiz, 11-darsda esa Python&#39;ning o&#39;zida tayyor turganini ko&#39;ramiz.</p>
+<h2 id="satr-bo-39-ylab-sikl">Satr bo&#39;ylab sikl</h2>
+<p><code>for</code> faqat sonlarni emas, satrning simvollarini ham bittalab bera oladi. Buning uchun <code>range()</code> o&#39;rniga satrning o&#39;zini yozamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>harflar.py</code></p><pre><code class="language-python">shahar = &quot;Buxoro&quot;
+for harf in shahar:
+    print(harf)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python harflar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>B
+u
+x
+o
+r
+o
+</samp></pre></div>
+<ul>
+<li><code>for harf in shahar:</code> — «<code>shahar</code> dagi har bir <code>harf</code> uchun». Sikl o&#39;zgaruvchisi <code>harf</code> navbat bilan satrning har bir simvoliga teng bo&#39;ladi: avval <code>&quot;B&quot;</code>, keyin <code>&quot;u&quot;</code>, eng oxirida <code>&quot;o&quot;</code>.</li>
+<li>Takrorlanishlar soni satrning uzunligiga teng: 6 ta simvol — 6 ta takrorlanish. Ularni sanab o&#39;tirishimiz shart emas.</li>
+<li><code>harf</code> — 3-darsda ko&#39;rganimizdek, uzunligi 1 ga teng satr. Bo&#39;sh joy, vergul va apostrof ham simvol: satrda bo&#39;lsa, ular ham navbati bilan keladi.</li>
+<li>3-darsda <code>in</code> savol edi: <code>&quot;havo&quot; in gap</code> — «bormi?». <code>for</code> qatoridagi <code>in</code> esa savol emas, <code>for</code> ning bir qismi.</li>
+</ul>
+<p><code>for</code> shu yo&#39;l bilan ro&#39;yxat bo&#39;ylab ham yuradi: buni 7-darsda ko&#39;ramiz.</p>
+<p>Simvol bilan birga uning indeksi ham kerak bo&#39;lsa, <code>range()</code> ni 3-darsdagi <code>len()</code> bilan birlashtiramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>harf_indeks.py</code></p><pre><code class="language-python">shahar = &quot;Buxoro&quot;
+for i in range(len(shahar)):
+    print(i, shahar[i])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python harf_indeks.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>0 B
+1 u
+2 x
+3 o
+4 r
+5 o
+</samp></pre></div>
+<p><code>len(shahar)</code> — 6, demak <code>range(len(shahar))</code> — bu <code>range(6)</code>: 0, 1, 2, 3, 4, 5. Bular — aynan satrning indekslari. <code>range()</code> 0 dan boshlab sanagani va to&#39;xtash sonini olmagani uchun <code>range(len(shahar))</code> satrning indekslariga roppa-rosa mos keladi: birorta indeks ortib ham, tushib ham qolmaydi.</p>
+<p>Yig&#39;ish satr bilan ham ishlaydi. Yig&#39;indi <code>0</code> dan, ko&#39;paytma <code>1</code> dan boshlangan edi; satr esa 3-darsdagi bo&#39;sh satrdan — <code>&quot;&quot;</code> dan — boshlanadi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>teskari_soz.py</code></p><pre><code class="language-python">soz = &quot;Buxoro&quot;
+teskari = &quot;&quot;
+for harf in soz:
+    teskari = harf + teskari
+    print(teskari)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python teskari_soz.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>B
+uB
+xuB
+oxuB
+roxuB
+oroxuB
+</samp></pre></div>
+<p>Har bir takrorlanishda navbatdagi harf yig&#39;ilgan satrning <strong>oldiga</strong> ulanadi: <code>harf + teskari</code>. Shuning uchun so&#39;z teskarisiga aylandi. <code>teskari + harf</code> deb yozsak, so&#39;zning o&#39;zi qaytadan yig&#39;ilar edi. 3-darsdagi <code>soz[::-1]</code> shu natijani bitta yozuv bilan beradi; bu yerda o&#39;sha ishni o&#39;zimiz, qadamma-qadam bajardik.</p>
+<h2 id="sikl-ichida-if">Sikl ichida if</h2>
+<p>Blok ichida istalgan buyruq turishi mumkin — <code>if</code> ham. Shunda shart har bir takrorlanishda qaytadan tekshiriladi. 1 dan 10 gacha bo&#39;lgan sonlar ichidan faqat juftlarini chiqaramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>juftlar.py</code></p><pre><code class="language-python">for i in range(1, 11):
+    if i % 2 == 0:
+        print(i)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python juftlar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>2
+4
+6
+8
+10
+</samp></pre></div>
+<ul>
+<li>Siklda o&#39;nta takrorlanish bor: <code>i</code> — 1 dan 10 gacha.</li>
+<li>Har birida <code>if</code> so&#39;raydi: «<code>i</code> ni 2 ga bo&#39;lganda qoldiq 0 mi?» — 4-darsdagi juft-toq misolidagi shart. Javob <code>True</code> bo&#39;lsa, <code>print(i)</code> ishlaydi. <code>False</code> bo&#39;lsa, Python uni tashlab, keyingi takrorlanishga o&#39;tadi.</li>
+<li>Chekinishga qarang. <code>if</code> — <code>for</code> ning blokida: to&#39;rtta bo&#39;sh joy. <code>print(i)</code> — <code>if</code> ning blokida: sakkizta bo&#39;sh joy. Bu — 4-darsdagi «blok ichida blok»: har bir yangi daraja — yana to&#39;rtta bo&#39;sh joy.</li>
+</ul>
+<p>Bo&#39;sh joylarni 4-darsdagi kabi nuqta bilan ko&#39;rsatamiz (kodda nuqta yozilmaydi):</p>
+<pre><code class="language-text">for i in range(1, 11):
+····if i % 2 == 0:
+········print(i)
+</code></pre>
+<p><code>else</code> va <code>elif</code> ham sikl ichida odatdagidek ishlaydi.</p>
+<p>Shart bilan birga yig&#39;ish ham mumkin. So&#39;zda nechta unli harf borligini sanaymiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>unlilar.py</code></p><pre><code class="language-python">soz = &quot;O&#39;zbekiston&quot;
+soni = 0
+for harf in soz.lower():
+    if harf in &quot;aeiou&quot;:
+        soni = soni + 1
+print(f&quot;Unli harflar: {soni} ta&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python unlilar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Unli harflar: 4 ta
+</samp></pre></div>
+<ul>
+<li><code>soni</code> — <strong>sanagich</strong> (counter): sanaydigan o&#39;zgaruvchi. U noldan boshlanadi va shart bajarilgan har bir takrorlanishda bittaga oshadi. Bu — o&#39;sha yig&#39;indi, faqat har safar <code>i</code> emas, <code>1</code> qo&#39;shiladi.</li>
+<li><code>for harf in soz.lower():</code> — sikl satrning o&#39;zi bo&#39;ylab emas, 3-darsdagi <code>.lower()</code> kichik harflarga o&#39;tkazib bergan nusxasi bo&#39;ylab yuradi — shunda so&#39;z boshidagi katta <code>O</code> ham sanaladi.</li>
+<li><code>if harf in &quot;aeiou&quot;:</code> — bu 3-darsdagi <code>in</code>, ya&#39;ni savol: «<code>harf</code> shu besh harfdan birimi?» Undan bir qator yuqoridagi <code>in</code> esa — <code>for</code> ning qismi.</li>
+<li>Natija to&#39;g&#39;ri: <code>o&#39;</code>, <code>e</code>, <code>i</code>, <code>o</code> — to&#39;rtta unli. 3-darsda ko&#39;rganimizdek, <code>o&#39;</code> Python uchun ikkita simvol: <code>o</code> va apostrof. <code>o</code> sanaldi, apostrof esa sanalmadi.</li>
+</ul>
+<p>3-darsdagi <code>.count(&quot;a&quot;)</code> bitta harfni sanay olar edi. Sikl bilan <code>if</code> esa istalgan shartga to&#39;g&#39;ri keladigan simvollarni yoki sonlarni sanaydi.</p>
+<h2 id="sikl-ichida-sikl-ko-39-paytirish-jadvali">Sikl ichida sikl: ko&#39;paytirish jadvali</h2>
+<p>Avval bitta son uchun ko&#39;paytirish jadvalini — karra jadvalini — chiqaramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>karra_yetti.py</code></p><pre><code class="language-python">for i in range(1, 11):
+    print(f&quot;7 x {i} = {7 * i}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python karra_yetti.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+7 x 6 = 42
+7 x 7 = 49
+7 x 8 = 56
+7 x 9 = 63
+7 x 10 = 70
+</samp></pre></div>
+<p>Endi shunday jadval bir nechta son uchun kerak: 2, 3 va 4 uchun. <code>7</code> o&#39;rniga <code>i</code> ni qo&#39;yamiz va uni ham sikl bilan yurgizamiz; avvalgi misolda 1 dan 10 gacha sanagan o&#39;zgaruvchi esa endi <code>j</code> deb ataladi. Blok ichida <code>if</code> tura olgani kabi, yana bitta <code>for</code> ham tura oladi. Natija qisqa bo&#39;lishi uchun har bir sonni faqat 1, 2 va 3 ga ko&#39;paytiramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>karra.py</code></p><pre><code class="language-python">for i in range(2, 5):
+    for j in range(1, 4):
+        print(f&quot;{i} x {j} = {i * j}&quot;)
+    print(&quot;---------&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python karra.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>2 x 1 = 2
+2 x 2 = 4
+2 x 3 = 6
+---------
+3 x 1 = 3
+3 x 2 = 6
+3 x 3 = 9
+---------
+4 x 1 = 4
+4 x 2 = 8
+4 x 3 = 12
+---------
+</samp></pre></div>
+<ul>
+<li><strong>Tashqi sikl</strong> — <code>for i in range(2, 5):</code> — <code>i</code> ga navbat bilan 2, 3 va 4 ni beradi. Uning blokida ikki narsa bor: ichki sikl va chiziq chiqaradigan <code>print()</code>.</li>
+<li><strong>Ichki sikl</strong> — <code>for j in range(1, 4):</code> — <code>j</code> ga 1, 2 va 3 ni beradi. Uning blokida bitta <code>print()</code> bor: sakkizta bo&#39;sh joy bilan yozilgan.</li>
+<li><strong>Tashqi siklning har bir takrorlanishida ichki sikl boshidan oxirigacha aylanib chiqadi.</strong> <code>i</code> 2 ga teng bo&#39;lib turganda <code>j</code> 1, 2, 3 bo&#39;ladi. Shundan keyingina chiziq chiqadi, <code>i</code> 3 ga o&#39;tadi va ichki sikl yana 1 dan boshlanadi.</li>
+</ul>
+<pre><code class="language-text">i = 2:   j = 1, 2, 3   keyin chiziq
+i = 3:   j = 1, 2, 3   keyin chiziq
+i = 4:   j = 1, 2, 3   keyin chiziq
+</code></pre>
+<p>Buni elektron soatga o&#39;xshatish mumkin. Ichki sikl — daqiqalar, tashqi sikl — soat: daqiqalar 00 dan 59 gacha aylanib chiqqandagina soat bittaga oshadi.</p>
+<ul>
+<li>Ichki <code>print()</code> 3 · 3 = 9 marta ishladi, chiziq esa 3 marta: u tashqi siklning blokida, to&#39;rtta bo&#39;sh joy bilan yozilgan.</li>
+<li>Ikki siklning o&#39;zgaruvchilari har xil nomlanadi: bu yerda <code>i</code> va <code>j</code>. Ikkalasini ham <code>i</code> deb atasangiz, ichki sikl tashqi sikl o&#39;zgaruvchisining ustidan yozib yuboradi va jadval buziladi: <code>1 x 1 = 1</code>, <code>2 x 2 = 4</code>, <code>3 x 3 = 9</code>.</li>
+<li>Takrorlanishlar soni qo&#39;shilmaydi, ko&#39;paytiriladi: tashqi sikl 1000 marta, ichki sikl ham 1000 marta aylansa, ichki blok million marta ishlaydi.</li>
+</ul>
+<p>Juda katta son yozib yuborsangiz va dastur uzoq «o&#39;ylab» qolsa, uni terminalda Ctrl+C bilan to&#39;xtating: bu haqda 6-darsda gaplashamiz.</p>
+<h2 id="ko-39-p-uchraydigan-xatolar">Ko&#39;p uchraydigan xatolar</h2>
+<p><strong>1. <code>range()</code> ning to&#39;xtash soni kirmasligi unutilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_chegara.py</code></p><pre><code class="language-python">jami = 0
+for i in range(1, 100):
+    jami = jami + i
+print(jami)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_chegara.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>4950
+</samp></pre></div>
+<p>Xato xabari yo&#39;q, javob esa noto&#39;g&#39;ri: 5050 emas, 4950. <code>range(1, 100)</code> — 1 dan 99 gacha: 100 ning o&#39;zi qo&#39;shilmay qoldi. «1 dan n gacha» har doim <code>range(1, n + 1)</code> deb yoziladi. Xuddi shunday, <code>range(5)</code> 5 gacha emas, 4 gacha sanaydi. Natijada bitta son yetmay qolsa, birinchi navbatda <code>range()</code> ning to&#39;xtash sonini tekshiring.</p>
+<p><strong>2. <code>print()</code> blokning ichida qolgan — yoki tashqarisida.</strong> Quyidagi ikki dastur bir-biridan faqat oxirgi qatorning chekinishi bilan farq qiladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_print.py</code></p><pre><code class="language-python">jami = 0
+for i in range(1, 4):
+    jami = jami + i
+    print(&quot;Jami:&quot;, jami)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_print.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Jami: 1
+Jami: 3
+Jami: 6
+</samp></pre></div>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>print_keyin.py</code></p><pre><code class="language-python">jami = 0
+for i in range(1, 4):
+    jami = jami + i
+print(&quot;Jami:&quot;, jami)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python print_keyin.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Jami: 6
+</samp></pre></div>
+<p>Birinchisida <code>print()</code> blokning ichida: u har bir takrorlanishda ishladi va oraliq natijalar ham chiqdi. Ikkinchisida u blokdan keyin: bir marta, tayyor natija bilan. Python uchun ikkalasi ham to&#39;g&#39;ri — u faqat chekinishga qaraydi. Qaysi biri kerakligini o&#39;zingiz hal qilasiz: har bir takrorlanishda ishlashi kerak bo&#39;lgan qator blokning ichida, bir marta ishlashi kerak bo&#39;lgani esa blokdan keyin, chekinishsiz yoziladi.</p>
+<p><strong>3. Yig&#39;indi siklning ichida nolga tenglashtirilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_nol.py</code></p><pre><code class="language-python">for i in range(1, 6):
+    jami = 0
+    jami = jami + i
+print(jami)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_nol.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>5
+</samp></pre></div>
+<p>15 o&#39;rniga 5 chiqdi. <code>jami = 0</code> blokning ichida turibdi, demak u ham har bir takrorlanishda ishlaydi: oldingi takrorlanishlarda yig&#39;ilgan son o&#39;chib ketadi. Oxirgi takrorlanishda <code>jami</code> — 0 + 5. Boshlang&#39;ich qiymat sikldan oldin, bir marta beriladi.</p>
+<p>Uni butunlay unutsangiz, dastur birinchi takrorlanishdayoq to&#39;xtaydi: <code>NameError: name &#39;jami&#39; is not defined</code>. Python <code>jami + i</code> ni hisoblamoqchi bo&#39;ladi, <code>jami</code> esa hali yo&#39;q.</p>
+<p><strong>4. <code>range()</code> yozilmagan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_for.py</code></p><pre><code class="language-python">for i in 5:
+    print(i)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_for.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_for.py&quot;, line 1, in &lt;module&gt;
+    for i in 5:
+             ^
+TypeError: &#39;int&#39; object is not iterable
+</samp></pre></div>
+<p><code>TypeError</code> — 2-darsdan tanish tur xatosi. <code>&#39;int&#39; object is not iterable</code> — «<code>int</code> ni bittalab aylanib chiqib bo&#39;lmaydi». <code>for</code> ga qiymatlarni birma-bir beradigan narsa kerak: sonlar oralig&#39;i yoki satr. <code>5</code> esa — bitta son, uning ichida aylanib chiqadigan hech narsa yo&#39;q. «Besh marta» deyish uchun <code>range(5)</code> deb yozing.</p>
+<p><strong>5. Takrorlanishlar soni songa aylantirilmagan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_marta.py</code></p><pre><code class="language-python">n = input(&quot;Necha marta? &quot;)
+for i in range(n):
+    print(&quot;Salom!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_marta.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi; ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Necha marta? <kbd>3</kbd>
+Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_marta.py&quot;, line 2, in &lt;module&gt;
+    for i in range(n):
+             ~~~~~^^^
+TypeError: &#39;str&#39; object cannot be interpreted as an integer
+</samp></pre></div>
+<p>Yana <code>TypeError</code>: <code>&#39;str&#39; object cannot be interpreted as an integer</code> — «<code>str</code> ni butun son deb qabul qilib bo&#39;lmaydi». Sababi ham tanish: <code>input()</code> har doim satr qaytaradi, <code>range()</code> esa faqat butun son oladi. Javobni aylantiring: <code>n = int(input(&quot;Necha marta? &quot;))</code>.</p>
+<p>4-darsdagi ikki xato <code>for</code> da ham xuddi o&#39;shanday chiqadi. Birinchi qator oxirida ikki nuqta unutilsa — <code>SyntaxError: expected &#39;:&#39;</code>. Blok chekinishsiz yozilsa — <code>IndentationError: expected an indented block after &#39;for&#39; statement on line 1</code> (oxiridagi son — <code>for</code> turgan qatorning raqami).</p>
+<h2 id="yangi-so-39-zlar">Yangi so&#39;zlar</h2>
+<ul>
+<li><strong>Sikl</strong> (loop) — qayta-qayta bajariladigan buyruqlar: <code>for</code> qatori va uning bloki.</li>
+<li><strong>Takrorlanish</strong> (iteration) — sikl blokining bir marta ishlashi.</li>
+<li><strong>Sikl o&#39;zgaruvchisi</strong> (loop variable) — <code>for</code> har bir takrorlanish oldidan navbatdagi qiymatni yozadigan o&#39;zgaruvchi: <code>for i in range(5):</code> dagi <code>i</code>.</li>
+<li><strong>Sanagich</strong> (counter) — sanaydigan o&#39;zgaruvchi: odatda noldan boshlanadi va har safar bittaga oshadi.</li>
+<li><strong>Faktorial</strong> (factorial) — 1 dan n gacha bo&#39;lgan butun sonlarning ko&#39;paytmasi; n! deb yoziladi: 6! = 720.</li>
+</ul>
+<h2 id="xulosa">Xulosa</h2>
+<ul>
+<li><code>for i in range(5):</code> dan keyingi blok besh marta ishlaydi; <code>i</code> navbat bilan 0, 1, 2, 3, 4 ga teng bo&#39;ladi. Blok — chekinish bilan yozilgan qatorlar, <code>if</code> dagidek.</li>
+<li><code>range(boshi, oxiri, qadami)</code>: <code>oxiri</code> — to&#39;xtash soni, uning o&#39;zi kirmaydi. <code>range(1, 6)</code> — 1 dan 5 gacha, <code>range(5, 0, -1)</code> — 5 dan 1 gacha orqaga.</li>
+<li>Natija sikl ichida yig&#39;iladi: boshlang&#39;ich qiymat sikldan oldin beriladi (yig&#39;indi uchun <code>0</code>, ko&#39;paytma uchun <code>1</code>), har bir takrorlanishda yangilanadi, tayyor natija sikldan keyin ishlatiladi. n! shunday hisoblanadi.</li>
+<li><code>for harf in satr:</code> satrning simvollarini bittalab beradi. Indeks ham kerak bo&#39;lsa — <code>range(len(satr))</code>.</li>
+<li>Blok ichida <code>if</code> ham, yana bitta <code>for</code> ham turishi mumkin; har bir yangi daraja — yana to&#39;rtta bo&#39;sh joy. Ichki sikl tashqi siklning har bir takrorlanishida boshidan oxirigacha aylanadi.</li>
+</ul>
+<h2 id="vazifalar">Vazifalar</h2>
+<p>Avval o&#39;zingiz yechib ko&#39;ring. Qiynalsangiz, maslahatni oching. Yechimni esa eng oxirida, o&#39;z javobingiz bilan solishtirish uchun oching.</p>
+<h3 id="1-vazifa-start">1-vazifa. Start!</h3>
+<p>Raketa uchishidan oldin teskari sanoq boshlanadi. Dastur 10 dan 1 gacha sanasin va oxirida «Start!» deb chiqarsin:</p>
+<pre><code class="language-text">10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+Start!
+</code></pre>
+<details>
+<summary>Maslahat</summary><p><code>range()</code> ga uchta son bering: qayerdan, qayergacha va qadam. To&#39;xtash sonining o&#39;zi chiqmasligini unutmang. «Start!» bir marta chiqishi kerak: uni qayerga yozasiz — blokning ichigami yoki blokdan keyinmi?</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>raketa.py</code></p><pre><code class="language-python">for i in range(10, 0, -1):
+    print(i)
+print(&quot;Start!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python raketa.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+Start!
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> <code>range(10, 0, -1)</code> 10 dan boshlaydi, bittadan kamaytirib boradi va 0 ga yetmay to&#39;xtaydi: 10, 9 va hokazo, 1 gacha. <code>print(i)</code> blokning ichida, shuning uchun u o&#39;n marta ishlaydi. <code>print(&quot;Start!&quot;)</code> chekinishsiz yozilgan: u sikl tugagandan keyin, bir marta ishlaydi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Oldinga sanab, sonni ayirib chiqarish ham mumkin: <code>for i in range(1, 11):</code> va blokda <code>print(11 - i)</code>. <code>i</code> 1 bo&#39;lganda 10 chiqadi, <code>i</code> 10 bo&#39;lganda — 1.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> Qadamni unutish: <code>range(10, 0)</code> bo&#39;sh, shuning uchun ekranga faqat <code>Start!</code> chiqadi. Yana bir xato — <code>range(10, 1, -1)</code>: sanoq 2 da to&#39;xtaydi, chunki to&#39;xtash sonining o&#39;zi chiqmaydi. <code>print(&quot;Start!&quot;)</code> ni blokning ichiga yozib qo&#39;ysangiz, u har bir sondan keyin — o&#39;n marta — chiqadi.</p>
+</details><h3 id="2-vazifa-juft-sonlar-yig-39-indisi">2-vazifa. Juft sonlar yig&#39;indisi</h3>
+<p>1 dan 100 gacha bo&#39;lgan juft sonlarning yig&#39;indisini toping: 2 + 4 + 6 va hokazo, 100 gacha.</p>
+<pre><code class="language-text">Yig&#39;indi: 2550
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Darsdagi ikki narsani birlashtiring: natijani yig&#39;ishni (<code>jami = 0</code> dan boshlab) va sikl ichidagi <code>if</code> ni. Son juft ekanini <code>i % 2 == 0</code> sharti aytadi. Sonni yig&#39;indiga faqat shu shart bajarilganda qo&#39;shing.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>juft_yigindi.py</code></p><pre><code class="language-python">jami = 0
+for i in range(1, 101):
+    if i % 2 == 0:
+        jami = jami + i
+print(f&quot;Yig&#39;indi: {jami}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python juft_yigindi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Yig&#39;indi: 2550
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> Sikl 1 dan 100 gacha bo&#39;lgan hamma sonlarni aylanib chiqadi. <code>if</code> har birini tekshiradi: son 2 ga qoldiqsiz bo&#39;linsa, u <code>jami</code> ga qo&#39;shiladi, bo&#39;linmasa — tashlab o&#39;tiladi. <code>jami = jami + i</code> qatori <code>if</code> ning blokida, ya&#39;ni sakkizta bo&#39;sh joy bilan yozilgan. <code>print()</code> esa chekinishsiz: javob sikldan keyin, bir marta chiqadi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> <code>if</code> siz ham bo&#39;ladi: <code>range()</code> ning o&#39;zi faqat juft sonlarni bersin. Sanoqni 2 dan boshlaymiz va ikkitadan sakraymiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>juft_qadam.py</code></p><pre><code class="language-python">jami = 0
+for i in range(2, 101, 2):
+    jami = jami + i
+print(f&quot;Yig&#39;indi: {jami}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python juft_qadam.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Yig&#39;indi: 2550
+</samp></pre></div>
+<p>Bu yo&#39;lda sikl 100 emas, 50 marta aylanadi.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> To&#39;xtash sonini 100 deb yozish: <code>range(1, 100)</code> yoki <code>range(2, 100, 2)</code> da 100 ning o&#39;zi qo&#39;shilmaydi va 2450 chiqadi. Yana bir xato — qadamli sanoqni 1 dan boshlash: <code>range(1, 101, 2)</code> juft emas, toq sonlarni beradi va 2500 chiqadi.</p>
+</details><h3 id="3-vazifa-karra-jadvali">3-vazifa. Karra jadvali</h3>
+<p>Karra jadvalini kataklarga joylab ham yozishadi: har bir qatorda bitta sonning 1 dan 9 gacha bo&#39;lgan sonlarga ko&#39;paytmalari turadi. Shu jadvalni ekranga chiqaring. Sonlar orasida bittadan bo&#39;sh joy bo&#39;lsin:</p>
+<pre><code class="language-text">1 2 3 4 5 6 7 8 9
+2 4 6 8 10 12 14 16 18
+3 6 9 12 15 18 21 24 27
+4 8 12 16 20 24 28 32 36
+5 10 15 20 25 30 35 40 45
+6 12 18 24 30 36 42 48 54
+7 14 21 28 35 42 49 56 63
+8 16 24 32 40 48 56 64 72
+9 18 27 36 45 54 63 72 81
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Ikkita sikl kerak: tashqisi — qatorlar uchun, ichkisi — qatordagi sonlar uchun. <code>print()</code> har safar yangi qatordan boshlaydi, shuning uchun bitta qatorning sonlarini avval satrga yig&#39;ing — bo&#39;sh satrdan boshlab, <code>teskari_soz.py</code> dagi kabi. Ko&#39;paytma — son, satrga esa faqat satr ulanadi: uni f-satr ichiga yozing — <code>f&quot;{i * j} &quot;</code>. Qator tayyor bo&#39;lgach, uni bir marta chiqaring.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>karra_jadvali.py</code></p><pre><code class="language-python">for i in range(1, 10):
+    qator = &quot;&quot;
+    for j in range(1, 10):
+        qator += f&quot;{i * j} &quot;
+    print(qator)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python karra_jadvali.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>1 2 3 4 5 6 7 8 9
+2 4 6 8 10 12 14 16 18
+3 6 9 12 15 18 21 24 27
+4 8 12 16 20 24 28 32 36
+5 10 15 20 25 30 35 40 45
+6 12 18 24 30 36 42 48 54
+7 14 21 28 35 42 49 56 63
+8 16 24 32 40 48 56 64 72
+9 18 27 36 45 54 63 72 81
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> Tashqi sikl jadvalning qatorlarini sanaydi: <code>i</code> — 1 dan 9 gacha. Har bir qator bo&#39;sh satrdan boshlanadi: <code>qator = &quot;&quot;</code>. Ichki sikl <code>j</code> ni 1 dan 9 gacha yurgizadi va har safar satrning oxiriga navbatdagi ko&#39;paytmani hamda bo&#39;sh joyni ulaydi. <code>qator += ...</code> — <code>qator = qator + ...</code> ning qisqa yozilishi. Ichki sikl tugagach, tayyor qator chiqariladi: <code>print(qator)</code> tashqi siklning blokida, shuning uchun u to&#39;qqiz marta ishlaydi. Har bir qatorning oxirida ham bitta bo&#39;sh joy qoladi — u ko&#39;rinmaydi; kerak bo&#39;lmasa, <code>print(qator.strip())</code> deb yozing.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Jadvalda ustunlar tekis turishi uchun har bir songa bir xil joy ajratish mumkin. 3-darsda f-satrdagi ikki nuqtadan keyin ko&#39;rsatma yozgan edik: <code>:.2f</code>. <code>:3</code> — «kamida uch simvollik joy ajrat» degani: son qisqa bo&#39;lsa, oldiga bo&#39;sh joy qo&#39;yiladi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>karra_tekis.py</code></p><pre><code class="language-python">for i in range(1, 10):
+    qator = &quot;&quot;
+    for j in range(1, 10):
+        qator += f&quot;{i * j:3}&quot;
+    print(qator)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python karra_tekis.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>  1  2  3  4  5  6  7  8  9
+  2  4  6  8 10 12 14 16 18
+  3  6  9 12 15 18 21 24 27
+  4  8 12 16 20 24 28 32 36
+  5 10 15 20 25 30 35 40 45
+  6 12 18 24 30 36 42 48 54
+  7 14 21 28 35 42 49 56 63
+  8 16 24 32 40 48 56 64 72
+  9 18 27 36 45 54 63 72 81
+</samp></pre></div>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>qator = &quot;&quot;</code> ni tashqi sikldan oldinga yozish: unda satr bir marta bo&#39;shatiladi va har bir yangi qator oldingilarining davomiga ulanib ketadi. Xatolar bo&#39;limidagi 3-band bilan solishtiring: u yerda boshlang&#39;ich qiymat siklning ichida turgani xato edi, bu yerda esa u tashqi siklning ichida turishi shart, chunki har bir qator yangidan boshlanadi. Yana bir xato — <code>print(qator)</code> ni sakkizta bo&#39;sh joy bilan yozish: u ichki siklga tushib qoladi va 9 emas, 81 qator chiqadi. Ko&#39;paytmani satrga to&#39;g&#39;ridan-to&#39;g&#39;ri ulashga urinish esa — <code>qator + i * j</code> — 2-darsdan tanish xato bilan tugaydi: <code>TypeError: can only concatenate str (not &quot;int&quot;) to str</code>.</p>
+</details><h2 id="qo-39-shimcha-manbalar">Qo&#39;shimcha manbalar</h2>
+<ul>
+<li><a href="/lessons/python/conditions/">4-dars: Shartlar: if, elif, else</a> (UZ) — blok, chekinish va «blok ichida blok»: sikl ichidagi <code>if</code> shularga tayanadi.</li>
+<li><a href="https://docs.python.org/3/tutorial/controlflow.html#tut-for" target="_blank" rel="noopener">The Python Tutorial: «for Statements»</a> va <a href="https://docs.python.org/3/tutorial/controlflow.html#tut-range" target="_blank" rel="noopener">«The range() Function»</a> (EN; ruscha tarjimasi: <a href="https://docs.python.org/ru/3/tutorial/controlflow.html#tut-for" target="_blank" rel="noopener">«Инструкция for»</a> va <a href="https://docs.python.org/ru/3/tutorial/controlflow.html#tut-range" target="_blank" rel="noopener">«Функция range()»</a> — RU) — Python mualliflarining o&#39;z qo&#39;llanmasi: <code>range()</code> ning uch ko&#39;rinishi, <code>range(len(...))</code> va <code>range(10)</code> ning o&#39;zi nega sonlarni ko&#39;rsatmasligi. Misollarida ro&#39;yxat va lug&#39;at uchraydi — ular bilan 7- va 8-darslarda tanishamiz.</li>
+<li><a href="https://pythontutor.com/python-compiler.html" target="_blank" rel="noopener">Python Tutor</a> (EN) — kodni qadamma-qadam bajarib, o&#39;zgaruvchilarning qiymatini rasmda ko&#39;rsatadigan sayt. <code>yigindi.py</code> ni u yerga yozib, «Visualize Execution» tugmasini bosing, keyin «Next &gt;» tugmasi bilan qadamma-qadam yuring: <code>i</code> va <code>jami</code> qanday o&#39;zgarishini ko&#39;rasiz.</li>
+<li><a href="https://python.sariq.dev/ozgaruvchilar-va-malumot-turlari/09-for-loop" target="_blank" rel="noopener">python.sariq.dev: «for takrorlash operatori»</a> (UZ) — shu mavzu boshqa muallif bayonida, qo&#39;shimcha mashqlar bilan: Anvar Narzullaevning «Dasturlash asoslari» ochiq kursidan. U yerda sikl «tsikl», blok «badan», chekinish «surilish» deb atalgan, mavzu esa ro&#39;yxatlar bilan birga o&#39;tilgan.</li>
+</ul>
+<p>Havolalar 2026-12-22 da tekshirilgan.</p>
+<p><strong>Keyingi dars:</strong> Sikl: while — takrorlanishlar soni oldindan ma&#39;lum bo&#39;lmaganda: dastur shart bajarilar ekan, takrorlayveradi.</p>
+</div><p class="v3-muted v3-checked">Bu sahifadagi kod Python 3.15 bilan tekshirilgan: natijalar shu versiyadan olingan. Boshqa versiyada xato xabarlari biroz boshqacha yozilishi mumkin.</p>
+    <nav class="v3-pn" aria-label="Kursdagi darslar">
+      <a class="v3-pn-prev" href="/lessons/python/conditions/" rel="prev"><small>← Oldingi</small><b>Shartlar: if, elif, else</b></a>
+      <a class="v3-pn-next" href="/lessons/python/while-loop/" rel="next"><small>Keyingi →</small><b>Sikl: while</b></a>
+    </nav>
+  </div>
+  <aside class="v3-side" aria-labelledby="v3-syl-h">
+    <h2 class="label" id="v3-syl-h"><a href="/lessons/python/">Python asoslari</a> · 12 ta dars</h2>
+    <ol class="v3-syl">
+    <li><a class="v3-syl-row" href="/lessons/python/first-program/"><span class="v3-syl-n">1-dars</span><span class="v3-syl-t">Birinchi dastur</span><span class="v3-syl-d">1:04</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/variables-and-types/"><span class="v3-syl-n">2-dars</span><span class="v3-syl-t">O&#39;zgaruvchilar va ma&#39;lumot turlari</span><span class="v3-syl-d">1:10</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/strings/"><span class="v3-syl-n">3-dars</span><span class="v3-syl-t">Satrlar: matn bilan ishlash</span><span class="v3-syl-d">1:12</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/conditions/"><span class="v3-syl-n">4-dars</span><span class="v3-syl-t">Shartlar: if, elif, else</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><span class="v3-syl-row" aria-current="page"><span class="v3-syl-n">5-dars</span><span class="v3-syl-t">Sikl: for</span><span class="v3-syl-d">1:20</span><span class="v3-syl-x"></span></span></li><li><a class="v3-syl-row" href="/lessons/python/while-loop/"><span class="v3-syl-n">6-dars</span><span class="v3-syl-t">Sikl: while</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/lists/"><span class="v3-syl-n">7-dars</span><span class="v3-syl-t">Ro&#39;yxatlar</span><span class="v3-syl-d">1:13</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/dictionaries/"><span class="v3-syl-n">8-dars</span><span class="v3-syl-t">Lug&#39;atlar</span><span class="v3-syl-d">1:17</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/functions/"><span class="v3-syl-n">9-dars</span><span class="v3-syl-t">Funksiyalar</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/files/"><span class="v3-syl-n">10-dars</span><span class="v3-syl-t">Fayllar bilan ishlash</span><span class="v3-syl-d">1:08</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/modules-and-pip/"><span class="v3-syl-n">11-dars</span><span class="v3-syl-t">Modullar va pip: tayyor kodni ulaymiz</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/word-count-project/"><span class="v3-syl-n">12-dars</span><span class="v3-syl-t">Kichik loyiha: matndagi so&#39;zlarni sanaymiz</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+  </ol>
+  </aside>
+</div>
+<div class="v3-band"><section class="frame v3-band-in" aria-label="Yangi darslar va yangiliklarni kuzatib boring.">
+  <p>Yangi darslar va yangiliklarni kuzatib boring.</p>
+  <div class="v3-band-btns"><a class="btn btn-blue" href="https://t.me/nfactorialuz" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg> Telegram kanal</a></div>
+</section></div>
+</main>
+<footer class="frame v3-foot" data-tma-hide>
+  <div class="v3-foot-brand">
+    <span class="lockup"><svg class="nf-logo lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/><circle cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span>
+    <span class="v3-foot-tag">Ilm bilan o&#39;s!</span>
+    <ul class="v3-social" aria-label="Ijtimoiy tarmoqlar"><li><a href="https://t.me/nfactorialuz" target="_blank" rel="me noopener" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg></a></li></ul>
+  </div>
+  <nav class="v3-foot-col" aria-label="Kompaniya"><span class="label">Kompaniya</span><a href="/projects/">Loyihalar</a><a href="/about/">Biz haqimizda</a><a href="/contact/">Aloqa</a></nav>
+  <nav class="v3-foot-col" aria-label="Bilim"><span class="label">Bilim</span><a href="/lessons/">Darslar</a><a href="/blog/">Blog</a><a href="/podcast/">Podkast</a><a href="/news/">Yangiliklar</a></nav>
+  <div class="v3-foot-col" data-lang-switch><span class="label">Til</span><a href="/lessons/python/for-loop/" hreflang="uz" lang="uz" data-lang="uz" aria-current="true">O&#39;zbekcha</a></div>
+  <div class="v3-foot-bottom mono"><span>© 2026 nFactorial</span><a href="#top">Tepaga qaytish ↑</a></div>
+</footer>
+</body>
+</html>

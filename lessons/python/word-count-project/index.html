@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kichik loyiha: matndagi so&#39;zlarni sanaymiz — Python asoslari — nFactorial</title>
+<meta name="description" content="Python&#39;da kichik loyiha: matnni fayldan o&#39;qiymiz, so&#39;zlarga ajratamiz, tozalaymiz, lug&#39;at bilan sanaymiz va eng ko&#39;p uchragan o&#39;nta so&#39;zni topamiz — misollar, vazifalar va yechimlari bilan.">
+<link rel="canonical" href="https://nfactorial.uz/lessons/python/word-count-project/">
+<link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/python/word-count-project/">
+<link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/python/word-count-project/">
+<meta property="og:site_name" content="nFactorial">
+<meta property="og:title" content="Kichik loyiha: matndagi so&#39;zlarni sanaymiz — Python asoslari — nFactorial">
+<meta property="og:description" content="Python&#39;da kichik loyiha: matnni fayldan o&#39;qiymiz, so&#39;zlarga ajratamiz, tozalaymiz, lug&#39;at bilan sanaymiz va eng ko&#39;p uchragan o&#39;nta so&#39;zni topamiz — misollar, vazifalar va yechimlari bilan.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://nfactorial.uz/lessons/python/word-count-project/">
+<meta property="og:image" content="https://nfactorial.uz/assets/content/courses/python/lessons/12-word-count-project/python-12-dars-kichik-loyiha.jpg">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBF9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121311">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Blog" href="/rss/blog.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Yangiliklar" href="/rss/news.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Podkast" href="/rss/podcast.xml">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('nf_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark')}catch(e){}})()</script>
+<link rel="preload" href="/assets/figtree-latin-wght-normal-D_ZTVpCC.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/main-225cqIb2.css">
+<script type="module" src="/assets/main-DpGkkwwa.js"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Kichik loyiha: matndagi so'zlarni sanaymiz","description":"Python'da kichik loyiha: matnni fayldan o'qiymiz, so'zlarga ajratamiz, tozalaymiz, lug'at bilan sanaymiz va eng ko'p uchragan o'nta so'zni topamiz — misollar, vazifalar va yechimlari bilan.","thumbnailUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/12-word-count-project/python-12-dars-kichik-loyiha.jpg","contentUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/12-word-count-project/python-12-dars-kichik-loyiha.mp4","encodingFormat":"video/mp4","uploadDate":"2026-12-27","duration":"PT1M15S","url":"https://nfactorial.uz/lessons/python/word-count-project/","publisher":{"@type":"Organization","name":"nFactorial","url":"https://nfactorial.uz","logo":{"@type":"ImageObject","url":"https://nfactorial.uz/favicon.svg"}},"isAccessibleForFree":true,"inLanguage":"uz"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bosh sahifa","item":"https://nfactorial.uz/"},{"@type":"ListItem","position":2,"name":"Darslar","item":"https://nfactorial.uz/lessons/"},{"@type":"ListItem","position":3,"name":"Boshlang'ich","item":"https://nfactorial.uz/lessons/beginner/"},{"@type":"ListItem","position":4,"name":"Python asoslari","item":"https://nfactorial.uz/lessons/python/"},{"@type":"ListItem","position":5,"name":"Kichik loyiha: matndagi so'zlarni sanaymiz","item":"https://nfactorial.uz/lessons/python/word-count-project/"}]}</script>
+
+</head>
+<body class="v3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="v3glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="v3barg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AB0FF" stop-opacity=".95"/><stop offset="1" stop-color="#1976D2" stop-opacity=".35"/></linearGradient><linearGradient id="v3wave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BD65E"/><stop offset="1" stop-color="#2E9E4F"/></linearGradient></defs></svg>
+<a class="v3-skip" href="#content">Asosiy kontentga o&#39;tish</a>
+<div class="v3-top"><header class="frame v3-head">
+  <a class="v3-logo" href="/" aria-label="nFactorial — Bosh sahifa"><span class="lockup"><svg class="nf-logo nf-logo--anim lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><mask id="nf-m-head" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="60"><path class="nf-logo-mask" d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3V12L44.6 15.5V33.3" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#nf-m-head)"><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/></g><circle class="nf-logo-dot" cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span></a>
+  <nav id="site-nav" class="v3-nav hidden" aria-label="Menyu">
+    <a class="v3-nav-link" href="/projects/">Loyihalar</a><a class="v3-nav-link" href="/lessons/" aria-current="page">Darslar</a><a class="v3-nav-link" href="/blog/">Blog</a><a class="v3-nav-link" href="/podcast/">Podkast</a><a class="v3-nav-link" href="/about/">Biz haqimizda</a>
+    <div class="v3-nav-extra">
+      <a class="btn" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="v3-langs mono" data-lang-switch><a href="/lessons/python/word-count-project/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    </div>
+  </nav>
+  <div class="v3-tools">
+    <button type="button" class="v3-icon-btn" data-theme-toggle aria-label="Tungi/kunduzgi rejim"><span class="v3-ico-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg></span><span class="v3-ico-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span></button>
+    <div class="v3-langs v3-langs--head mono" data-lang-switch><a href="/lessons/python/word-count-project/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    <a class="btn v3-head-cta" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button type="button" class="v3-icon-btn v3-menu-btn" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menyu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header></div>
+<div id="lang-banner" class="v3-banner" hidden>
+  <span>Bu sahifa siz tanlagan tilda ham mavjud.</span>
+  <a href="#" data-banner-link class="u">O&#39;tish</a>
+  <button type="button" data-banner-dismiss class="v3-banner-x" aria-label="Yopish">✕</button>
+</div>
+<main id="content">
+<div class="v3-paper"><header class="frame v3-ph">
+  <div class="v3-ph-text">
+    <nav class="v3-crumbs" aria-label="Sahifa yo&#39;li"><ol><li><a href="/">Bosh sahifa</a></li><li><a href="/lessons/">Darslar</a></li><li><a href="/lessons/beginner/">Boshlang&#39;ich</a></li><li><a href="/lessons/python/">Python asoslari</a></li><li aria-current="page">Kichik loyiha: matndagi so&#39;zlarni sanaymiz</li></ol></nav>
+    <p class="label v3-ph-label"><span>12-dars · 1:15</span><span class="v3-lvl v3-lv1"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" class="v3-bars"><rect x="0.5" y="8" width="3" height="3.5" rx=".6" fill="currentColor" fill-opacity="1"/><rect x="4.5" y="4.5" width="3" height="7" rx=".6" fill="currentColor" fill-opacity="0.25"/><rect x="8.5" y="1" width="3" height="10.5" rx=".6" fill="currentColor" fill-opacity="0.25"/></svg>Boshlang&#39;ich</span></p>
+    <h1 class="v3-ph-h1">Kichik loyiha: matndagi so&#39;zlarni sanaymiz</h1>
+    
+    
+  </div>
+  
+</header></div>
+<div class="frame v3-article">
+  <div class="v3-main">
+    <figure class="v3-player">
+  <video controls preload="none" playsinline width="1920" height="1080" poster="/assets/content/courses/python/lessons/12-word-count-project/python-12-dars-kichik-loyiha.jpg" aria-label="Kichik loyiha: matndagi so&#39;zlarni sanaymiz">
+    <source src="/assets/content/courses/python/lessons/12-word-count-project/python-12-dars-kichik-loyiha.mp4" type="video/mp4">
+    <a href="/assets/content/courses/python/lessons/12-word-count-project/python-12-dars-kichik-loyiha.mp4">Videoni ochish</a>
+  </video>
+</figure>
+    <div class="v3-prose"><p>O&#39;tgan darsda tayyor kodni ulashni o&#39;rgandik: <code>import</code> boshqalar yozgan funksiyalarni dasturimizga olib kiradi. Bu darsda yangi katta mavzu yo&#39;q, faqat uchta kichik yangilik bor: <code>.strip()</code> ga simvollar berish, ro&#39;yxatlar ro&#39;yxatini saralash va tayyor <code>Counter</code>. Kurs davomida o&#39;rganganlarimizni bitta dasturga yig&#39;amiz: u bir sahifalik matnni fayldan o&#39;qiydi, so&#39;zlarga ajratadi, tozalaydi, sanaydi va eng ko&#39;p uchragan o&#39;nta so&#39;zni chiqaradi. Bu loyihani 3-darsdan beri va&#39;da qilib kelyapmiz — endi uning vaqti keldi.</p>
+<p>Darslarda har bir mavzuni alohida, kichik misollarda ko&#39;rdik. Haqiqiy dasturda esa ular birga ishlaydi: fayl, satr, ro&#39;yxat, lug&#39;at va funksiya — bitta dasturning bo&#39;laklari. Haqiqiy matn ham darsdagi misollardek toza emas: so&#39;zlarga nuqta va vergul yopishgan, gaplar katta harf bilan boshlangan, apostrof esa har xil yozilgan. Dastur tayyor bo&#39;lgach, unga o&#39;z matningizni bering — masalan, yozgan inshoingizni: qaysi so&#39;zni ko&#39;p takrorlaganingizni o&#39;zingiz ko&#39;rasiz.</p>
+<p>Odatdagidek, har bir misol — alohida fayl. Uni o&#39;zingiz yozib, ishga tushirib ko&#39;ring. Python&#39;ni o&#39;rnatish va faylni ishga tushirish tartibi kurs sahifasidagi <a href="/lessons/python/#boshlashdan-oldin">«Boshlashdan oldin»</a> bo&#39;limida yozilgan. Bu darsga ham kompyuter kerak: 10-darsdagi kabi, dasturimiz fayl bilan ishlaydi.</p>
+<h2 id="nima-quramiz">Nima quramiz</h2>
+<p>Dastur tayyor bo&#39;lganda u ekranga shularni chiqaradi:</p>
+<pre><code class="language-text">Jami so&#39;zlar: 337
+va: 13
+ham: 9
+bu: 8
+bilan: 8
+u: 7
+odam: 7
+usta: 6
+ko&#39;p: 6
+har: 6
+bir: 6
+</code></pre>
+<p>Birinchi qator — matnda jami nechta so&#39;z borligi. Qolgan o&#39;n qator — eng ko&#39;p uchragan o&#39;nta so&#39;z va har biri necha marta uchragani.</p>
+<p>Bu dasturni birdaniga yozmaymiz. Ishni olti qadamga bo&#39;lamiz; har bir qadam kursning bir-ikki darsiga tayanadi:</p>
+<ol>
+<li>Matnni fayldan o&#39;qiymiz — 10-dars.</li>
+<li>Uni kichik harflarga o&#39;tkazib, so&#39;zlarga ajratamiz — 3- va 7-darslar.</li>
+<li>So&#39;zlarni tozalaymiz: ularga yopishgan nuqta va vergullar, har xil apostroflar — 3-dars.</li>
+<li>Har bir so&#39;z necha marta uchrashini lug&#39;at bilan sanaymiz — 8-dars.</li>
+<li>Eng ko&#39;p uchragan o&#39;nta so&#39;zni topamiz: buning uchun saralash kerak — 7-dars.</li>
+<li>Tayyor kodni funksiyalarga ajratamiz — 9-dars.</li>
+</ol>
+<p>Har bir qadamdan keyin dasturni ishga tushirib, natijasini ko&#39;ramiz. Katta dasturlar shunday yoziladi: bir bo&#39;lak yoziladi, tekshiriladi, shundan keyingina keyingisiga o&#39;tiladi. Xato chiqsa, uni butun dasturdan emas, oxirgi qo&#39;shilgan bir necha qatordan qidirasiz.</p>
+<p>Har bir qadam — yangi fayl. Kodni qayta termaslik uchun oldingi qadamning faylini yangi nom bilan saqlang va o&#39;shani davom ettiring.</p>
+<h2 id="sanaladigan-matn-matn-txt">Sanaladigan matn: matn.txt</h2>
+<p>Dasturga matn kerak. Uni shu dars uchun o&#39;zimiz yozdik: hunar qanday o&#39;rganilishi haqida bir sahifalik matn, 337 ta so&#39;z. Faylni yuklab oling: <a href="/assets/content/courses/python/lessons/12-word-count-project/matn.txt" download>matn.txt</a>.</p>
+<p>Fayl dasturlaringiz yonida, <code>darslar</code> papkasida turishi kerak: 10-darsda ko&#39;rganimizdek, Python faylni terminal turgan papkadan qidiradi.</p>
+<ul>
+<li>Brauzer yuklab olingan fayllarni odatda «Downloads» papkasiga saqlaydi (rus tilidagi Windows&#39;da u «Загрузки» deb ataladi). Faylni o&#39;sha yerdan <code>darslar</code> papkasiga ko&#39;chiring; Windows&#39;da bu papka odatda <code>C:\Users\ismingiz\darslar</code> da turadi.</li>
+<li>Havolani bosganingizda fayl saqlanmay, matn brauzerning o&#39;zida ochilib qolsa, orqaga qayting, havola ustida sichqonchaning o&#39;ng tugmasini bosing va «Save link as…» («Сохранить ссылку как…») ni tanlang. Ekrandagi matnni nusxalab, muharrirga qo&#39;ymang: bunday nusxa asl fayldan bir-ikki simvolga farq qilib qolishi mumkin, shunda sizdagi sonlar darsdagidan boshqacha chiqadi.</li>
+<li>Windows fayl nomining oxirini yashirib, uni papkada <code>matn</code> deb ko&#39;rsatishi mumkin (10-dars). Nomiga tegmang: <code>.txt</code> ni o&#39;zingiz qo&#39;shsangiz, fayl <code>matn.txt.txt</code> bo&#39;lib qoladi.</li>
+<li>Tekshirib oling: terminalda, <code>darslar</code> papkasida turib, <code>dir</code> deb yozing (Linux va macOS&#39;da — <code>ls</code>). Ro&#39;yxatda <code>matn.txt</code> bo&#39;lishi kerak.</li>
+</ul>
+<p>Faylning boshi shunday:</p>
+<pre><code class="language-text">Hunar qanday o&#39;rganiladi?
+
+Har bir usta bir paytlar shogird bo&#39;lgan. U ham birinchi
+kuni hech nimani bilmagan, ko&#39;p xato qilgan va ustozidan
+ko&#39;p tanbeh eshitgan. Lekin u har kuni ustozi bilan
+ishlagan, har kuni savol bergan va har kuni biroz ko&#39;proq
+</code></pre>
+<p>Bu — odam o&#39;qishi uchun yozilgan oddiy matn. Dastur uchun esa unda bir nechta qiyinchilik bor:</p>
+<ul>
+<li>Gaplar katta harf bilan boshlanadi: <code>Har</code>, <code>Lekin</code>. Gap o&#39;rtasida esa o&#39;sha so&#39;zlar kichik harf bilan yozilgan.</li>
+<li>So&#39;zlarga nuqta, vergul va <code>?</code> yopishgan: <code>bo&#39;lgan.</code>, <code>bilmagan,</code>, <code>o&#39;rganiladi?</code>.</li>
+<li>Matnning davomida tire (<code>—</code>), ikki nuqta va <code>«Yana bir marta»</code> kabi qo&#39;shtirnoqlar ham bor.</li>
+<li>Apostroflar har xil. Matnning ko&#39;p qismida to&#39;g&#39;ri apostrof (<code>&#39;</code>) turibdi, oxirgi xatboshida esa — unga o&#39;xshash boshqa simvollar: ular kitoblarda va saytlarda ishlatiladi. Har xil joydan yig&#39;ilgan o&#39;zbekcha matnda bunday apostroflar ko&#39;pincha aralash keladi (3-dars).</li>
+<li>Xatboshi ichida matn qatorlarga bo&#39;lingan — ekranga sig&#39;ishi uchun. Dastur uchun yangi qator oddiy bo&#39;sh joydan farq qilmasligini quyida ko&#39;ramiz.</li>
+</ul>
+<p>Bu matn o&#39;rniga o&#39;zingiznikini qo&#39;ysangiz ham bo&#39;ladi: insho, hikoya, yoqtirgan kitobingizdan bir sahifa. Uni matn muharririda <code>matn.txt</code> nomi bilan, UTF-8 kodlashida saqlang (10-dars). Faqat unda natijalar bu darsdagidan boshqacha chiqadi, shuning uchun avval bizning fayl bilan ishlab ko&#39;ring.</p>
+<h2 id="1-qadam-faylni-o-39-qiymiz">1-qadam. Faylni o&#39;qiymiz</h2>
+<p>10-darsda faylni <code>with open(...)</code> bilan ochgan va <code>.read()</code> bilan boshidan oxirigacha o&#39;qigan edik. Quyidagi dasturning birinchi uch qatori — o&#39;sha darsdagi <code>oqish.py</code> ning o&#39;zi, faqat faylning nomi boshqa:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>matnni_oqish.py</code></p><pre><code class="language-python">with open(&quot;matn.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    matn = f.read()
+print(len(matn))
+print(matn[:25])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python matnni_oqish.py</code></p><p class="v3-ex-note">Linux va macOS&#39;da: <code>python3 matnni_oqish.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>2299
+Hunar qanday o&#39;rganiladi?
+</samp></pre></div>
+<ul>
+<li>Birinchi ikki qator — bitta buyruq: <code>open()</code> telefon ekraniga sig&#39;ishi uchun ikki qatorga yozilgan (10-dars). Rejim yozilmagan, demak fayl o&#39;qish uchun ochiladi. <code>encoding=&quot;utf-8&quot;</code> ni esa har doim yozamiz.</li>
+<li><code>f.read()</code> butun faylni bitta satr qilib qaytaradi. Uni <code>matn</code> nomiga yozib oldik; blokdan keyin fayl yopiladi, matn esa qo&#39;limizda qoladi.</li>
+<li><code>len(matn)</code> — 2299: matnda shuncha simvol bor. Harflar, bo&#39;sh joylar, nuqtalar va qatorlar oxiridagi <code>\n</code> lar — hammasi sanaladi. Sizda boshqa son chiqsa, faylingiz biznikidan farq qiladi: uni sahifadan qayta yuklab oling, aks holda keyingi sonlar ham darsdagidan boshqacha chiqadi.</li>
+<li><code>matn[:25]</code> — 3-darsdagi kesim: dastlabki 25 ta simvol. Bu — matnning sarlavhasi. Butun matnni chiqarmadik: u ekranni to&#39;ldirib yuborar edi.</li>
+</ul>
+<p>Ekranga <code>FileNotFoundError</code> chiqqan bo&#39;lsa, fayl <code>darslar</code> papkasida emas yoki nomi boshqacha yozilgan. Bu haqda — xatolar bo&#39;limining 1-bandida.</p>
+<h2 id="2-qadam-kichik-harflar-va-so-39-zlar">2-qadam. Kichik harflar va so&#39;zlar</h2>
+<p>Sanashdan oldin matnni so&#39;zlarga ajratish kerak. Buning uchun ikkita metod yetadi, ikkalasi ham 3-darsdan:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>matn_sozlari.py</code></p><pre><code class="language-python">with open(&quot;matn.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    matn = f.read()
+sozlar = matn.lower().split()
+print(len(sozlar))
+print(sozlar[:3])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python matn_sozlari.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>340
+[&#39;hunar&#39;, &#39;qanday&#39;, &quot;o&#39;rganiladi?&quot;]
+</samp></pre></div>
+<ul>
+<li><code>.lower()</code> hamma harfni kichik qiladi: <code>Hunar</code> dan <code>hunar</code> chiqdi. 8-darsda ko&#39;rganimizdek, Python uchun «Bir» va «bir» — ikki xil satr. Gap boshidagi <code>Bu</code> bilan gap o&#39;rtasidagi <code>bu</code> esa bitta so&#39;z bo&#39;lib sanalishi kerak.</li>
+<li><code>.split()</code> satrni bo&#39;laklarga ajratib, ro&#39;yxat qaytaradi (7-dars). U bo&#39;sh joydan ham, <code>\n</code> dan ham ajratadi (10-dars). Shuning uchun matn fayl ichida qanday qatorlarga bo&#39;lingani natijaga ta&#39;sir qilmaydi.</li>
+<li>Ikki metod ketma-ket chaqirilgan: avval <code>matn.lower()</code> yangi satr beradi, keyin shu satrning <code>.split()</code> metodi ishlaydi (3-dars).</li>
+<li><code>len(sozlar)</code> — ro&#39;yxatdagi elementlar soni, <code>sozlar[:3]</code> — dastlabki uchtasi: kesim ro&#39;yxatda ham satrdagidek ishlaydi (7-dars).</li>
+</ul>
+<p>Natijada ikki narsa ko&#39;zga tashlanadi. Birinchisi: bo&#39;laklar 340 ta, biz esa matnda 337 ta so&#39;z bor degan edik. Ikkinchisi: uchinchi element — <code>&quot;o&#39;rganiladi?&quot;</code>, oxirida <code>?</code> bilan. <code>.split()</code> faqat bo&#39;sh joy va yangi qator uchragan yerdan kesadi; so&#39;zga yopishgan hamma narsa bo&#39;lakning ichida qoladi. 8-darsda vergul <code>&quot;tut,&quot;</code> ga shunday yopishib qolishini aytgan edik.</p>
+<p>Bu sanoqqa qanday ta&#39;sir qilishini bitta so&#39;zda ko&#39;ramiz. 7-darsdagi <code>.count()</code> ro&#39;yxatda biror element necha marta uchrashini aytadi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>bitta_soz.py</code></p><pre><code class="language-python">with open(&quot;matn.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    matn = f.read()
+sozlar = matn.lower().split()
+print(sozlar.count(&quot;va&quot;))
+print(sozlar.count(&quot;bilan&quot;))
+print(sozlar.count(&quot;bilan.&quot;))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python bitta_soz.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>13
+6
+2
+</samp></pre></div>
+<p>«va» 13 marta uchragan. «bilan» esa — 6 marta, yana 2 marta nuqta bilan: <code>&quot;bilan.&quot;</code>. Python uchun <code>&quot;bilan&quot;</code> va <code>&quot;bilan.&quot;</code> — ikki xil satr, shuning uchun ular alohida sanaldi. Aslida bu so&#39;z matnda 8 marta uchraydi.</p>
+<p>Demak, <code>.split()</code> bergan bo&#39;laklar hali so&#39;z emas. Ularni tozalash kerak.</p>
+<h2 id="3-qadam-so-39-zlarni-tozalaymiz">3-qadam. So&#39;zlarni tozalaymiz</h2>
+<p>Bu — loyihaning eng ko&#39;p mehnat talab qiladigan qismi. Unda uchta ish bor:</p>
+<ol>
+<li>so&#39;zning chetiga yopishgan nuqta, vergul va shu kabi simvollarni olib tashlash;</li>
+<li>shundan keyin bo&#39;sh qolgan bo&#39;laklarni tashlab yuborish;</li>
+<li>har xil yozilgan apostroflarni bitta ko&#39;rinishga keltirish.</li>
+</ol>
+<h3 id="chetdagi-simvollar-strip">Chetdagi simvollar: strip()</h3>
+<p>3-darsda <code>.strip()</code> satrning boshidagi va oxiridagi bo&#39;sh joylarni olib tashlagan edi. 9-darsda esa tayyor metodlarning standart qiymatli parametrlari borligini ko&#39;rdik: <code>gap.split()</code> va <code>sana.split(&quot;-&quot;)</code>. <code>.strip()</code> da ham shunday parametr bor. <strong>Qavs ichida satr berilsa, <code>.strip()</code> bo&#39;sh joylarni emas, shu satrdagi simvollarni olib tashlaydi</strong> — avvalgidek, faqat ikki chetdan.</p>
+<p>Avval buni bir nechta bo&#39;lakda sinab ko&#39;ramiz. Bu dasturda klaviaturada yo&#39;q uchta simvol bor: <code>«</code>, <code>»</code> va tire (<code>—</code>). Ularni shu sahifadagi koddan yoki <code>matn.txt</code> ning o&#39;zidan nusxalab oling. Tire — klaviaturadagi chiziqcha (<code>-</code>) emas: u undan uzunroq, boshqa simvol.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>chet_simvollar.py</code></p><pre><code class="language-python">ortiqcha = &quot;.,!?:;«»—&quot;
+bolaklar = [&quot;bilan.&quot;, &quot;«yana&quot;,
+            &quot;marta»&quot;,
+            &quot;nfactorial.uz,&quot;, &quot;—&quot;]
+for bolak in bolaklar:
+    soz = bolak.strip(ortiqcha)
+    print(f&quot;[{soz}]&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python chet_simvollar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[bilan]
+[yana]
+[marta]
+[nfactorial.uz]
+[]
+</samp></pre></div>
+<p>Natija qayerda boshlanib, qayerda tugashi ko&#39;rinsin deb, uni 3-darsdagi kabi <code>[</code> va <code>]</code> orasida chiqardik.</p>
+<ul>
+<li><code>ortiqcha</code> — oddiy satr, unda to&#39;qqizta simvol bor. <code>.strip()</code> uni so&#39;z deb emas, alohida-alohida simvollar deb o&#39;qiydi, shuning uchun ularning tartibi ahamiyatsiz.</li>
+<li><code>.strip(ortiqcha)</code> satrning chetidan boshlaydi va shu to&#39;qqiz simvoldan biri uchragan sari uni olib tashlayveradi; boshqa simvolga yetganda to&#39;xtaydi. <code>&quot;bilan.&quot;</code> dan nuqta, <code>&quot;«yana&quot;</code> va <code>&quot;marta»&quot;</code> dan qo&#39;shtirnoqlar ketdi. Chetda bunday simvollar ketma-ket kelsa, hammasi ketadi: <code>&quot;marta».&quot;</code> dan ham <code>marta</code> qoladi.</li>
+<li><strong>So&#39;zning ichiga tegilmaydi.</strong> <code>&quot;nfactorial.uz,&quot;</code> dan oxiridagi vergul ketdi, o&#39;rtadagi nuqta esa joyida. Apostrof ham shunday omon qoladi: u so&#39;zning ichida turadi, <code>ortiqcha</code> da esa yo&#39;q. <code>&quot;o&#39;rganiladi?&quot;</code> dan <code>o&#39;rganiladi</code> chiqadi.</li>
+<li>So&#39;z ichidagi chiziqcha (<code>-</code>) ham joyida qoladi: matndagi <code>asta-sekin</code> va <code>bir-birini</code> — bittadan so&#39;z. Shuning uchun <code>bir-birini</code> «bir» so&#39;zining sanog&#39;iga kirmaydi.</li>
+<li>Oxirgi qatorga qarang: <code>[]</code>. Yolg&#39;iz turgan tiredan hech narsa qolmadi — bo&#39;sh satr. Tire so&#39;z emas, demak bunday bo&#39;lakni ro&#39;yxatga qo&#39;shmaymiz: <code>if soz != &quot;&quot;:</code>. Matnda uchta tire bor; 340 bilan 337 ning farqi — shu.</li>
+</ul>
+<p>8-darsda vergulni <code>.replace(&quot;,&quot;, &quot;&quot;)</code> bilan yo&#39;qotgan edik. Bu yerda u ikki sababga ko&#39;ra yaramaydi: simvollar bitta emas, to&#39;qqizta; buning ustiga <code>.replace()</code> so&#39;z ichidagi simvolni ham o&#39;chiradi — <code>nfactorial.uz</code> dan <code>nfactorialuz</code> qolar edi.</p>
+<p>O&#39;z matningizda tire o&#39;rnida ko&#39;pincha ikki tomonida bo&#39;sh joy qoldirilgan chiziqcha (<code>-</code>) turadi. Unda <code>-</code> ni ham <code>ortiqcha</code> ga qo&#39;shing: yolg&#39;iz turgan chiziqcha yo&#39;qoladi, <code>asta-sekin</code> esa butun qoladi, chunki undagi chiziqcha so&#39;zning ichida. Qavslar yoki boshqa ortiqcha simvollar uchrasa, ularni ham qo&#39;shasiz. To&#39;g&#39;ri qo&#39;shtirnoq (<code>&quot;</code>) kerak bo&#39;lsa, u satr ichida <code>\&quot;</code> deb yoziladi (3-dars).</p>
+<h3 id="har-xil-apostroflar">Har xil apostroflar</h3>
+<p>Faylning oxirgi xatboshisi shunday boshlanadi:</p>
+<pre><code class="language-text">Bu yoʻlning oxiri yoʻq. Usta boʻlgan odam ham har kuni
+oʻrganadi: yangi asbob, yangi usul va yangi savol bilan.
+</code></pre>
+<p>Ko&#39;zga hammasi joyidadek ko&#39;rinadi. Lekin bu yerdagi apostrof — klaviaturadagi to&#39;g&#39;ri apostrof emas, unga o&#39;xshash boshqa simvol: <code>ʻ</code>. Bu xato emas: Vikipediyada va rasmiy hujjatlar saytida (lex.uz) <code>oʻ</code> va <code>gʻ</code> aynan shu simvol bilan yozilgan; klaviatura esa to&#39;g&#39;ri apostrofni beradi. Dastur uchun muhimi boshqa narsa: bitta so&#39;z ikki xil yozilib qolmasin.</p>
+<p>Matnda qaysi apostrofdan nechta borligini 3-darsdagi <code>.count()</code> bilan sanaymiz, keyin «ko&#39;p» so&#39;zini ikki xil yozib, ro&#39;yxatdan qidiramiz. <code>ʻ</code> va <code>’</code> ni klaviaturadan yozib bo&#39;lmaydi: ularni quyidagi koddan nusxalab oling.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>apostrof_xillari.py</code></p><pre><code class="language-python">with open(&quot;matn.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    matn = f.read().lower()
+print(matn.count(&quot;&#39;&quot;))
+print(matn.count(&quot;ʻ&quot;))
+print(matn.count(&quot;’&quot;))
+
+sozlar = matn.split()
+print(sozlar.count(&quot;ko&#39;p&quot;))
+print(sozlar.count(&quot;koʻp&quot;))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python apostrof_xillari.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>44
+11
+2
+4
+2
+</samp></pre></div>
+<ul>
+<li>Matnda apostrofning uch xili bor: to&#39;g&#39;ri apostrof (<code>&#39;</code>) — 44 ta, <code>ʻ</code> — 11 ta va <code>’</code> — 2 ta.</li>
+<li>Oxirgi ikki qator — 2-qadamdagi kabi, ro&#39;yxatning <code>.count()</code> metodi. «ko&#39;p» so&#39;zi to&#39;g&#39;ri apostrof bilan 4 marta, <code>ʻ</code> bilan 2 marta yozilgan. 3-darsdagi <code>apostroflar.py</code> ni eslang: ko&#39;zga bir xil ko&#39;ringan ikki so&#39;z Python uchun teng emas edi. Sanoqda ham ular ikki xil so&#39;z bo&#39;lib chiqadi: biri 4 ta, biri 2 ta. Aslida esa bu — 6 marta uchragan bitta so&#39;z.</li>
+</ul>
+<p>Davosi ham 3-darsdan: <code>.replace()</code>. Uni butun matnga, so&#39;zlarga ajratishdan oldin qo&#39;llaymiz — har ikkala «egizak»ni to&#39;g&#39;ri apostrofga almashtiramiz:</p>
+<pre><code class="language-python">matn = matn.replace(&quot;ʻ&quot;, &quot;&#39;&quot;)
+matn = matn.replace(&quot;’&quot;, &quot;&#39;&quot;)
+</code></pre>
+<p>O&#39;z matningizda apostrofning boshqa egizaklari ham uchrashi mumkin. Eng ko&#39;p uchraydigani — <code>ʼ</code>: Vikipediyada <code>maʼlumot</code> kabi so&#39;zlar shu simvol bilan yozilgan. Yana biri — <code>‘</code>. Har biriga yana bittadan <code>.replace()</code> qo&#39;shasiz; aks holda <code>maʼlumot</code> va <code>ma&#39;lumot</code> ikki xil so&#39;z bo&#39;lib sanaladi.</p>
+<h3 id="tozalangan-so-39-zlar-ro-39-yxati">Tozalangan so&#39;zlar ro&#39;yxati</h3>
+<p>Endi uchala ishni dasturga qo&#39;shamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>toza_sozlar.py</code></p><pre><code class="language-python">with open(&quot;matn.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    matn = f.read()
+
+matn = matn.lower()
+matn = matn.replace(&quot;ʻ&quot;, &quot;&#39;&quot;)
+matn = matn.replace(&quot;’&quot;, &quot;&#39;&quot;)
+
+ortiqcha = &quot;.,!?:;«»—&quot;
+sozlar = []
+for bolak in matn.split():
+    soz = bolak.strip(ortiqcha)
+    if soz != &quot;&quot;:
+        sozlar.append(soz)
+
+print(len(sozlar))
+print(sozlar[:3])
+print(sozlar.count(&quot;bilan&quot;))
+print(sozlar.count(&quot;ko&#39;p&quot;))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python toza_sozlar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>337
+[&#39;hunar&#39;, &#39;qanday&#39;, &quot;o&#39;rganiladi&quot;]
+8
+6
+</samp></pre></div>
+<p>Dastur uch qismdan iborat; ularni bo&#39;sh qatorlar bilan ajratdik.</p>
+<ul>
+<li><strong>O&#39;qish</strong> — 1-qadamdagi uch qator.</li>
+<li><strong>Butun matnni tayyorlash.</strong> <code>matn = matn.lower()</code> — 3-darsdagi <code>ism = ism.upper()</code> ning o&#39;zi: metod yangi satr qaytaradi, biz uni o&#39;sha nomga qayta yozamiz. Keyingi ikki qator apostroflarni bir xil qiladi.</li>
+<li><strong>So&#39;zlarni yig&#39;ish</strong> — 7-darsdagi «sikl ichida ro&#39;yxat yig&#39;amiz» qolipi. Bo&#39;sh ro&#39;yxatdan boshlaymiz. Sikl <code>.split()</code> bergan har bir bo&#39;lakni oladi, chetlarini tozalaydi va natija bo&#39;sh satr bo&#39;lmasa, uni <code>.append()</code> bilan ro&#39;yxatga qo&#39;shadi.</li>
+</ul>
+<p>Natijani 2-qadamdagi bilan solishtiring:</p>
+<ul>
+<li>So&#39;zlar endi 337 ta: uchta tire ro&#39;yxatga tushmadi. Sizda 340 chiqsa, <code>ortiqcha</code> dagi tire o&#39;rniga klaviaturadagi chiziqcha yozilib qolgan.</li>
+<li>Uchinchi so&#39;z — <code>&quot;o&#39;rganiladi&quot;</code>: oxiridagi <code>?</code> ketdi, ichidagi apostrof joyida.</li>
+<li>«bilan» — 8 marta: nuqta yopishgan ikkitasi ham qo&#39;shildi.</li>
+<li>«ko&#39;p» — 6 marta: 4 + 2.</li>
+</ul>
+<p>Endi ro&#39;yxatda toza so&#39;zlar turibdi. Ularni sanasa bo&#39;ladi.</p>
+<h2 id="4-qadam-lug-39-at-bilan-sanaymiz">4-qadam. Lug&#39;at bilan sanaymiz</h2>
+<p>2-qadamda bitta so&#39;zni <code>.count()</code> bilan sanadik. Hamma so&#39;zni bunday sanab chiqa olmaymiz: matnda qaysi so&#39;zlar borligini oldindan bilmaymiz. 8-darsda buning yo&#39;lini topgan edik — lug&#39;at. Kalit — so&#39;z, qiymat — shu so&#39;z hozirgacha necha marta uchragani:</p>
+<pre><code class="language-python">n = sanoq.get(soz, 0)
+sanoq[soz] = n + 1
+</code></pre>
+<p>8-darsda bu ikki qatorni bittaga birlashtirgan edik: <code>sanoq[soz] = sanoq.get(soz, 0) + 1</code>. Bu darsda ikki qatorli ko&#39;rinishini yozamiz: 6-qadamda bu kod funksiyaning ichiga ko&#39;chadi va uzun qator telefon ekraniga sig&#39;may qoladi. O&#39;zingiz bir qatorga yozsangiz ham bo&#39;ladi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>sozlarni_sanash.py</code></p><pre><code class="language-python">with open(&quot;matn.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    matn = f.read()
+
+matn = matn.lower()
+matn = matn.replace(&quot;ʻ&quot;, &quot;&#39;&quot;)
+matn = matn.replace(&quot;’&quot;, &quot;&#39;&quot;)
+
+ortiqcha = &quot;.,!?:;«»—&quot;
+sozlar = []
+for bolak in matn.split():
+    soz = bolak.strip(ortiqcha)
+    if soz != &quot;&quot;:
+        sozlar.append(soz)
+
+sanoq = {}
+for soz in sozlar:
+    n = sanoq.get(soz, 0)
+    sanoq[soz] = n + 1
+
+print(sanoq[&quot;va&quot;])
+print(sanoq[&quot;bilan&quot;])
+print(sanoq[&quot;ko&#39;p&quot;])
+print(sanoq.get(&quot;kompyuter&quot;, 0))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python sozlarni_sanash.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>13
+8
+6
+0
+</samp></pre></div>
+<p>Yangi qism — o&#39;rtadagi to&#39;rt qator:</p>
+<ul>
+<li><code>sanoq = {}</code> — bo&#39;sh lug&#39;at. Sikl boshlanishidan oldin unda hech narsa yo&#39;q.</li>
+<li><code>sanoq.get(soz, 0)</code> — «bu so&#39;z hozirgacha necha marta uchradi? Hali uchramagan bo&#39;lsa — nol marta». <code>.get()</code> yo&#39;q kalit uchun xato bermaydi, biz aytgan qiymatni qaytaradi.</li>
+<li><code>sanoq[soz] = n + 1</code> — so&#39;z lug&#39;atda yo&#39;q bo&#39;lsa, u <code>1</code> qiymati bilan qo&#39;shiladi; bor bo&#39;lsa, qiymati bittaga oshadi.</li>
+</ul>
+<p>Sikl 337 marta aylanadi. U tugaganda lug&#39;atda matndagi har bir so&#39;z kalit bo&#39;lib turadi, qiymati esa — shu so&#39;z necha marta uchragani. <code>sanoq[&quot;va&quot;]</code> — 13, <code>sanoq[&quot;bilan&quot;]</code> — 8: 2- va 3-qadamlarda <code>.count()</code> bilan topgan sonlarimiz. Farqi shundaki, lug&#39;at hamma so&#39;zni birdaniga, matnni bir marta o&#39;qib chiqib sanadi.</p>
+<p>«kompyuter» so&#39;zi matnda yo&#39;q. Uni <code>sanoq[&quot;kompyuter&quot;]</code> deb so&#39;rasak, dastur 8-darsdagi <code>KeyError</code> bilan to&#39;xtar edi; <code>.get(&quot;kompyuter&quot;, 0)</code> esa <code>0</code> ni qaytardi.</p>
+<h2 id="5-qadam-eng-ko-39-p-uchragan-o-39-nta-so-39-z">5-qadam. Eng ko&#39;p uchragan o&#39;nta so&#39;z</h2>
+<p>Lug&#39;at tayyor, lekin unda so&#39;zlar matnda birinchi uchragan tartibida turibdi (8-dars): avval <code>hunar</code>, keyin <code>qanday</code> va hokazo. Bizga esa eng ko&#39;p uchraganlari kerak, ya&#39;ni lug&#39;atni <strong>qiymatlari</strong> bo&#39;yicha tartiblash kerak.</p>
+<p>Lug&#39;atning o&#39;zi saralanmaydi. <code>sorted(sanoq)</code> ham yordam bermaydi: 8-darsda ko&#39;rganimizdek, u kalitlarning alifbo bo&#39;yicha saralangan ro&#39;yxatini beradi, sonlarga qaramaydi.</p>
+<p>Saralashni ro&#39;yxat biladi (7-dars). Shuning uchun lug&#39;atdagi juftliklarni ro&#39;yxatga ko&#39;chiramiz. Har bir juftlikdan ikki elementli kichik ro&#39;yxat yasaymiz: <code>[soni, so&#39;z]</code>. Hammasi birga — ro&#39;yxatlar ro&#39;yxati (list of lists). 8-darsdagi lug&#39;atlar ro&#39;yxati kabi, bu ham jadval: har bir kichik ro&#39;yxat — jadvalning bir qatori, unda ikki ustun bor.</p>
+<p>Bunday ro&#39;yxatni Python qanday saralashini uch qatorli jadvalda ko&#39;ramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>jadval_saralash.py</code></p><pre><code class="language-python">jadval = [[8, &quot;bu&quot;], [13, &quot;va&quot;],
+          [8, &quot;bilan&quot;]]
+jadval.sort(reverse=True)
+print(jadval)
+for n, soz in jadval:
+    print(soz, n)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python jadval_saralash.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[[13, &#39;va&#39;], [8, &#39;bu&#39;], [8, &#39;bilan&#39;]]
+va 13
+bu 8
+bilan 8
+</samp></pre></div>
+<ul>
+<li><code>jadval</code> — ro&#39;yxat, uning har bir elementi ham ro&#39;yxat. <code>jadval[0]</code> — birinchi kichik ro&#39;yxat, <code>jadval[0][1]</code> — undagi so&#39;z: yozuv chapdan o&#39;ngga o&#39;qiladi (7-dars).</li>
+<li><code>jadval.sort(reverse=True)</code> shu ro&#39;yxatning o&#39;zini kattasidan kichigiga saralaydi (7-dars).</li>
+<li><strong>Python ikki ro&#39;yxatni satrlarni solishtirgandek solishtiradi: avval birinchi elementlarini; ular teng bo&#39;lsa — ikkinchilarini.</strong> <code>[13, &quot;va&quot;]</code> birinchi o&#39;ringa chiqdi, chunki 13 soni 8 dan katta. Shuning uchun kichik ro&#39;yxatda son birinchi turishi shart: so&#39;z birinchi tursa, jadval sonlar bo&#39;yicha emas, alifbo bo&#39;yicha saralanadi.</li>
+<li><code>[8, &quot;bu&quot;]</code> va <code>[8, &quot;bilan&quot;]</code> da sonlar teng, shuning uchun Python so&#39;zlarni solishtirdi. <code>reverse=True</code> butun tartibni teskari qiladi, demak so&#39;zlar ham alifboning teskari tartibida keladi: <code>bu</code> — <code>bilan</code> dan oldin. (Aniqrog&#39;i — Python&#39;ning 7-darsda ko&#39;rgan tartibining teskarisida: u alifboga o&#39;xshaydi, lekin aynan o&#39;zi emas.)</li>
+<li><code>for n, soz in jadval:</code> — <code>for</code> dan keyin ikkita nom. 8-darsda <code>.items()</code> bilan shunday yozgan edik; ikki elementli ro&#39;yxat ham ikki nomga xuddi shunday taqsimlanadi: birinchi element — <code>n</code> ga, ikkinchisi — <code>soz</code> ga.</li>
+</ul>
+<p>Endi shu usulni butun lug&#39;atga qo&#39;llaymiz. Saralangan jadvaldan dastlabki o&#39;n qatorni kesim bilan olamiz (7-darsdagi <code>tartib[:3]</code> kabi):</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>eng_kop_sozlar.py</code></p><pre><code class="language-python">with open(&quot;matn.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    matn = f.read()
+
+matn = matn.lower()
+matn = matn.replace(&quot;ʻ&quot;, &quot;&#39;&quot;)
+matn = matn.replace(&quot;’&quot;, &quot;&#39;&quot;)
+
+ortiqcha = &quot;.,!?:;«»—&quot;
+sozlar = []
+for bolak in matn.split():
+    soz = bolak.strip(ortiqcha)
+    if soz != &quot;&quot;:
+        sozlar.append(soz)
+
+sanoq = {}
+for soz in sozlar:
+    n = sanoq.get(soz, 0)
+    sanoq[soz] = n + 1
+
+jadval = []
+for soz, n in sanoq.items():
+    jadval.append([n, soz])
+jadval.sort(reverse=True)
+
+for n, soz in jadval[:10]:
+    print(f&quot;{soz}: {n}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python eng_kop_sozlar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>va: 13
+ham: 9
+bu: 8
+bilan: 8
+u: 7
+odam: 7
+usta: 6
+ko&#39;p: 6
+har: 6
+bir: 6
+</samp></pre></div>
+<ul>
+<li><code>for soz, n in sanoq.items():</code> lug&#39;atning har bir juftligini beradi: kalit — <code>soz</code> ga, qiymat — <code>n</code> ga (8-dars).</li>
+<li><code>jadval.append([n, soz])</code> — juftlikdan kichik ro&#39;yxat yasab, jadvalga qo&#39;shamiz. Tartibga e&#39;tibor bering: lug&#39;at so&#39;zni, keyin sonni beradi; biz esa sonni oldinga qo&#39;yamiz.</li>
+<li><code>jadval[:10]</code> — saralangan jadvalning dastlabki o&#39;n qatori. Matnda har xil so&#39;zlar o&#39;ntadan kam bo&#39;lsa ham xato chiqmaydi: kesim bor elementlarning hammasini beradi (3-dars).</li>
+<li>Oxirgi siklda yana <code>n, soz</code>: jadvalning har bir qatorida avval son, keyin so&#39;z turadi.</li>
+</ul>
+<p>Dastur ishlayapti: matndagi eng ko&#39;p uchragan o&#39;nta so&#39;z ekranda. «ham» 9 marta, «bu» va «bilan» 8 martadan uchragan; <code>bu</code> yuqoriroqda turibdi, chunki soni teng so&#39;zlar alifboning teskari tartibida keladi.</p>
+<h2 id="6-qadam-funksiyalarga-ajratamiz">6-qadam. Funksiyalarga ajratamiz</h2>
+<p>Dasturimiz yigirma qatordan oshdi va u boshidan oxirigacha bitta uzun ketma-ketlik. Unda bir nechta alohida ish bor: tozalash, sanash, eng ko&#39;p uchraganlarini tanlash. Hozir ularni faqat bo&#39;sh qatorlar ajratib turibdi.</p>
+<p>9-darsda <code>sozlar_soni(matn)</code> degan kichik funksiya yozgan edik: u matnni olib, undagi so&#39;zlar sonini qaytarar edi. O&#39;shanda shunday degan edik: «Kurs oxiridagi loyiha shunday kichik funksiyalardan quriladi: masalan, biri matnni so&#39;zlarga ajratadi, biri so&#39;zni tozalaydi, biri sanaydi». Va&#39;dani bajaramiz. Tozalashdan boshlaymiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>ajratish_sinovi.py</code></p><pre><code class="language-python">def toza_soz(bolak):
+    ortiqcha = &quot;.,!?:;«»—&quot;
+    return bolak.strip(ortiqcha)
+
+def sozlarga_ajrat(matn):
+    matn = matn.lower()
+    matn = matn.replace(&quot;ʻ&quot;, &quot;&#39;&quot;)
+    matn = matn.replace(&quot;’&quot;, &quot;&#39;&quot;)
+    sozlar = []
+    for bolak in matn.split():
+        soz = toza_soz(bolak)
+        if soz != &quot;&quot;:
+            sozlar.append(soz)
+    return sozlar
+
+gap = &quot;Ilm bilan oʻs! — «ILM, O&#39;S».&quot;
+sozlar = sozlarga_ajrat(gap)
+print(sozlar)
+print(len(sozlar))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python ajratish_sinovi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[&#39;ilm&#39;, &#39;bilan&#39;, &quot;o&#39;s&quot;, &#39;ilm&#39;, &quot;o&#39;s&quot;]
+5
+</samp></pre></div>
+<p>Kodning o&#39;zi deyarli o&#39;zgarmadi: 3-qadamdagi qatorlar to&#39;rtta bo&#39;sh joy ichkariga surildi va ikki funksiyaga bo&#39;lindi. 9-darsda 5-darsdagi <code>faktorial.py</code> ni funksiyaga ko&#39;chirganimizda ham shunday bo&#39;lgan edi.</p>
+<ul>
+<li><code>toza_soz(bolak)</code> bitta bo&#39;lakni oladi va uning tozalangan ko&#39;rinishini qaytaradi. <code>ortiqcha</code> endi funksiyaning ichida: bu — mahalliy o&#39;zgaruvchi, u faqat shu funksiyaga kerak.</li>
+<li><code>sozlarga_ajrat(matn)</code> satr oladi va toza so&#39;zlar ro&#39;yxatini qaytaradi. <code>matn</code> endi fayldan o&#39;qilgan o&#39;zgaruvchi emas, parametr: funksiyaga qanday satr berilsa, o&#39;shani ajratadi.</li>
+<li><code>sozlarga_ajrat()</code> ning ichida <code>toza_soz()</code> chaqirilgan: funksiya boshqa funksiyamizni chaqira oladi. Buning uchun ikkala funksiya ham dastur pastidagi birinchi chaqiruvdan oldin yaratilgan bo&#39;lsa bas (9-dars); ikki <code>def</code> ning o&#39;zaro tartibi Python uchun farqsiz. Kichigini yuqoriga yozdik: o&#39;qishga shunday qulay.</li>
+<li>Har bir funksiya natijasini <code>return</code> bilan qaytaradi; birortasi ham ekranga hech narsa chiqarmaydi. Chiqarish — funksiyani chaqirgan tomonning ishi.</li>
+<li>9-darsdagi kabi, har bir funksiyadan keyin bitta bo&#39;sh qator qoldirdik.</li>
+</ul>
+<p>Funksiyaning birinchi foydasi darrov ko&#39;rindi: uni sinash uchun fayl kerak bo&#39;lmadi. Unga qisqa bir gapni berdik — katta harflar, ikki xil apostrof, tire, qo&#39;shtirnoq va vergul bilan — va natijani ko&#39;z bilan tekshirdik: beshta toza so&#39;z. 9-darsdagi <code>sozlar_soni()</code> ning ishini endi <code>len(sozlarga_ajrat(gap))</code> qiladi, faqat tireni so&#39;z deb sanamaydi.</p>
+<h2 id="butun-dastur">Butun dastur</h2>
+<p>Qolgan ikki ishni — sanash va eng ko&#39;p uchraganlarini tanlashni — ham funksiyaga aylantiramiz. Dasturning to&#39;liq ko&#39;rinishi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>sozlar_statistikasi.py</code></p><pre><code class="language-python">def toza_soz(bolak):
+    ortiqcha = &quot;.,!?:;«»—&quot;
+    return bolak.strip(ortiqcha)
+
+def sozlarga_ajrat(matn):
+    matn = matn.lower()
+    matn = matn.replace(&quot;ʻ&quot;, &quot;&#39;&quot;)
+    matn = matn.replace(&quot;’&quot;, &quot;&#39;&quot;)
+    sozlar = []
+    for bolak in matn.split():
+        soz = toza_soz(bolak)
+        if soz != &quot;&quot;:
+            sozlar.append(soz)
+    return sozlar
+
+def sozlarni_sana(sozlar):
+    sanoq = {}
+    for soz in sozlar:
+        n = sanoq.get(soz, 0)
+        sanoq[soz] = n + 1
+    return sanoq
+
+def eng_kop(sanoq, nechta=10):
+    jadval = []
+    for soz, n in sanoq.items():
+        jadval.append([n, soz])
+    jadval.sort(reverse=True)
+    return jadval[:nechta]
+
+with open(&quot;matn.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    matn = f.read()
+
+sozlar = sozlarga_ajrat(matn)
+sanoq = sozlarni_sana(sozlar)
+jami = len(sozlar)
+print(f&quot;Jami so&#39;zlar: {jami}&quot;)
+for n, soz in eng_kop(sanoq):
+    print(f&quot;{soz}: {n}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python sozlar_statistikasi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Jami so&#39;zlar: 337
+va: 13
+ham: 9
+bu: 8
+bilan: 8
+u: 7
+odam: 7
+usta: 6
+ko&#39;p: 6
+har: 6
+bir: 6
+</samp></pre></div>
+<p>Dastur ikki qismdan iborat: yuqorida — to&#39;rtta funksiya, pastda — ularni ishga soladigan qatorlar. 9-darsda ko&#39;rganimizdek, funksiya chaqirilishidan oldin yaratilgan bo&#39;lishi kerak.</p>
+<p>Har bir funksiya bitta ishni qiladi:</p>
+<ul>
+<li><code>toza_soz(bolak)</code> — bo&#39;lak oladi, toza so&#39;z qaytaradi.</li>
+<li><code>sozlarga_ajrat(matn)</code> — satr oladi, so&#39;zlar ro&#39;yxatini qaytaradi.</li>
+<li><code>sozlarni_sana(sozlar)</code> — ro&#39;yxat oladi, lug&#39;at qaytaradi: bu — 4-qadamdagi sikl.</li>
+<li><code>eng_kop(sanoq, nechta=10)</code> — lug&#39;at oladi, eng ko&#39;p uchragan so&#39;zlarning jadvalini qaytaradi: bu — 5-qadamdagi saralash. <code>nechta</code> — standart qiymatli parametr (9-dars): <code>eng_kop(sanoq)</code> o&#39;nta so&#39;zni beradi, <code>eng_kop(sanoq, 3)</code> — uchtasini.</li>
+</ul>
+<p>Pastki qismni endi gapdek o&#39;qish mumkin: faylni o&#39;qi; matnni so&#39;zlarga ajrat; so&#39;zlarni sana; eng ko&#39;p uchraganlarini chiqar. Bir funksiyaning natijasi keyingisiga argument bo&#39;lib boradi:</p>
+<pre><code class="language-text">matn.txt
+   |  f.read()
+   v
+matn (satr)
+   |  sozlarga_ajrat()
+   v
+sozlar (ro&#39;yxat)
+   |  sozlarni_sana()
+   v
+sanoq (lug&#39;at)
+   |  eng_kop()
+   v
+jadval (ro&#39;yxatlar ro&#39;yxati)
+</code></pre>
+<p>Yana uch narsaga e&#39;tibor bering:</p>
+<ul>
+<li>Faylni o&#39;qish va ekranga chiqarish funksiyalardan tashqarida qoldi. 9-darsdagi qoida shunday edi: funksiya hisoblaydi; so&#39;rash va chiqarish — uni chaqirgan tomonning ishi. Shu tufayli funksiyalarimizni boshqa joyda ham ishlatsa bo&#39;ladi: so&#39;zlar fayldan keladimi yoki <code>input()</code> danmi — ularga farqi yo&#39;q.</li>
+<li><code>matn</code>, <code>sozlar</code> va <code>sanoq</code> degan nomlar funksiyalarning ichida ham, tashqarisida ham bor. Ular to&#39;qnashmaydi: funksiya ichidagilari — mahalliy o&#39;zgaruvchilar (9-dars). Masalan, <code>sozlarga_ajrat()</code> o&#39;zining <code>matn</code> parametriga kichik harfli matnni yozadi, tashqaridagi <code>matn</code> da esa fayldan o&#39;qilgan matn o&#39;zgarishsiz turadi.</li>
+<li>Natija 5-qadamdagi bilan bir xil: kod boshqacha joylashdi, ishi o&#39;zgarmadi. Dasturni qayta tuzganda har doim shuni tekshiring.</li>
+</ul>
+<p>Loyiha tayyor. Endi <code>matn.txt</code> o&#39;rniga o&#39;z matningizni qo&#39;yib ko&#39;ring. Boshqa nomli faylni sanash uchun dasturning bitta joyini — <code>open()</code> dagi nomni — o&#39;zgartirasiz.</p>
+<h2 id="natija-nimani-ko-39-rsatadi">Natija nimani ko&#39;rsatadi</h2>
+<p>Natijaga yana bir qarang. Eng ko&#39;p uchragan o&#39;nta so&#39;zning sakkiztasi — «va», «ham», «bu», «bilan», «u», «ko&#39;p», «har», «bir». Ular matn nima haqida ekanini aytmaydi: bunday kichik so&#39;zlar gaplarni bog&#39;lab turadi va har qanday mavzudagi matnda uchraydi. Faqat ikkitasi — «odam» va «usta» — matnning mavzusidan darak beradi. O&#39;z matningizni sanab ko&#39;ring: tepada yana shunga o&#39;xshash kichik so&#39;zlar turganini ko&#39;rasiz.</p>
+<p>Matn nima haqida ekanini bilish uchun kichik so&#39;zlarni chetga surib qo&#39;yish kerak. Buni 1-vazifada qilamiz.</p>
+<p>Dasturimiz yana bir narsani bilmaydi: uning uchun «kitob», «kitobda» va «kitobni» — uch xil so&#39;z, chunki bular — uch xil satr. Odam esa bularni bitta so&#39;zning shakllari deb biladi. Dasturga shuni o&#39;rgatish — alohida, qiziq masala.</p>
+<p>Kompyuter matnni «o&#39;qish»ni aynan shundan boshlaydi: uni so&#39;zlarga ajratadi, tozalaydi va sanaydi. «Sun&#39;iy intellekt asoslari» kursining rejasida shunday dars bor: «Til modeli: keyingi so&#39;zni topamiz». U shu sanoqni bir qadam davom ettiradi: qaysi so&#39;zdan keyin qaysi so&#39;z kelishi sanaladi. «Matn bilan ishlash (NLP)» kursi esa butunlay matnga bag&#39;ishlanadi; o&#39;zbek matnining apostrof va alifbo masalalariga ham o&#39;sha kurs qaytadi.</p>
+<h2 id="ko-39-p-uchraydigan-xatolar">Ko&#39;p uchraydigan xatolar</h2>
+<p><strong>1. Fayl topilmadi.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_matn_nomi.py</code></p><pre><code class="language-python">with open(&quot;matn&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    matn = f.read()
+print(len(matn))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_matn_nomi.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_matn_nomi.py&quot;, line 1, in &lt;module&gt;
+    with open(&quot;matn&quot;,
+         ~~~~^^^^^^^^
+            encoding=&quot;utf-8&quot;) as f:
+            ^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: &#39;matn&#39;
+</samp></pre></div>
+<p>10-darsdan tanish <code>FileNotFoundError</code>: <code>No such file or directory: &#39;matn&#39;</code> — «bunday fayl yoki papka yo&#39;q: <code>matn</code>». Bu yerda nomning oxiri — <code>.txt</code> — yozilmagan. Loyihada bu xato ko&#39;pincha boshqa ikki sababdan chiqadi:</p>
+<ul>
+<li>Fayl hali yuklab olingan joyida turibdi. Uni <code>darslar</code> papkasiga, dasturlaringiz yoniga ko&#39;chiring.</li>
+<li>Faylning nomi siz o&#39;ylagandek emas. Masalan, fayl ikkinchi marta yuklab olinganda brauzer unga boshqa nom berishi mumkin. Papkadagi haqiqiy nomlarni terminaldagi <code>dir</code> buyrug&#39;i ko&#39;rsatadi (Linux va macOS&#39;da — <code>ls</code>).</li>
+</ul>
+<p><strong>2. Lug&#39;atni saralashga urinish.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_lugat_sort.py</code></p><pre><code class="language-python">sanoq = {&quot;va&quot;: 13, &quot;ham&quot;: 9,
+         &quot;usta&quot;: 6}
+sanoq.sort(reverse=True)
+print(sanoq)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_lugat_sort.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_lugat_sort.py&quot;, line 3, in &lt;module&gt;
+    sanoq.sort(reverse=True)
+    ^^^^^^^^^^
+AttributeError: &#39;dict&#39; object has no attribute &#39;sort&#39;
+</samp></pre></div>
+<p><code>AttributeError</code> — 11-darsdan tanish «bunday narsa yo&#39;q» xatosi: <code>&#39;dict&#39; object has no attribute &#39;sort&#39;</code> — «<code>dict</code> da <code>sort</code> degan narsa yo&#39;q». <code>.sort()</code> — ro&#39;yxatning metodi; lug&#39;atda u yo&#39;q. <code>sorted(sanoq)</code> esa xato bermaydi, lekin faqat kalitlarni, alifbo bo&#39;yicha qaytaradi: <code>[&#39;ham&#39;, &#39;usta&#39;, &#39;va&#39;]</code>. Sonlar bo&#39;yicha saralash uchun 5-qadamdagi kabi <code>[soni, so&#39;z]</code> ko&#39;rinishidagi kichik ro&#39;yxatlardan jadval tuzing va o&#39;shani saralang.</p>
+<p><strong>3. Kichik ro&#39;yxatda so&#39;z sondan oldin yozilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_soz_oldinda.py</code></p><pre><code class="language-python">jadval = [[&quot;ham&quot;, 9], [&quot;va&quot;, 13],
+          [&quot;yana&quot;, 4]]
+jadval.sort(reverse=True)
+for soz, n in jadval:
+    print(soz, n)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_soz_oldinda.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>yana 4
+va 13
+ham 9
+</samp></pre></div>
+<p>Xato xabari yo&#39;q, lekin eng kam uchragan so&#39;z — <code>yana</code> — birinchi o&#39;ringa chiqib oldi. Python kichik ro&#39;yxatlarni birinchi elementi bo&#39;yicha solishtiradi; bu yerda birinchi element — so&#39;z, shuning uchun jadval alifboning teskari tartibida saralandi. Butun matnda natija bundan ham g&#39;alati chiqadi: tepada <code>yuzinchi</code>, <code>yurishni</code>, <code>yuradi</code> kabi bir martadan uchragan so&#39;zlar turadi. Son oldinda tursin: <code>jadval.append([n, soz])</code>.</p>
+<p><strong>4. <code>.lower()</code> unutilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_katta_harf.py</code></p><pre><code class="language-python">with open(&quot;matn.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    matn = f.read()
+sozlar = matn.split()
+print(sozlar.count(&quot;bu&quot;))
+print(sozlar.count(&quot;Bu&quot;))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_katta_harf.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>4
+4
+</samp></pre></div>
+<p>«bu» so&#39;zi matnda 8 marta uchraydi. Kichik harflarga o&#39;tkazilmagan matnda esa ular ikkiga bo&#39;lindi: 4 ta <code>bu</code> va gap boshida kelgan 4 ta <code>Bu</code>. Lug&#39;atda bular ikki xil kalit bo&#39;ladi va ikkalasi ham o&#39;ntalikdan tushib qoladi. Apostroflar bir xil qilinmasa ham shunday: «ko&#39;p» 4 va 2 ga bo&#39;linadi va o&#39;ntalikdagi o&#39;rnini boshqa so&#39;zga beradi. Xato xabari chiqmaydi — natija shunchaki noto&#39;g&#39;ri. Shuning uchun har bir qadamdan keyin bitta-ikkita so&#39;zni matndan o&#39;zingiz sanab, dasturning javobi bilan solishtiring.</p>
+<p><strong>5. <code>.sort()</code> ning natijasi qaytarilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_sort_return.py</code></p><pre><code class="language-python">def tartibla(jadval):
+    return jadval.sort(reverse=True)
+
+jadval = [[9, &quot;ham&quot;], [13, &quot;va&quot;]]
+for n, soz in tartibla(jadval):
+    print(soz, n)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_sort_return.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_sort_return.py&quot;, line 5, in &lt;module&gt;
+    for n, soz in tartibla(jadval):
+                  ~~~~~~~~^^^^^^^^
+TypeError: &#39;NoneType&#39; object is not iterable
+</samp></pre></div>
+<p><code>&#39;NoneType&#39; object is not iterable</code> — «<code>None</code> ni bittalab aylanib chiqib bo&#39;lmaydi». 7-darsdagi xato yangi joyda: <code>.sort()</code> ro&#39;yxatning o&#39;zini saralaydi va hech narsa qaytarmaydi, ya&#39;ni <code>None</code> qaytaradi. Funksiya shu <code>None</code> ni qaytardi, <code>for</code> esa uni aylanib chiqa olmadi. Saralash va qaytarishni ikki qatorga yozing: avval <code>jadval.sort(reverse=True)</code>, keyin <code>return jadval</code>. Yoki bitta qatorda, lekin <code>sorted()</code> bilan: <code>return sorted(jadval, reverse=True)</code>.</p>
+<h2 id="yangi-so-39-zlar">Yangi so&#39;zlar</h2>
+<ul>
+<li><strong>Loyiha</strong> (project) — bir nechta mavzuni birlashtirib, boshidan oxirigacha yozilgan dastur.</li>
+<li><strong>Matnni tozalash</strong> (text cleaning) — sanashdan oldin so&#39;zlarni bir xil ko&#39;rinishga keltirish: kichik harflar, bir xil apostrof, chetlarida ortiqcha simvollarsiz.</li>
+<li><strong>Ro&#39;yxatlar ro&#39;yxati</strong> (list of lists) — elementlari ham ro&#39;yxat bo&#39;lgan ro&#39;yxat: <code>[[13, &quot;va&quot;], [9, &quot;ham&quot;]]</code>. Python uni kichik ro&#39;yxatlarning birinchi elementi bo&#39;yicha saralaydi (ular teng bo&#39;lsa — ikkinchisi bo&#39;yicha).</li>
+<li><strong>Stop-so&#39;zlar</strong> (stop words) — matnlarda juda ko&#39;p uchraydigan, lekin mavzuni bildirmaydigan kichik so&#39;zlar: «va», «bilan», «bu». Matnni tahlil qilishdan oldin ular ko&#39;pincha chiqarib tashlanadi (1-vazifa).</li>
+</ul>
+<h2 id="xulosa">Xulosa</h2>
+<ul>
+<li>Katta dastur qadamma-qadam yoziladi: har bir qadamdan keyin u ishga tushiriladi va natija tekshiriladi.</li>
+<li>Loyihaning yo&#39;li: fayldan <code>.read()</code> bilan o&#39;qish → <code>.lower()</code> va <code>.split()</code> → <code>.strip(simvollar)</code> va <code>.replace()</code> bilan tozalash → lug&#39;at bilan sanash → <code>[soni, so&#39;z]</code> jadvalini saralash.</li>
+<li>Haqiqiy matn toza bo&#39;lmaydi: katta harflar, so&#39;zga yopishgan nuqta-vergullar, har xil apostroflar. Tozalanmagan matnda dastur xato bermaydi — noto&#39;g&#39;ri sanaydi.</li>
+<li>Lug&#39;at saralanmaydi. Eng ko&#39;p uchraganlarini topish uchun juftliklar <code>[soni, so&#39;z]</code> ko&#39;rinishida ro&#39;yxatga ko&#39;chiriladi: Python bunday ro&#39;yxatlarni birinchi elementi bo&#39;yicha saralaydi.</li>
+<li>Har bir ish — alohida funksiya: u qiymat oladi va natijani <code>return</code> bilan qaytaradi. O&#39;qish va chiqarish funksiyalardan tashqarida qoladi.</li>
+</ul>
+<h2 id="vazifalar">Vazifalar</h2>
+<p>Avval o&#39;zingiz yechib ko&#39;ring. Qiynalsangiz, maslahatni oching. Yechimni esa eng oxirida, o&#39;z javobingiz bilan solishtirish uchun oching.</p>
+<p>Uchala vazifa ham tayyor dasturdan boshlanadi: <code>sozlar_statistikasi.py</code> ni yangi nom bilan saqlang va o&#39;shani o&#39;zgartiring. Yechimlarda funksiyalar har safar qaytadan yozilgan — har bir fayl o&#39;zi ishlashi uchun. 11-darsdagi yo&#39;l bilan ularni alohida modulga ko&#39;chirib, <code>import</code> bilan ulasangiz ham bo&#39;ladi; faqat modul faylida <code>def</code> lardan boshqa narsa qolmasin.</p>
+<h3 id="1-vazifa-kichik-so-39-zlarsiz">1-vazifa. Kichik so&#39;zlarsiz</h3>
+<p>Dastur kichik so&#39;zlarni hisobga olmasin. Ularning ro&#39;yxati shunday bo&#39;lsin: va, ham, bu, bilan, u, bir, har, ko&#39;p, uchun, lekin, yana, shunday, esa. Shunda o&#39;ntalikda matnning mavzusini bildiradigan so&#39;zlar qoladi:</p>
+<pre><code class="language-text">odam: 7
+usta: 6
+xato: 5
+savol: 5
+narsani: 5
+kuni: 5
+yangi: 4
+shogird: 4
+ko&#39;za: 4
+hunar: 4
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Kichik so&#39;zlarni ro&#39;yxatga yozing: <code>kichik = [&quot;va&quot;, &quot;ham&quot;, ...]</code>. So&#39;zlar ro&#39;yxatidan ularni olib tashlash uchun yangi ro&#39;yxat yig&#39;ing — 7-darsning 3-vazifasidagi kabi: so&#39;z <code>kichik</code> ro&#39;yxatida yo&#39;q bo&#39;lsagina (<code>not in</code>), uni yangi ro&#39;yxatga qo&#39;shing. Buni alohida funksiya qilib yozing va sanashdan oldin chaqiring.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>kichik_sozlarsiz.py</code></p><pre><code class="language-python">def toza_soz(bolak):
+    ortiqcha = &quot;.,!?:;«»—&quot;
+    return bolak.strip(ortiqcha)
+
+def sozlarga_ajrat(matn):
+    matn = matn.lower()
+    matn = matn.replace(&quot;ʻ&quot;, &quot;&#39;&quot;)
+    matn = matn.replace(&quot;’&quot;, &quot;&#39;&quot;)
+    sozlar = []
+    for bolak in matn.split():
+        soz = toza_soz(bolak)
+        if soz != &quot;&quot;:
+            sozlar.append(soz)
+    return sozlar
+
+def kichiksiz(sozlar, kichik):
+    qolgan = []
+    for soz in sozlar:
+        if soz not in kichik:
+            qolgan.append(soz)
+    return qolgan
+
+def sozlarni_sana(sozlar):
+    sanoq = {}
+    for soz in sozlar:
+        n = sanoq.get(soz, 0)
+        sanoq[soz] = n + 1
+    return sanoq
+
+def eng_kop(sanoq, nechta=10):
+    jadval = []
+    for soz, n in sanoq.items():
+        jadval.append([n, soz])
+    jadval.sort(reverse=True)
+    return jadval[:nechta]
+
+kichik = [&quot;va&quot;, &quot;ham&quot;, &quot;bu&quot;,
+          &quot;bilan&quot;, &quot;u&quot;, &quot;bir&quot;,
+          &quot;har&quot;, &quot;ko&#39;p&quot;, &quot;uchun&quot;,
+          &quot;lekin&quot;, &quot;yana&quot;,
+          &quot;shunday&quot;, &quot;esa&quot;]
+
+with open(&quot;matn.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    matn = f.read()
+
+sozlar = sozlarga_ajrat(matn)
+sozlar = kichiksiz(sozlar, kichik)
+sanoq = sozlarni_sana(sozlar)
+for n, soz in eng_kop(sanoq):
+    print(f&quot;{soz}: {n}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kichik_sozlarsiz.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>odam: 7
+usta: 6
+xato: 5
+savol: 5
+narsani: 5
+kuni: 5
+yangi: 4
+shogird: 4
+ko&#39;za: 4
+hunar: 4
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> Dasturga bitta funksiya, bitta ro&#39;yxat va bitta chaqiruv qo&#39;shildi (jami so&#39;zlar sonini chiqaradigan ikki qatorni esa olib tashladik); qolgan to&#39;rt funksiyaning birortasi ham o&#39;zgarmadi. <code>kichiksiz()</code> so&#39;zlarni birma-bir ko&#39;radi va <code>kichik</code> ro&#39;yxatida yo&#39;q so&#39;zlarni yangi ro&#39;yxatga yig&#39;adi. <code>sozlar = kichiksiz(sozlar, kichik)</code> natijani o&#39;sha nomga qayta yozadi, shuning uchun sanash faqat qolgan so&#39;zlar bilan ishlaydi. Endi o&#39;ntalikdan matnning mavzusi ko&#39;rinib turibdi: odam, usta, xato, savol, shogird, hunar.</p>
+<p>Matn bilan ishlaydigan dasturlarda bunday so&#39;zlar <em>stop-so&#39;zlar</em> (stop words) deb ataladi. Ularning hamma uchun yagona ro&#39;yxati yo&#39;q: qaysi so&#39;zlar ortiqcha ekanini vazifaga qarab dastur muallifi hal qiladi. Ro&#39;yxatga o&#39;zingiz ham so&#39;z qo&#39;shib ko&#39;ring: masalan, «narsani» va «kuni» ham mavzu haqida ko&#39;p narsa aytmaydi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> So&#39;zlarni emas, lug&#39;atni tozalash: sanab bo&#39;lgach, kichik so&#39;zlarni lug&#39;atdan 8-darsdagi <code>del</code> bilan o&#39;chirish mumkin. Sikl <code>kichik</code> ro&#39;yxati bo&#39;ylab yuradi: <code>for soz in kichik:</code>, blokda esa — <code>if soz in sanoq:</code> va uning ichida <code>del sanoq[soz]</code>. Natija o&#39;sha.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> Kichik so&#39;zlarni <code>sozlar</code> ro&#39;yxatining o&#39;zidan, shu ro&#39;yxat bo&#39;ylab yurayotgan sikl ichida <code>.remove()</code> bilan o&#39;chirish: 7-darsda ko&#39;rganimizdek, sikl elementlarni hatlab ketadi va kichik so&#39;zlarning bir qismi qolib ketadi. Bu xatoning yomon tomoni bor: bizning matnda o&#39;ntalik baribir to&#39;g&#39;ri chiqadi, chunki qolib ketgan so&#39;zlarning birortasi ham 3 martadan ko&#39;p uchramaydi. <code>eng_kop(sanoq, 20)</code> deb chaqirsangiz, <code>har</code>, <code>ham</code> va <code>bu</code> ro&#39;yxatga qaytib chiqqanini ko&#39;rasiz. Natijaning to&#39;g&#39;ri ko&#39;rinishi dastur to&#39;g&#39;ri degani emas. Yana bir xato — ro&#39;yxatga so&#39;zni katta harf bilan yoki boshqa apostrof bilan yozish: <code>&quot;Ko&#39;p&quot;</code> ham, <code>&quot;koʻp&quot;</code> ham tozalangan so&#39;zlarning birortasiga teng emas, demak hech narsani chiqarib tashlamaydi.</p>
+</details><h3 id="2-vazifa-har-xil-so-39-zlar-va-eng-uzun-so-39-z">2-vazifa. Har xil so&#39;zlar va eng uzun so&#39;z</h3>
+<p>Dastur matnda nechta har xil so&#39;z borligini, eng uzun so&#39;zni va uning uzunligini chiqarsin:</p>
+<pre><code class="language-text">Har xil so&#39;zlar: 191
+Eng uzun so&#39;z: o&#39;rganishning
+Uzunligi: 13
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Har xil so&#39;zlar soni uchun hech narsa sanash kerak emas: lug&#39;atda har bir so&#39;z — bitta kalit, <code>len()</code> esa lug&#39;atda nechta juftlik borligini aytadi (8-dars). Eng uzun so&#39;zni 7-darsdagi <code>eng_uzun_soz.py</code> usuli bilan toping: «hozircha topilgan eng uzun so&#39;z» ni o&#39;zgaruvchida saqlang va uzunroq so&#39;z uchraganda uni almashtiring. Buni funksiya qilib yozing.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>har_xil_sozlar.py</code></p><pre><code class="language-python">def toza_soz(bolak):
+    ortiqcha = &quot;.,!?:;«»—&quot;
+    return bolak.strip(ortiqcha)
+
+def sozlarga_ajrat(matn):
+    matn = matn.lower()
+    matn = matn.replace(&quot;ʻ&quot;, &quot;&#39;&quot;)
+    matn = matn.replace(&quot;’&quot;, &quot;&#39;&quot;)
+    sozlar = []
+    for bolak in matn.split():
+        soz = toza_soz(bolak)
+        if soz != &quot;&quot;:
+            sozlar.append(soz)
+    return sozlar
+
+def sozlarni_sana(sozlar):
+    sanoq = {}
+    for soz in sozlar:
+        n = sanoq.get(soz, 0)
+        sanoq[soz] = n + 1
+    return sanoq
+
+def eng_uzun(sozlar):
+    eng = &quot;&quot;
+    for soz in sozlar:
+        if len(soz) &gt; len(eng):
+            eng = soz
+    return eng
+
+with open(&quot;matn.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    matn = f.read()
+
+sozlar = sozlarga_ajrat(matn)
+sanoq = sozlarni_sana(sozlar)
+soni = len(sanoq)
+uzun = eng_uzun(sozlar)
+print(f&quot;Har xil so&#39;zlar: {soni}&quot;)
+print(f&quot;Eng uzun so&#39;z: {uzun}&quot;)
+print(f&quot;Uzunligi: {len(uzun)}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python har_xil_sozlar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Har xil so&#39;zlar: 191
+Eng uzun so&#39;z: o&#39;rganishning
+Uzunligi: 13
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> 8-darsda ko&#39;rganimizdek, kalit lug&#39;atda faqat bir marta uchraydi: so&#39;z matnda necha marta kelmasin, <code>sanoq</code> da u — bitta kalit. Shuning uchun <code>len(sanoq)</code> — har xil so&#39;zlar soni. 337 ta so&#39;zning 191 tasi har xil: qolganlari — takrorlar.</p>
+<p><code>eng_uzun()</code> — 7-darsdagi sikl, funksiyaga ko&#39;chirilgan. <code>eng</code> avval bo&#39;sh satr, uzunligi 0. Sikl har bir so&#39;zni ko&#39;radi va u <code>eng</code> dan uzunroq bo&#39;lsa, <code>eng</code> ga shu so&#39;zni yozadi. Sikl tugagach, <code>return</code> uni qaytaradi. Uzunlik simvollarda o&#39;lchanadi, apostrof ham sanaladi (3-dars): <code>o&#39;rganishning</code> — 13 ta simvol.</p>
+<p><strong>Boshqa yo&#39;l.</strong> 5-qadamdagi usul bu yerda ham ishlaydi: har bir so&#39;zdan <code>[uzunligi, so&#39;z]</code> ko&#39;rinishidagi kichik ro&#39;yxat yasab, jadvalni saralash. Sikl <code>for soz in sanoq:</code> lug&#39;atning kalitlarini beradi, blokda — <code>jadval.append([len(soz), soz])</code>. <code>jadval.sort(reverse=True)</code> dan keyin <code>jadval[0]</code> — <code>[13, &quot;o&#39;rganishning&quot;]</code>. Bu yo&#39;lda eng uzun uchta yoki o&#39;nta so&#39;zni olish ham oson: <code>jadval[:3]</code>.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> Har xil so&#39;zlar sonini <code>len(sozlar)</code> deb olish: bu — jami so&#39;zlar soni, 337. Yana bir xato — siklni tozalanmagan bo&#39;laklar bo&#39;ylab yurgizish: unda eng uzun «so&#39;z» ga nuqta yoki vergul ham qo&#39;shilib sanaladi va uzunlik bittaga ortiq chiqishi mumkin.</p>
+</details><h3 id="3-vazifa-natija-faylga">3-vazifa. Natija faylga</h3>
+<p>Dastur eng ko&#39;p uchragan o&#39;nta so&#39;zni ekranga emas, <code>natija.txt</code> fayliga yozsin: har bir so&#39;z alohida qatorda, yonida soni. Keyin shu faylni o&#39;qib, ichidagini ekranga chiqarsin — yozilganini tekshirish uchun:</p>
+<pre><code class="language-text">va: 13
+ham: 9
+bu: 8
+bilan: 8
+u: 7
+odam: 7
+usta: 6
+ko&#39;p: 6
+har: 6
+bir: 6
+</code></pre>
+<p>Dastur ishlagach, <code>darslar</code> papkasida <code>natija.txt</code> paydo bo&#39;ladi: uni matn muharririda ochib ko&#39;ring.</p>
+<details>
+<summary>Maslahat</summary><p>10-darsdagi <code>baho_yozish.py</code> ni eslang. Faylni <code>&quot;w&quot;</code> rejimida oching va sikl ichida har bir qatorni <code>.write()</code> bilan yozing. <code>.write()</code> faqat satr qabul qiladi va yangi qatorga o&#39;zi o&#39;tmaydi: qatorni f-satr bilan yasang va oxiriga <code>\n</code> qo&#39;ying. Faylni o&#39;qish uchun uni ikkinchi marta, rejimsiz oching.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>natija_fayli.py</code></p><pre><code class="language-python">def toza_soz(bolak):
+    ortiqcha = &quot;.,!?:;«»—&quot;
+    return bolak.strip(ortiqcha)
+
+def sozlarga_ajrat(matn):
+    matn = matn.lower()
+    matn = matn.replace(&quot;ʻ&quot;, &quot;&#39;&quot;)
+    matn = matn.replace(&quot;’&quot;, &quot;&#39;&quot;)
+    sozlar = []
+    for bolak in matn.split():
+        soz = toza_soz(bolak)
+        if soz != &quot;&quot;:
+            sozlar.append(soz)
+    return sozlar
+
+def sozlarni_sana(sozlar):
+    sanoq = {}
+    for soz in sozlar:
+        n = sanoq.get(soz, 0)
+        sanoq[soz] = n + 1
+    return sanoq
+
+def eng_kop(sanoq, nechta=10):
+    jadval = []
+    for soz, n in sanoq.items():
+        jadval.append([n, soz])
+    jadval.sort(reverse=True)
+    return jadval[:nechta]
+
+with open(&quot;matn.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    matn = f.read()
+
+sozlar = sozlarga_ajrat(matn)
+sanoq = sozlarni_sana(sozlar)
+jadval = eng_kop(sanoq)
+
+with open(&quot;natija.txt&quot;, &quot;w&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    for n, soz in jadval:
+        f.write(f&quot;{soz}: {n}\n&quot;)
+
+with open(&quot;natija.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    for qator in f:
+        print(qator.strip())
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python natija_fayli.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>va: 13
+ham: 9
+bu: 8
+bilan: 8
+u: 7
+odam: 7
+usta: 6
+ko&#39;p: 6
+har: 6
+bir: 6
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> Funksiyalar o&#39;zgarmadi: ular hisoblaydi, natija bilan nima qilishni esa dasturning pastki qismi hal qiladi. Avval u natijani ekranga chiqarar edi, endi faylga yozadi. <code>&quot;w&quot;</code> rejimi <code>natija.txt</code> ni yaratadi; fayl oldindan bor bo&#39;lsa, ichidagini o&#39;chirib, boshidan yozadi. Shuning uchun dasturni necha marta ishga tushirmang, faylda o&#39;sha o&#39;n qator turadi. <code>f&quot;{soz}: {n}\n&quot;</code> so&#39;z va sondan bitta satr yasaydi va oxiriga yangi qatorga o&#39;tishni qo&#39;shadi. Birinchi <code>with</code> bloki tugagach, fayl yopiladi; ikkinchisi uni o&#39;qish uchun qayta ochadi va 10-darsdagi <code>qatorlar.py</code> kabi qatorma-qator chiqaradi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Natijani ham ekranga, ham faylga chiqarish: yozadigan sikl ichiga <code>print(f&quot;{soz}: {n}&quot;)</code> qatorini qo&#39;shing — unda faylni qayta o&#39;qish kerak bo&#39;lmaydi. Har bir ishga tushirish natijasini saqlab qolmoqchi bo&#39;lsangiz, faylni <code>&quot;a&quot;</code> rejimida oching: yangi o&#39;n qator eskilarining oxiriga qo&#39;shiladi.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>\n</code> ni unutish: o&#39;nta so&#39;z bir qatorga yopishib qoladi — <code>va: 13ham: 9bu: 8</code>. Sonni f-satrsiz yozishga urinish — <code>f.write(n)</code> — 10-darsdan tanish xato bilan tugaydi: <code>TypeError: write() argument must be str, not int</code>. Yana bir xato — yozadigan faylning nomini adashtirish: <code>open(&quot;matn.txt&quot;, &quot;w&quot;, ...)</code> deb yozsangiz, <code>&quot;w&quot;</code> rejimi matnning o&#39;zini o&#39;chirib yuboradi. Shunday bo&#39;lsa, faylni dars sahifasidan qayta yuklab oling.</p>
+</details><h2 id="tayyor-vosita-counter">Tayyor vosita: Counter</h2>
+<p>11-darsda foydali odat haqida gapirgan edik: biror ishni kodlashdan oldin so&#39;rab ko&#39;ring — «bu Python&#39;da tayyor emasmi?». n! tayyor chiqqan edi: <code>math.factorial()</code>. So&#39;zlarni sanash ham tayyor: bu ish shunchalik ko&#39;p kerak bo&#39;ladiki, standart kutubxonada uning o&#39;z vositasi bor — <code>collections</code> modulidagi <code>Counter</code> (inglizcha «sanagich»).</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>counter_bilan.py</code></p><pre><code class="language-python">from collections import Counter
+
+def toza_soz(bolak):
+    ortiqcha = &quot;.,!?:;«»—&quot;
+    return bolak.strip(ortiqcha)
+
+def sozlarga_ajrat(matn):
+    matn = matn.lower()
+    matn = matn.replace(&quot;ʻ&quot;, &quot;&#39;&quot;)
+    matn = matn.replace(&quot;’&quot;, &quot;&#39;&quot;)
+    sozlar = []
+    for bolak in matn.split():
+        soz = toza_soz(bolak)
+        if soz != &quot;&quot;:
+            sozlar.append(soz)
+    return sozlar
+
+with open(&quot;matn.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    matn = f.read()
+
+sozlar = sozlarga_ajrat(matn)
+sanoq = Counter(sozlar)
+print(sanoq[&quot;va&quot;])
+print(sanoq[&quot;kompyuter&quot;])
+for soz, n in sanoq.most_common(10):
+    print(f&quot;{soz}: {n}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python counter_bilan.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>13
+0
+va: 13
+ham: 9
+bilan: 8
+bu: 8
+u: 7
+odam: 7
+har: 6
+bir: 6
+usta: 6
+ko&#39;p: 6
+</samp></pre></div>
+<ul>
+<li><code>from collections import Counter</code> — 11-darsdagi <code>from ... import ...</code>: <code>collections</code> modulidan faqat <code>Counter</code> ni olamiz. Bu modul standart kutubxonada, demak uni o&#39;rnatish kerak emas.</li>
+<li><code>Counter(sozlar)</code> so&#39;zlar ro&#39;yxatini oladi va hammasini sanab beradi. Bu — bizning <code>sozlarni_sana()</code> funksiyamizning ishi.</li>
+<li>Natija lug&#39;at kabi ishlaydi: <code>sanoq[&quot;va&quot;]</code> — 13. Farqlaridan biri: yo&#39;q kalit uchun u <code>KeyError</code> bermaydi, <code>0</code> ni qaytaradi.</li>
+<li><code>.most_common(10)</code> eng ko&#39;p uchragan o&#39;nta so&#39;zni beradi. Bu — bizning <code>eng_kop()</code> funksiyamizning ishi. Siklda avval so&#39;z, keyin son keladi.</li>
+</ul>
+<p>O&#39;sha o&#39;nta so&#39;z, o&#39;sha sonlar. Faqat soni teng so&#39;zlarning o&#39;rni boshqacha: <code>Counter</code> ularni matnda birinchi uchragan tartibida qo&#39;yadi, bizning dasturimizda esa ular alifboning teskari tartibida turar edi.</p>
+<p>Tozalashni esa <code>Counter</code> qilmaydi: unga tozalanmagan bo&#39;laklarni bersangiz, <code>&quot;bilan&quot;</code> va <code>&quot;bilan.&quot;</code> ni yana alohida sanaydi. Tayyor vosita ishning sanash qismini oladi; matnni tayyorlash esa — dastur muallifining ishi.</p>
+<p>Ikki funksiyani bekorga yozibmizmi? Yo&#39;q — 11-darsda <code>faktorial()</code> haqida aytganimiz bu yerda ham to&#39;g&#39;ri. Endi <code>Counter(sozlar)</code> degan yozuvni ko&#39;rganingizda uning ichida nima bo&#39;layotganini bilasiz: so&#39;zlar bittalab olinadi va lug&#39;atda sanaladi. Haqiqiy dasturda esa tayyorini ishlating: u qisqa va puxta sinalgan.</p>
+<h2 id="bundan-keyin-nima-o-39-rganamiz">Bundan keyin nima o&#39;rganamiz</h2>
+<p>Shu loyiha bilan «Python asoslari» kursini tugatdingiz. Endi siz fayldan o&#39;qiydigan, ma&#39;lumotni ro&#39;yxat va lug&#39;atda saqlaydigan, funksiyalarga bo&#39;lingan va tayyor modullarni ishlatadigan dastur yoza olasiz. Bu yerdan ikki yo&#39;l bor:</p>
+<ul>
+<li><strong>«Matematika asoslari», undan keyin «Sun&#39;iy intellekt asoslari».</strong> Saytimizning asosiy yo&#39;nalishi — sun&#39;iy intellekt, unga esa matematika kerak. «Matematika asoslari» kursida matematikani Python yordamida o&#39;rganamiz; uning birinchi darsi sizga tanish sondan boshlanadi: n!. Bu kurs hozir tayyorlanmoqda. «Sun&#39;iy intellekt asoslari» kursining birinchi darsi esa saytda bor: <a href="/lessons/ai/how-ai-learns/">«AI qanday o&#39;rganadi?»</a> — uni bugunoq ko&#39;rishingiz mumkin.</li>
+<li><strong>«Python amaliyoti».</strong> Python&#39;ning o&#39;zini chuqurroq o&#39;rganmoqchi bo&#39;lsangiz — shu kurs. Unda bu kursda keyinga qoldirganlarimiz bo&#39;ladi: <code>type()</code> natijasida ko&#39;rganimiz <code>class</code>, dasturni xato bilan to&#39;xtab qolishdan asraydigan <code>try</code> va <code>except</code>, JSON, virtual muhit va boshqalar. Bu kurs ham tayyorlanmoqda.</li>
+</ul>
+<p>Ungacha loyihani o&#39;zingizniki qilib oling: dasturni o&#39;z matnlaringiz bilan sinang va uni o&#39;zgartirib ko&#39;ring — masalan, eng ko&#39;p uchragan yigirmata so&#39;zni chiqaring yoki fayl nomini <code>input()</code> bilan so&#39;rang.</p>
+<h2 id="qo-39-shimcha-manbalar">Qo&#39;shimcha manbalar</h2>
+<ul>
+<li><a href="/lessons/python/modules-and-pip/">11-dars: Modullar va pip</a> (UZ) — <code>import</code> va standart kutubxona: <code>Counter</code> shu yo&#39;l bilan ulanadi. Loyiha tayangan darslar: <a href="/lessons/python/strings/">3-dars: Satrlar</a>, <a href="/lessons/python/lists/">7-dars: Ro&#39;yxatlar</a>, <a href="/lessons/python/dictionaries/">8-dars: Lug&#39;atlar</a>, <a href="/lessons/python/functions/">9-dars: Funksiyalar</a> va <a href="/lessons/python/files/">10-dars: Fayllar bilan ishlash</a> (UZ).</li>
+<li><a href="https://docs.python.org/3/tutorial/datastructures.html#tut-comparing" target="_blank" rel="noopener">The Python Tutorial: «Comparing Sequences and Other Types»</a> (EN; <a href="https://docs.python.org/ru/3/tutorial/datastructures.html#tut-comparing" target="_blank" rel="noopener">ruscha tarjimasi</a> — RU) — Python mualliflarining o&#39;z qo&#39;llanmasi: ro&#39;yxatlar qanday solishtirilishi — avval birinchi elementlar, ular teng bo&#39;lsa, keyingilari. <code>[soni, so&#39;z]</code> jadvalining saralanishi shunga tayanadi.</li>
+<li><a href="https://docs.python.org/3/builtins/stdtypes.html#str.strip" target="_blank" rel="noopener">Python hujjatlari: <code>str.strip()</code></a> va <a href="https://docs.python.org/3/library/collections.html#collections.Counter" target="_blank" rel="noopener"><code>collections.Counter</code></a> (EN) — <code>.strip()</code> ga beriladigan simvollar haqida; <code>Counter</code> va uning <code>.most_common()</code> metodi: soni teng elementlar birinchi uchragan tartibida kelishi ham shu yerda yozilgan.</li>
+<li><a href="https://uz.wikipedia.org/wiki/Zipf_qonuni" target="_blank" rel="noopener">Vikipediya: «Zipf qonuni»</a> (UZ) — katta matnlardagi qonuniyat: so&#39;zlar necha marta uchrashiga qarab tartiblansa, ikkinchi o&#39;rindagi so&#39;z birinchisidan taxminan ikki baravar, uchinchisi uch baravar kam uchraydi. Ya&#39;ni bir nechta so&#39;z juda ko&#39;p, qolganlarining ko&#39;pchiligi esa kam uchraydi. Stop-so&#39;zlar haqida — <a href="https://en.wikipedia.org/wiki/Stop_word" target="_blank" rel="noopener">Wikipedia: «Stop word»</a> (EN).</li>
+</ul>
+<p>Havolalar 2026-12-22 da tekshirilgan.</p>
+<p><strong>Kurs shu yerda tugaydi.</strong> Birinchi darsda ekranga <code>Salom, dunyo!</code> deb chiqargan edingiz; bugun dasturingiz butun bir matnni o&#39;qib, undagi so&#39;zlarni sanab berdi. Ilm bilan o&#39;s!</p>
+</div><p class="v3-muted v3-checked">Bu sahifadagi kod Python 3.15 bilan tekshirilgan: natijalar shu versiyadan olingan. Boshqa versiyada xato xabarlari biroz boshqacha yozilishi mumkin.</p>
+    <nav class="v3-pn" aria-label="Kursdagi darslar">
+      <a class="v3-pn-prev" href="/lessons/python/modules-and-pip/" rel="prev"><small>← Oldingi</small><b>Modullar va pip: tayyor kodni ulaymiz</b></a>
+      
+    </nav>
+  </div>
+  <aside class="v3-side" aria-labelledby="v3-syl-h">
+    <h2 class="label" id="v3-syl-h"><a href="/lessons/python/">Python asoslari</a> · 12 ta dars</h2>
+    <ol class="v3-syl">
+    <li><a class="v3-syl-row" href="/lessons/python/first-program/"><span class="v3-syl-n">1-dars</span><span class="v3-syl-t">Birinchi dastur</span><span class="v3-syl-d">1:04</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/variables-and-types/"><span class="v3-syl-n">2-dars</span><span class="v3-syl-t">O&#39;zgaruvchilar va ma&#39;lumot turlari</span><span class="v3-syl-d">1:10</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/strings/"><span class="v3-syl-n">3-dars</span><span class="v3-syl-t">Satrlar: matn bilan ishlash</span><span class="v3-syl-d">1:12</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/conditions/"><span class="v3-syl-n">4-dars</span><span class="v3-syl-t">Shartlar: if, elif, else</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/for-loop/"><span class="v3-syl-n">5-dars</span><span class="v3-syl-t">Sikl: for</span><span class="v3-syl-d">1:20</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/while-loop/"><span class="v3-syl-n">6-dars</span><span class="v3-syl-t">Sikl: while</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/lists/"><span class="v3-syl-n">7-dars</span><span class="v3-syl-t">Ro&#39;yxatlar</span><span class="v3-syl-d">1:13</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/dictionaries/"><span class="v3-syl-n">8-dars</span><span class="v3-syl-t">Lug&#39;atlar</span><span class="v3-syl-d">1:17</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/functions/"><span class="v3-syl-n">9-dars</span><span class="v3-syl-t">Funksiyalar</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/files/"><span class="v3-syl-n">10-dars</span><span class="v3-syl-t">Fayllar bilan ishlash</span><span class="v3-syl-d">1:08</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/modules-and-pip/"><span class="v3-syl-n">11-dars</span><span class="v3-syl-t">Modullar va pip: tayyor kodni ulaymiz</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><span class="v3-syl-row" aria-current="page"><span class="v3-syl-n">12-dars</span><span class="v3-syl-t">Kichik loyiha: matndagi so&#39;zlarni sanaymiz</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"></span></span></li>
+  </ol>
+  </aside>
+</div>
+<div class="v3-band"><section class="frame v3-band-in" aria-label="Yangi darslar va yangiliklarni kuzatib boring.">
+  <p>Yangi darslar va yangiliklarni kuzatib boring.</p>
+  <div class="v3-band-btns"><a class="btn btn-blue" href="https://t.me/nfactorialuz" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg> Telegram kanal</a></div>
+</section></div>
+</main>
+<footer class="frame v3-foot" data-tma-hide>
+  <div class="v3-foot-brand">
+    <span class="lockup"><svg class="nf-logo lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/><circle cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span>
+    <span class="v3-foot-tag">Ilm bilan o&#39;s!</span>
+    <ul class="v3-social" aria-label="Ijtimoiy tarmoqlar"><li><a href="https://t.me/nfactorialuz" target="_blank" rel="me noopener" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg></a></li></ul>
+  </div>
+  <nav class="v3-foot-col" aria-label="Kompaniya"><span class="label">Kompaniya</span><a href="/projects/">Loyihalar</a><a href="/about/">Biz haqimizda</a><a href="/contact/">Aloqa</a></nav>
+  <nav class="v3-foot-col" aria-label="Bilim"><span class="label">Bilim</span><a href="/lessons/">Darslar</a><a href="/blog/">Blog</a><a href="/podcast/">Podkast</a><a href="/news/">Yangiliklar</a></nav>
+  <div class="v3-foot-col" data-lang-switch><span class="label">Til</span><a href="/lessons/python/word-count-project/" hreflang="uz" lang="uz" data-lang="uz" aria-current="true">O&#39;zbekcha</a></div>
+  <div class="v3-foot-bottom mono"><span>© 2026 nFactorial</span><a href="#top">Tepaga qaytish ↑</a></div>
+</footer>
+</body>
+</html>

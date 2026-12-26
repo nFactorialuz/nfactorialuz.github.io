@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modullar va pip: tayyor kodni ulaymiz — Python asoslari — nFactorial</title>
+<meta name="description" content="Python&#39;da modullar va pip: import, math va random modullari, o&#39;z modulimiz, standart kutubxona, PyPI va python -m pip install bilan paket o&#39;rnatish — misollar, vazifalar va yechimlari bilan.">
+<link rel="canonical" href="https://nfactorial.uz/lessons/python/modules-and-pip/">
+<link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/python/modules-and-pip/">
+<link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/python/modules-and-pip/">
+<meta property="og:site_name" content="nFactorial">
+<meta property="og:title" content="Modullar va pip: tayyor kodni ulaymiz — Python asoslari — nFactorial">
+<meta property="og:description" content="Python&#39;da modullar va pip: import, math va random modullari, o&#39;z modulimiz, standart kutubxona, PyPI va python -m pip install bilan paket o&#39;rnatish — misollar, vazifalar va yechimlari bilan.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://nfactorial.uz/lessons/python/modules-and-pip/">
+<meta property="og:image" content="https://nfactorial.uz/assets/content/courses/python/lessons/11-modules-and-pip/python-11-dars-modullar-va-pip.jpg">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBF9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121311">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Blog" href="/rss/blog.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Yangiliklar" href="/rss/news.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Podkast" href="/rss/podcast.xml">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('nf_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark')}catch(e){}})()</script>
+<link rel="preload" href="/assets/figtree-latin-wght-normal-D_ZTVpCC.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/main-225cqIb2.css">
+<script type="module" src="/assets/main-DpGkkwwa.js"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Modullar va pip: tayyor kodni ulaymiz","description":"Python'da modullar va pip: import, math va random modullari, o'z modulimiz, standart kutubxona, PyPI va python -m pip install bilan paket o'rnatish — misollar, vazifalar va yechimlari bilan.","thumbnailUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/11-modules-and-pip/python-11-dars-modullar-va-pip.jpg","contentUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/11-modules-and-pip/python-11-dars-modullar-va-pip.mp4","encodingFormat":"video/mp4","uploadDate":"2026-12-26","duration":"PT1M19S","url":"https://nfactorial.uz/lessons/python/modules-and-pip/","publisher":{"@type":"Organization","name":"nFactorial","url":"https://nfactorial.uz","logo":{"@type":"ImageObject","url":"https://nfactorial.uz/favicon.svg"}},"isAccessibleForFree":true,"inLanguage":"uz"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bosh sahifa","item":"https://nfactorial.uz/"},{"@type":"ListItem","position":2,"name":"Darslar","item":"https://nfactorial.uz/lessons/"},{"@type":"ListItem","position":3,"name":"Boshlang'ich","item":"https://nfactorial.uz/lessons/beginner/"},{"@type":"ListItem","position":4,"name":"Python asoslari","item":"https://nfactorial.uz/lessons/python/"},{"@type":"ListItem","position":5,"name":"Modullar va pip: tayyor kodni ulaymiz","item":"https://nfactorial.uz/lessons/python/modules-and-pip/"}]}</script>
+
+</head>
+<body class="v3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="v3glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="v3barg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AB0FF" stop-opacity=".95"/><stop offset="1" stop-color="#1976D2" stop-opacity=".35"/></linearGradient><linearGradient id="v3wave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BD65E"/><stop offset="1" stop-color="#2E9E4F"/></linearGradient></defs></svg>
+<a class="v3-skip" href="#content">Asosiy kontentga o&#39;tish</a>
+<div class="v3-top"><header class="frame v3-head">
+  <a class="v3-logo" href="/" aria-label="nFactorial — Bosh sahifa"><span class="lockup"><svg class="nf-logo nf-logo--anim lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><mask id="nf-m-head" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="60"><path class="nf-logo-mask" d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3V12L44.6 15.5V33.3" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#nf-m-head)"><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/></g><circle class="nf-logo-dot" cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span></a>
+  <nav id="site-nav" class="v3-nav hidden" aria-label="Menyu">
+    <a class="v3-nav-link" href="/projects/">Loyihalar</a><a class="v3-nav-link" href="/lessons/" aria-current="page">Darslar</a><a class="v3-nav-link" href="/blog/">Blog</a><a class="v3-nav-link" href="/podcast/">Podkast</a><a class="v3-nav-link" href="/about/">Biz haqimizda</a>
+    <div class="v3-nav-extra">
+      <a class="btn" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="v3-langs mono" data-lang-switch><a href="/lessons/python/modules-and-pip/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    </div>
+  </nav>
+  <div class="v3-tools">
+    <button type="button" class="v3-icon-btn" data-theme-toggle aria-label="Tungi/kunduzgi rejim"><span class="v3-ico-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg></span><span class="v3-ico-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span></button>
+    <div class="v3-langs v3-langs--head mono" data-lang-switch><a href="/lessons/python/modules-and-pip/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    <a class="btn v3-head-cta" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button type="button" class="v3-icon-btn v3-menu-btn" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menyu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header></div>
+<div id="lang-banner" class="v3-banner" hidden>
+  <span>Bu sahifa siz tanlagan tilda ham mavjud.</span>
+  <a href="#" data-banner-link class="u">O&#39;tish</a>
+  <button type="button" data-banner-dismiss class="v3-banner-x" aria-label="Yopish">✕</button>
+</div>
+<main id="content">
+<div class="v3-paper"><header class="frame v3-ph">
+  <div class="v3-ph-text">
+    <nav class="v3-crumbs" aria-label="Sahifa yo&#39;li"><ol><li><a href="/">Bosh sahifa</a></li><li><a href="/lessons/">Darslar</a></li><li><a href="/lessons/beginner/">Boshlang&#39;ich</a></li><li><a href="/lessons/python/">Python asoslari</a></li><li aria-current="page">Modullar va pip: tayyor kodni ulaymiz</li></ol></nav>
+    <p class="label v3-ph-label"><span>11-dars · 1:19</span><span class="v3-lvl v3-lv1"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" class="v3-bars"><rect x="0.5" y="8" width="3" height="3.5" rx=".6" fill="currentColor" fill-opacity="1"/><rect x="4.5" y="4.5" width="3" height="7" rx=".6" fill="currentColor" fill-opacity="0.25"/><rect x="8.5" y="1" width="3" height="10.5" rx=".6" fill="currentColor" fill-opacity="0.25"/></svg>Boshlang&#39;ich</span></p>
+    <h1 class="v3-ph-h1">Modullar va pip: tayyor kodni ulaymiz</h1>
+    
+    
+  </div>
+  
+</header></div>
+<div class="frame v3-article">
+  <div class="v3-main">
+    <figure class="v3-player">
+  <video controls preload="none" playsinline width="1920" height="1080" poster="/assets/content/courses/python/lessons/11-modules-and-pip/python-11-dars-modullar-va-pip.jpg" aria-label="Modullar va pip: tayyor kodni ulaymiz">
+    <source src="/assets/content/courses/python/lessons/11-modules-and-pip/python-11-dars-modullar-va-pip.mp4" type="video/mp4">
+    <a href="/assets/content/courses/python/lessons/11-modules-and-pip/python-11-dars-modullar-va-pip.mp4">Videoni ochish</a>
+  </video>
+</figure>
+    <div class="v3-prose"><p>O&#39;tgan darsda fayllar bilan ishladik: dastur ma&#39;lumotni faylga yozdi va fayldan o&#39;qidi. 9-darsda esa o&#39;z funksiyalarimizni yozdik va bir savolni ochiq qoldirdik: bir faylda yozilgan funksiyani boshqa faylda qanday ishlatamiz? Bu darsda tayyor kodni dasturga ulashni o&#39;rganamiz: avval Python bilan birga keladigan kodni, keyin o&#39;zimiz boshqa faylda yozgan funksiyalarni, oxirida internetdan o&#39;rnatiladigan paketlarni. Dars oxirida 6-darsdagi «Sonni top» o&#39;yini sonni o&#39;zi tasodifiy tanlaydi, n! bitta tayyor funksiya bilan hisoblanadi, dasturingiz esa «Salom» so&#39;zini ekranga besh qatorli katta harflar bilan chizadi.</p>
+<p>Uy qurayotgan usta g&#39;ishtni o&#39;zi quymaydi, deraza romini ham o&#39;zi yasamaydi: tayyorini oladi va o&#39;z ishini qiladi. Dasturchilar ham shunday ishlaydi. Kvadrat ildiz, tasodifiy son, sana va vaqt, jadval, rasm — bularning kodi allaqachon yozilgan, sinalgan va minglab dasturlarda ishlab turibdi. Telegram bot ham, sayt ham, sun&#39;iy intellekt modeli ham shunday tayyor kod ustiga quriladi. Hamma narsani noldan o&#39;zi yozadigan dasturchi yo&#39;q: kerakli tayyor kodni topib, to&#39;g&#39;ri ishlata bilish — bu kasbning asosiy ko&#39;nikmalaridan biri.</p>
+<p>Odatdagidek, har bir misol — alohida fayl. Uni o&#39;zingiz yozib, ishga tushirib ko&#39;ring. Python&#39;ni o&#39;rnatish va faylni ishga tushirish tartibi kurs sahifasidagi <a href="/lessons/python/#boshlashdan-oldin">«Boshlashdan oldin»</a> bo&#39;limida yozilgan. Bu darsga ham kompyuter kerak: bir papkada turgan ikki fayl bilan ishlaymiz va kompyuterga paket o&#39;rnatamiz.</p>
+<h2 id="import-tayyor-modulni-ulaymiz">import: tayyor modulni ulaymiz</h2>
+<p><code>print()</code>, <code>len()</code>, <code>input()</code> — bu funksiyalar doim qo&#39;l ostida: nomini yozdik — ishladi. Lekin Python&#39;dagi tayyor funksiyalarning ko&#39;pi bunday ochiq turmaydi. Ular mavzular bo&#39;yicha alohida fayllarga taqsimlangan: matematikaga oidlari bir joyda, tasodifiy sonlarga oidlari boshqa joyda. Bunday fayl <strong>modul</strong> (module) deyiladi: uning ichida tayyor funksiyalar va qiymatlar yig&#39;ilgan.</p>
+<p>Moduldagi narsalarni ishlatish uchun uni avval dasturga <strong>ulash</strong> kerak. (2-darsda satrlarni bir-biriga ulagan edik. Bu yerda «ulash» boshqa ish: modulni dasturga ulaymiz, ya&#39;ni uning ichidagilarni dasturda ishlatsa bo&#39;ladigan qilamiz.) Buni <code>import</code> buyrug&#39;i bajaradi (<em>import</em> — inglizcha «olib kirish»). Matematika modulining nomi — <code>math</code>:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>ildiz.py</code></p><pre><code class="language-python">import math
+
+print(math.sqrt(16))
+print(math.pi)
+print(math.factorial(6))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python ildiz.py</code></p><p class="v3-ex-note">Linux va macOS&#39;da: <code>python3 ildiz.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>4.0
+3.141592653589793
+720
+</samp></pre></div>
+<ul>
+<li><code>import math</code> — «<code>math</code> modulini ula». Shu qatordan keyin dasturda <code>math</code> degan nom paydo bo&#39;ladi.</li>
+<li><code>math.sqrt(16)</code> — «<code>math</code> ichidagi <code>sqrt</code> funksiyasini chaqir». <code>sqrt</code> — inglizcha <em>square root</em>, ya&#39;ni «kvadrat ildiz»: 16 ning kvadrat ildizi — 4. Nuqta sizga 3-darsdan tanish: <code>ism.upper()</code> — «<code>ism</code> ning <code>upper</code> metodi» degani edi. Bu yerda ham shunday o&#39;qiladi: nuqtadan oldin — qayerdan, nuqtadan keyin — nima.</li>
+<li>Natija <code>4</code> emas, <code>4.0</code>: <code>math.sqrt()</code> har doim kasr son qaytaradi, ildiz butun chiqsa ham.</li>
+<li><code>math.pi</code> — funksiya emas, tayyor qiymat: π soni. Shuning uchun undan keyin qavs yozilmaydi.</li>
+<li><code>math.factorial(6)</code> — 720. Bu son bilan quyida alohida gaplashamiz.</li>
+</ul>
+<p><code>import</code> qatorlari faylning eng boshida yoziladi: dasturga nimalar ulangani bir qarashda ko&#39;rinadi. Ulardan keyin bitta bo&#39;sh qator qoldiramiz. Modul bir marta ulanadi va fayl oxirigacha ishlatiladi.</p>
+<p><code>math</code> da bulardan boshqa narsalar ham ko&#39;p. Masalan, <code>math.floor(x)</code> sonni pastga qarab, <code>math.ceil(x)</code> esa yuqoriga qarab butun songacha yaxlitlaydi: <code>math.floor(3.7)</code> — <code>3</code>, <code>math.ceil(3.2)</code> — <code>4</code>. Modulda nimalar borligini uning hujjatidan bilib olasiz: Python&#39;ning har bir modulining o&#39;z sahifasi bor (havolalar dars oxirida).</p>
+<h3 id="n-endi-tayyor-holda">n! — endi tayyor holda</h3>
+<p><code>math.factorial(6)</code> 720 ni chiqardi. Bu son bilan kursda uch marta uchrashdik: 1-darsda oltita sonni qo&#39;lda ko&#39;paytirdik, 5-darsda bu ishni sikl bajardi, 9-darsda siklni <code>faktorial(n)</code> funksiyasiga ko&#39;chirdik. O&#39;sha funksiyani tayyori bilan yonma-yon qo&#39;yamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>faktorial_tayyor.py</code></p><pre><code class="language-python">import math
+
+def faktorial(n):
+    natija = 1
+    for i in range(1, n + 1):
+        natija = natija * i
+    return natija
+
+print(faktorial(6))
+print(math.factorial(6))
+print(math.factorial(20))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python faktorial_tayyor.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>720
+720
+2432902008176640000
+</samp></pre></div>
+<ul>
+<li>Birinchi ikki qator bir xil: besh qatorli o&#39;z funksiyamiz ham, <code>math.factorial()</code> ham 720 ni qaytardi.</li>
+<li>Uchinchi qator — 5- va 9-darslardagi o&#39;sha 19 xonali son, 20!.</li>
+<li><code>faktorial()</code> nomi <code>math.factorial</code> bilan to&#39;qnashmaydi: biri — bizning faylimizdagi nom, ikkinchisi — <code>math</code> ning ichidagi nom. O&#39;z funksiyamizni ham <code>factorial</code> deb atasak, baribir to&#39;qnashmas edi: nuqta ularni ajratib turadi. E&#39;tibor bering: <code>math</code> da bu so&#39;z inglizcha, <code>c</code> harfi bilan yoziladi.</li>
+</ul>
+<p>Demak, o&#39;z funksiyamizni bekorga yozibmizmi? Yo&#39;q. Endi <code>math.factorial(n)</code> degan yozuvni ko&#39;rganingizda uning ichida nima bo&#39;layotganini bilasiz: 1 dan <code>n</code> gacha bo&#39;lgan sonlar birma-bir ko&#39;paytirilmoqda. Tayyor funksiyalar sehr emas — ular ham kimdir yozgan kod.</p>
+<p>Haqiqiy dasturda esa tayyorini ishlating: u qisqa va puxta sinalgan. Bir misol: 5-darsda aytganimizdek, bizning sikl manfiy son uchun indamay <code>1</code> ni beradi, holbuki manfiy sonning faktoriali yo&#39;q. <code>math.factorial(-3)</code> esa dasturni to&#39;xtatadi: <code>ValueError: factorial() not defined for negative values</code> — «manfiy sonlar uchun faktorial aniqlanmagan». Xatoni yashirgandan ko&#39;ra aytgan yaxshi.</p>
+<h2 id="from-va-as-ulashning-yana-ikki-yo-39-li">from va as: ulashning yana ikki yo&#39;li</h2>
+<p>Yuqorida har safar modulning nomini ham yozdik: <code>math.sqrt(16)</code>. Buni ikki yo&#39;l bilan qisqartirish mumkin:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>ulash_usullari.py</code></p><pre><code class="language-python">from math import sqrt, pi
+import math as m
+
+print(sqrt(16))
+print(pi)
+print(m.factorial(6))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python ulash_usullari.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>4.0
+3.141592653589793
+720
+</samp></pre></div>
+<ul>
+<li><code>from math import sqrt, pi</code> — «<code>math</code> modulidan faqat <code>sqrt</code> va <code>pi</code> ni ol» (<em>from</em> — «...dan»). Endi bu ikki nom dasturning o&#39;zida turibdi va modul nomisiz yoziladi: <code>sqrt(16)</code>, <code>pi</code>.</li>
+<li>Bu qator <code>math</code> degan nomni bermaydi. Undan keyin <code>math.sqrt(16)</code> deb yozib bo&#39;lmaydi: Python <code>math</code> ni tanimaydi (xatolar bo&#39;limida ko&#39;ramiz).</li>
+<li><code>import math as m</code> — modulni to&#39;liq ulaydi, lekin unga dastur ichida boshqa nom beradi (<em>as</em> — «sifatida»). Modulning ichidagilar shu yangi nom orqali olinadi: <code>m.factorial(6)</code>.</li>
+</ul>
+<p>Qaysi birini tanlash kerak?</p>
+<ul>
+<li><strong><code>import math</code></strong> — eng tushunarlisi: <code>math.sqrt(16)</code> ni o&#39;qigan odam funksiya qayerdan kelganini darrov ko&#39;radi. Bu darsda asosan shunday yozamiz.</li>
+<li><strong><code>from math import sqrt</code></strong> — bir-ikkita nom juda ko&#39;p ishlatilsa qulay. Ehtiyot bo&#39;ladigan joyi: bu nomlar dasturingizdagi nomlar bilan aralashadi. <code>from math import pi</code> dan keyin o&#39;zingiz <code>pi = 3</code> deb yozsangiz, modulning <code>pi</code> si yo&#39;qoladi: 2-darsda ko&#39;rganimizdek, nomga yangi qiymat yozildi.</li>
+<li><strong><code>import ... as ...</code></strong> — modulning nomi uzun bo&#39;lsa yoki juda ko&#39;p yozilsa. Ayrim modullar uchun qisqa nom odatga aylangan: «Amalda qayerda ishlatiladi» bo&#39;limida <code>import numpy as np</code> yozuvini ko&#39;ramiz.</li>
+</ul>
+<p>Kodlarda <code>from math import *</code> degan yozuvni ham uchratasiz: u moduldagi hamma nomni birdaniga oladi. Python qo&#39;llanmasi buni tavsiya qilmaydi: dasturga qanday nomlar kirib kelgani ko&#39;rinmay qoladi, va ulardan biri o&#39;zingiz yozgan nomning o&#39;rnini bildirmay egallab olishi mumkin.</p>
+<h2 id="random-tasodifiy-sonlar">random: tasodifiy sonlar</h2>
+<p>Zar tashlash, sinfdan navbatchi tanlash, test savollarini aralashtirish — bularning hammasiga tasodif kerak. Buning uchun <code>random</code> moduli bor (<em>random</em> — «tasodifiy»):</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>tasodif.py</code></p><pre><code class="language-python">import random
+
+print(random.randint(1, 6))
+print(random.randint(1, 100))
+sinf = [&quot;Ali&quot;, &quot;Malika&quot;, &quot;Sardor&quot;]
+print(random.choice(sinf))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python tasodif.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(sizda boshqacha chiqadi)</span>:</p><pre class="v3-ex-out"><samp>6
+69
+Ali
+</samp></pre><p class="v3-ex-k">Ishga tushirish: <code>python tasodif.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(sizda boshqacha chiqadi)</span>:</p><pre class="v3-ex-out"><samp>1
+35
+Sardor
+</samp></pre></div>
+<p>Dasturni ikki marta ishga tushirdik — natijalar har xil. <strong>Sizda ham boshqa sonlar va, ehtimol, boshqa ism chiqadi</strong>; dasturni har safar ishga tushirganingizda ular yana o&#39;zgaradi. Tasodif degani shu.</p>
+<ul>
+<li><code>random.randint(1, 6)</code> — 1 dan 6 gacha bo&#39;lgan tasodifiy butun son: zar tashlagandek. <strong>Ikkala chegara ham kiradi</strong>: 1 ham, 6 ham chiqishi mumkin. Bu — <code>range(1, 6)</code> dan farqi: 5-darsda ko&#39;rganimizdek, u yerda to&#39;xtash soni — 6 — chiqmas edi.</li>
+<li><code>random.randint(1, 100)</code> — 1 dan 100 gacha. «Sonni top» o&#39;yiniga aynan shu kerak.</li>
+<li><code>random.choice(sinf)</code> — ro&#39;yxatning tasodifiy bitta elementi (<em>choice</em> — «tanlov»): bugungi navbatchi shunday tanlanadi. Satr berilsa, uning tasodifiy bitta simvolini qaytaradi.</li>
+</ul>
+<p>Ro&#39;yxatni aralashtirib ham bo&#39;ladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>aralash.py</code></p><pre><code class="language-python">import random
+
+navbat = [&quot;Ali&quot;, &quot;Malika&quot;, &quot;Laylo&quot;]
+random.shuffle(navbat)
+print(navbat)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python aralash.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(sizda boshqacha chiqadi)</span>:</p><pre class="v3-ex-out"><samp>[&#39;Laylo&#39;, &#39;Malika&#39;, &#39;Ali&#39;]
+</samp></pre></div>
+<p><code>random.shuffle()</code> ro&#39;yxatning o&#39;zini aralashtiradi (<em>shuffle</em> — «aralashtirish») — 7-darsdagi <code>.sort()</code> kabi: yangi ro&#39;yxat qaytarmaydi, shu ro&#39;yxatning o&#39;zini o&#39;zgartiradi. 9-darsda hisoblagan edik: uch kishi navbatga 3! = 6 xil tartibda turishi mumkin. <code>shuffle()</code> har safar shu olti tartibdan birini tanlaydi; sizda qaysi biri chiqishini oldindan aytib bo&#39;lmaydi. Ba&#39;zan ro&#39;yxat avvalgi tartibida qoladi: bu ham — olti tartibning biri.</p>
+<p>Yana ikki narsani bilib qo&#39;ying:</p>
+<ul>
+<li>Kompyuter bu sonlarni aslida formula bilan hisoblaydi; ular tasodifiy sonlarga juda o&#39;xshaydi, xolos. Dastur boshida <code>random.seed(7)</code> deb yozilsa, sonlar har ishga tushirishda bir xil ketma-ketlikda chiqadi: bu tasodifga bog&#39;liq dasturni sinab ko&#39;rishda qulay.</li>
+<li>Shu sababli parol yoki maxfiy kod yasash uchun <code>random</code> yaramaydi. Python hujjatlari buning uchun boshqa modulni — <code>secrets</code> ni — tavsiya qiladi.</li>
+</ul>
+<h2 id="o-39-z-modulimiz">O&#39;z modulimiz</h2>
+<p>9-darsda shunday degan edik: funksiya o&#39;zi yozilgan fayldagina bor, shuning uchun har bir faylda uni boshidan yozishga majbur edik. Endi buning chorasi bor: <strong>modulni o&#39;zimiz ham yasay olamiz.</strong> Buning uchun yangi hech narsa o&#39;rganish shart emas: funksiyalar yozilgan har qanday <code>.py</code> fayl — tayyor modul.</p>
+<p>Bozordagi hisob-kitob uchun ikkita funksiya yozamiz va ularni alohida faylga saqlaymiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>hisob.py</code></p><pre><code class="language-python">def summa(narx, kg):
+    return narx * kg
+
+def qaytim(berilgan, narx):
+    return berilgan - narx
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python hisob.py</code></p></div>
+<p>Faylni ishga tushirsak, ekranga hech narsa chiqmaydi: unda faqat ikkita <code>def</code> bor, chaqiruv esa yo&#39;q. 9-darsda ko&#39;rganimizdek, <code>def</code> funksiyani faqat eslab qoladi.</p>
+<p>Endi shu papkada ikkinchi fayl ochamiz va funksiyalarni o&#39;sha yerdan chaqiramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>asosiy.py</code></p><pre><code class="language-python">import hisob
+
+jami = hisob.summa(12000, 3)
+print(jami)
+print(hisob.qaytim(50000, jami))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python asosiy.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>36000
+14000
+</samp></pre></div>
+<p>Kilosi 12 000 so&#39;mdan uch kilo olma — 36 000 so&#39;m; 50 000 so&#39;m bergan xaridorga 14 000 so&#39;m qaytadi. <code>asosiy.py</code> da birorta <code>def</code> yo&#39;q: ikkala funksiya <code>hisob.py</code> da yozilgan.</p>
+<ul>
+<li><code>import hisob</code> — «<code>hisob</code> modulini ula». Fayl nomining oxiridagi <code>.py</code> yozilmaydi: modulning nomi — fayl nomining <code>.py</code> gacha bo&#39;lgan qismi.</li>
+<li><code>hisob.summa(12000, 3)</code> — xuddi <code>math.sqrt(16)</code> kabi: nuqtadan oldin modul, keyin uning ichidagi funksiya. U qaytargan summani <code>jami</code> ga yozib oldik va keyingi chaqiruvda argument qilib berdik: <code>hisob.qaytim(50000, jami)</code>.</li>
+<li>Python modulni qayerdan topadi? U qidirishni <strong>ishga tushirilgan dastur turgan papkadan</strong> boshlaydi. <code>asosiy.py</code> <code>darslar</code> papkasida, demak <code>hisob.py</code> ham shu yerdan qidiriladi. Shuning uchun ikkala fayl bir papkada turishi kerak.</li>
+<li><code>from</code> va <code>as</code> o&#39;z modulingiz bilan ham ishlaydi: <code>from hisob import qaytim</code> deb yozsangiz, funksiya modul nomisiz chaqiriladi: <code>qaytim(50000, jami)</code>.</li>
+</ul>
+<p>Bundan nima yutdik? <code>hisob.py</code> bir marta yoziladi va uni istalgan dasturingiz ulaydi. Funksiyada xato topilsa, bitta faylni tuzatasiz — uni ulagan hamma dastur to&#39;g&#39;rilanadi. Katta dasturlar shunday quriladi: o&#39;nlab modul, har biri o&#39;z ishiga javob beradi, asosiy fayl esa ularni ulab, ishni boshqaradi.</p>
+<p>Endi «modul» so&#39;zining siri ham ochildi: <strong>modul — bu fayl.</strong> <code>random</code> ham shunday: u — Python o&#39;rnatilgan papkada turgan <code>random.py</code> degan oddiy fayl. Xato xabarlaridagi <code>in &lt;module&gt;</code> yozuvi ham shundan: 9-darsda uni «faylning hech bir funksiyaga kirmaydigan qismi» deb o&#39;qigan edik, chunki Python uchun har bir <code>.py</code> fayl — modul.</p>
+<p>Uch narsani bilib qo&#39;ying:</p>
+<ul>
+<li><strong>Modul fayliga nom o&#39;zgaruvchiga nom berilgandek beriladi</strong> (2-dars): lotin harflari, raqamlar va pastki chiziqcha; nom raqam bilan boshlanmaydi, unda bo&#39;sh joy va chiziqcha (<code>-</code>) bo&#39;lmaydi. <code>mening-hisobim.py</code> degan faylni ishga tushirsa bo&#39;ladi, lekin ulab bo&#39;lmaydi.</li>
+<li><strong><code>asosiy.py</code> ishga tushgach, <code>darslar</code> papkasida <code>__pycache__</code> degan papka paydo bo&#39;ladi.</strong> Uni Python o&#39;zi yaratadi: unda modulning tez yuklanadigan, tayyorlab qo&#39;yilgan nusxasi saqlanadi. Unga tegmang; o&#39;chirib yuborsangiz ham zarari yo&#39;q — Python uni qaytadan yaratadi.</li>
+<li><strong>Modulda oddiy o&#39;zgaruvchi ham bo&#39;lishi mumkin.</strong> <code>math.pi</code> — shunday qiymat. <code>hisob.py</code> ga <code>olma_narxi = 12000</code> degan qator qo&#39;shsangiz, u <code>asosiy.py</code> da <code>hisob.olma_narxi</code> deb o&#39;qiladi.</li>
+</ul>
+<h2 id="standart-kutubxona-va-pypi">Standart kutubxona va PyPI</h2>
+<p>Boshqalar ishlatishi uchun yozilgan tayyor kod <strong>kutubxona</strong> (library) deyiladi. Kitob kutubxonasidan kerakli kitobni olganingizdek, bundan kerakli modulni olasiz.</p>
+<p>Python bilan birga o&#39;rnatiladigan modullar to&#39;plami <strong>standart kutubxona</strong> (standard library) deyiladi. <code>math</code> va <code>random</code> — shundan. Unda ikki yuzga yaqin modul bor. 8-darsda JSON, 10-darsda CSV va jurnallar haqida gapirgan edik: ular bilan ishlaydigan modullar — <code>json</code>, <code>csv</code>, <code>logging</code> — ham shu yerda. Bu modullarni o&#39;rnatish kerak emas — <code>import</code> deb yozish kifoya. Yana ikkitasini sinab ko&#39;ramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>tayyor_modullar.py</code></p><pre><code class="language-python">import statistics
+import string
+
+baholar = [4, 5, 3, 5, 5]
+print(statistics.mean(baholar))
+ism = &quot;ra&#39;no karimova&quot;
+print(string.capwords(ism))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python tayyor_modullar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>4.4
+Ra&#39;no Karimova
+</samp></pre></div>
+<ul>
+<li>Har bir modul odatda alohida <code>import</code> qatorida ulanadi.</li>
+<li><code>statistics.mean()</code> sonlarning o&#39;rtachasini hisoblaydi (<em>mean</em> — «o&#39;rtacha»). 9-darsda buning uchun <code>ortacha()</code> funksiyasini o&#39;zimiz yozgan edik; Alining baholari uchun o&#39;sha <code>4.4</code> chiqdi.</li>
+<li><code>string.capwords()</code> har bir so&#39;zning birinchi harfini katta qiladi. 3-darsda <code>.title()</code> metodi <code>Ra&#39;No Karimova</code> deb yozib, ismni buzgan edi, chunki u apostrofdan keyingi harfni ham so&#39;z boshi deb hisoblaydi. <code>capwords()</code> esa so&#39;zlarni faqat bo&#39;sh joydan ajratadi — natija to&#39;g&#39;ri.</li>
+</ul>
+<p>Bundan foydali odat chiqadi: biror ishni kodlashdan oldin so&#39;rab ko&#39;ring — «bu Python&#39;da tayyor emasmi?». Ko&#39;pincha tayyor bo&#39;ladi.</p>
+<p>Standart kutubxonada hamma narsa ham yo&#39;q: unga faqat ko&#39;pchilikka kerak bo&#39;ladigan, yillar davomida sinalgan modullar kiritilgan. Qolganini dunyo dasturchilari o&#39;zlari yozib, <a href="https://pypi.org/" target="_blank" rel="noopener">pypi.org</a> saytiga joylaydi. Saytning to&#39;liq nomi — Python Package Index, qisqasi — <strong>PyPI</strong>: Python paketlari ombori. U yerga joylangan kutubxona <strong>paket</strong> (package) deyiladi. 2026-yil dekabrida PyPI&#39;da 970 mingdan ortiq loyiha bor edi: jadvallar bilan ishlash, sayt yasash, rasm chizish, sun&#39;iy intellekt — deyarli har bir ish uchun paket topiladi.</p>
+<h2 id="pip-paket-o-39-rnatamiz">pip: paket o&#39;rnatamiz</h2>
+<p>PyPI&#39;dagi paketlarni kompyuterga <code>pip</code> degan dastur <strong>o&#39;rnatadi</strong> (install). U python.org&#39;dan o&#39;rnatilgan Python bilan birga keladi — Windows va macOS&#39;da shunday. Linux&#39;da tizimning o&#39;z Python&#39;ida u bo&#39;lmasligi mumkin: bu holni keyingi bo&#39;limda ko&#39;ramiz. Sinov uchun kichik bir paketni tanladik: <code>pyfiglet</code>. U so&#39;zni oddiy simvollardan yasalgan katta harflar bilan chizadi.</p>
+<p>Terminalda, odatdagidek <code>darslar</code> papkasida turib, quyidagi buyruqni yozing. Kompyuter internetga ulangan bo&#39;lishi kerak:</p>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Terminalda: <code>python -m pip install pyfiglet</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Collecting pyfiglet
+  Downloading pyfiglet-1.0.4-py3-none-any.whl.metadata (7.4 kB)
+Downloading pyfiglet-1.0.4-py3-none-any.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 43.3 MB/s  0:00:00
+Installing collected packages: pyfiglet
+Successfully installed pyfiglet-1.0.4
+</samp></pre></div>
+<p>Sizda ham oxirgi qator shunday chiqdimi? Demak, paket o&#39;rnatildi. Buyruq paketni o&#39;rnatish o&#39;rniga xato chiqarsa — xabarda <code>externally-managed-environment</code> yoki <code>No module named pip</code> degan so&#39;zlar bo&#39;lsa — keyingi bo&#39;limga, «Tizim rad etsa» ga o&#39;ting va keyin shu yerga qayting.</p>
+<ul>
+<li><code>python -m pip</code> — «Python, <code>pip</code> modulini dastur qilib ishga tushir». Ha, <code>pip</code> ning o&#39;zi ham — modul; <code>-m</code> ana shu «modul» so&#39;zidan. Linux va macOS&#39;da bu buyruq ham <code>python3</code> bilan boshlanadi: <code>python3 -m pip install pyfiglet</code>.</li>
+<li><code>install pyfiglet</code> — «<code>pyfiglet</code> paketini o&#39;rnat».</li>
+<li><code>Collecting</code> va <code>Downloading</code> qatorlari: <code>pip</code> paketni PyPI&#39;dan topdi va yuklab oldi. Chiziqli qator yuklash qanday borayotganini ko&#39;rsatadi; undagi tezlik sizda boshqacha bo&#39;ladi.</li>
+<li><code>Successfully installed pyfiglet-1.0.4</code> — «muvaffaqiyatli o&#39;rnatildi». Oxiridagi son — paketning versiyasi: siz o&#39;rnatayotgan paytda yangirog&#39;i chiqqan bo&#39;lishi mumkin.</li>
+<li>Oxirida <code>[notice]</code> so&#39;zi bilan boshlanadigan yana ikki qator chiqishi mumkin (bu yerda ularni tushirib qoldirdik): ular <code>pip</code> ning o&#39;zining yangi versiyasi chiqqanini aytadi. E&#39;tibor bermasangiz ham bo&#39;ladi.</li>
+</ul>
+<p>Paket bir marta o&#39;rnatiladi: keyin internet kerak emas. U <code>darslar</code> papkasiga emas, Python&#39;ning paketlar uchun ajratilgan o&#39;z papkasiga tushadi, shuning uchun uni shu Python bilan ishga tushirilgan istalgan dastur ulay oladi. Buyruqni ikkinchi marta yozsangiz, <code>pip</code> hech narsa yuklamaydi: <code>Requirement already satisfied</code> — «talab allaqachon bajarilgan» deydi.</p>
+<p>Endi paketni ishlatamiz. U standart kutubxonadagi modul kabi ulanadi; nomi uzunroq bo&#39;lgani uchun unga <code>as</code> bilan qisqa nom beramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>katta_harf.py</code></p><pre><code class="language-python">import pyfiglet as pf
+
+print(pf.figlet_format(&quot;Salom&quot;))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python katta_harf.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp> ____        _
+/ ___|  __ _| | ___  _ __ ___
+\___ \ / _` | |/ _ \| &#39;_ ` _ \
+ ___) | (_| | | (_) | | | | | |
+|____/ \__,_|_|\___/|_| |_| |_|
+</samp></pre></div>
+<p>Uch qatorli dastur — besh qatorli rasm (uning ostida ikkita bo&#39;sh qator ham chiqadi). Harflarni chizadigan kodni biz yozmadik: uni boshqa dasturchilar yozgan, biz esa bitta buyruq bilan o&#39;rnatib, bitta qator bilan uladik.</p>
+<ul>
+<li><code>import pyfiglet as pf</code> — paketni ulaydi va unga <code>pf</code> degan qisqa nom beradi. <code>as</code> siz yozsa ham bo&#39;ladi: unda funksiya <code>pyfiglet.figlet_format(&quot;Salom&quot;)</code> deb chaqiriladi.</li>
+<li><code>pf.figlet_format(&quot;Salom&quot;)</code> ekranga hech narsa chiqarmaydi: 9-darsdagi kabi, u natijani <strong>qaytaradi</strong>. Natija — bitta uzun satr; undagi qatorlar 3-darsdagi <code>\n</code> bilan ajratilgan. Uni ekranga <code>print()</code> chiqardi.</li>
+<li><code>&quot;Salom&quot;</code> o&#39;rniga o&#39;z ismingizni lotin harflarida yozib ko&#39;ring. Bu shriftda kirill harflari yo&#39;q: kirillcha so&#39;z o&#39;rnida bo&#39;sh qator chiqadi, xato xabari esa chiqmaydi. <code>ʻ</code> va <code>’</code> kabi apostroflar ham tushib qoladi; klaviaturadagi oddiy <code>&#39;</code> esa chiziladi.</li>
+<li>Harflarning shaklini <code>font</code> degan standart qiymatli parametr belgilaydi (9-dars). <code>pf.figlet_format(&quot;Salom&quot;, font=&quot;slant&quot;)</code> harflarni qiya qilib chizadi.</li>
+<li>Paket o&#39;rnatilmagan kompyuterda bu dastur birinchi qatordayoq to&#39;xtaydi: <code>ModuleNotFoundError: No module named &#39;pyfiglet&#39;</code>. Bu xato bilan xatolar bo&#39;limida tanishamiz.</li>
+</ul>
+<p>Kompyuterga qaysi paketlar o&#39;rnatilganini <code>pip</code> ning o&#39;zi aytib beradi:</p>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Terminalda: <code>python -m pip list</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Package  Version
+-------- -------
+pip      26.3
+pyfiglet 1.0.4
+</samp></pre></div>
+<p>Birinchi ustunda — paketning nomi, ikkinchisida — versiyasi. Sizda ro&#39;yxat uzunroq, versiyalar esa boshqacha bo&#39;lishi mumkin. Kerak bo&#39;lmay qolgan paket <code>python -m pip uninstall pyfiglet</code> buyrug&#39;i bilan o&#39;chiriladi; <code>pip</code> avval «rostdan ham o&#39;chiraymi?» deb so&#39;raydi, <code>y</code> deb javob berasiz.</p>
+<h2 id="tizim-rad-etsa-virtual-muhit">Tizim rad etsa: virtual muhit</h2>
+<p>Linux&#39;da — masalan, Ubuntu&#39;da — tizimning o&#39;z Python&#39;i o&#39;rnatish buyrug&#39;ini ikki xil yo&#39;l bilan rad etishi mumkin. Birinchisi qisqa: xabar <code>No module named pip</code> degan so&#39;zlar bilan tugaydi — «<code>pip</code> degan modul yo&#39;q». Bu Python&#39;ga <code>pip</code> o&#39;rnatilmagan. Ikkinchisi uzun (bu — uning boshi):</p>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Terminalda: <code>python3 -m pip install pyfiglet</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>error: externally-managed-environment
+
+× This environment is externally managed
+╰─&gt; To install Python packages system-wide, try apt install
+    python3-xyz, where xyz is the package you are trying to
+    install.
+…
+</samp></pre></div>
+<p><code>externally-managed-environment</code> — «tashqaridan boshqariladigan muhit». Ma&#39;nosi shunday: bu Python&#39;ni operatsion tizimning o&#39;zi boshqaradi. Tizimning ayrim dasturlari shu Python va uning paketlari bilan ishlaydi; <code>pip</code> ularni bexosdan almashtirib, tizimni buzib qo&#39;ymasligi uchun bu yerga paket o&#39;rnatish taqiqlangan. Bu sizning xatoyingiz emas — bu himoya.</p>
+<p>Xabarning boshi paketni tizimning o&#39;z o&#39;rnatuvchisi — <code>apt</code> — orqali olishni taklif qiladi. U faqat tizim omboriga kiritilgan paketlarga yaraydi; biz xabarning davomida aytilgan ikkinchi, har qanday paket uchun ishlaydigan yo&#39;lni tanlaymiz: <code>create a virtual environment</code> — «virtual muhit yarating». <code>No module named pip</code> degan javobning chorasi ham shu.</p>
+<p><strong>Virtual muhit</strong> (virtual environment) — papkangiz ichidagi alohida papka: unda Python&#39;ning o&#39;z nusxasi va faqat o&#39;zingiz o&#39;rnatgan paketlar turadi. Tizimning Python&#39;iga tegilmaydi.</p>
+<p>Uni ikki buyruq bilan yaratasiz va yoqasiz. Terminal <code>darslar</code> papkasida turgan bo&#39;lsin. Linux va macOS&#39;da:</p>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Terminalda: <code>python3 -m venv .venv</code></p><p class="v3-ex-k">Terminalda: <code>source .venv/bin/activate</code></p></div>
+<p>Windows&#39;da:</p>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Terminalda: <code>python -m venv .venv</code></p><p class="v3-ex-k">Terminalda: <code>.venv\Scripts\activate</code></p></div>
+<ul>
+<li>Birinchi buyruq <code>darslar</code> ichida <code>.venv</code> degan papka yaratadi: virtual muhit shu. Bu ishni standart kutubxonadagi <code>venv</code> moduli bajaradi — yana o&#39;sha <code>-m</code>. Buyruq bir marta yoziladi. Papkaning nomi nuqta bilan boshlangani uchun Linux va macOS&#39;da u odatda ko&#39;rinmay turadi.</li>
+<li>Ikkinchi buyruq muhitni yoqadi. Shundan keyin terminaldagi qatorning boshida <code>(.venv)</code> degan yozuv paydo bo&#39;ladi.</li>
+<li>Muhit yoqilgan terminalda <code>python</code> — shu muhitning Python&#39;i (Linux va macOS&#39;da ham <code>python</code> deb yozsa bo&#39;ladi). Endi o&#39;rnatish buyrug&#39;ini qayta yozing: <code>python -m pip install pyfiglet</code> — bu safar paket <code>.venv</code> ichiga o&#39;rnatiladi. Dasturlarni ham shu terminalda ishga tushiring.</li>
+<li>Terminalni yopib, qayta ochganingizda muhit yoqilmagan bo&#39;ladi: <code>cd darslar</code> dan keyin faqat ikkinchi buyruqni qayta yozing. Muhitdan o&#39;zingiz chiqmoqchi bo&#39;lsangiz, <code>deactivate</code> deb yozing: <code>.venv</code> papkasi joyida qoladi.</li>
+</ul>
+<p>Yana uch narsa:</p>
+<ul>
+<li>Xabarning oxirida <code>--break-system-packages</code> degan yo&#39;l ham tilga olinadi. Uni ishlatmang: nomining o&#39;zi aytib turibdi — «tizim paketlarini buz».</li>
+<li>Ubuntu va Debian&#39;da birinchi buyruqning o&#39;zi xato berishi mumkin: xabarda <code>ensurepip is not available</code> degan so&#39;zlar bo&#39;ladi. Chorasi shu xabarning ichida yozilgan: <code>apt install python3.12-venv</code> ko&#39;rinishidagi buyruq. Paketning aniq nomini o&#39;z xabaringizdan oling: undagi son Python&#39;ingiz versiyasiga bog&#39;liq. Buyruqni oldiga <code>sudo</code> qo&#39;shib yozing — <code>sudo apt install python3.12-venv</code>. Bu <code>pip</code> emas, tizimning o&#39;z o&#39;rnatuvchisi; u parolingizni so&#39;raydi. Keyin birinchi buyruqni qayta yozing.</li>
+<li>Windows&#39;da bu xabar odatda chiqmaydi va virtual muhit shart emas. Yaratmoqchi bo&#39;lsangiz-u, PowerShell ikkinchi buyruqni bajarishdan bosh tortsa, muhitni yoqmasdan ham ishlatsa bo&#39;ladi: <code>python</code> o&#39;rniga muhit ichidagi Python&#39;ning yo&#39;lini yozing — <code>.venv\Scripts\python -m pip install pyfiglet</code>, keyin <code>.venv\Scripts\python katta_harf.py</code>. PowerShell&#39;ning o&#39;zini sozlash yo&#39;li Python hujjatlarining <a href="https://docs.python.org/3/library/venv.html#creating-virtual-environments" target="_blank" rel="noopener"><code>venv</code> sahifasida</a> yozilgan (EN).</li>
+</ul>
+<p>Virtual muhit nima uchun kerakligini va u bilan qanday ishlashni «Python amaliyoti» kursida batafsil o&#39;rganamiz. Hozircha shu ikki buyruq yetadi.</p>
+<h2 id="faqat-tanish-paketni-o-39-rnating">Faqat tanish paketni o&#39;rnating</h2>
+<p>PyPI — ochiq ombor: unga istalgan odam o&#39;z paketini joylay oladi. U shuning uchun ham shunchalik boy. Lekin buning boshqa tomoni ham bor: paket o&#39;rnatganingizda notanish odam yozgan kod kompyuteringizga tushadi va sizning nomingizdan ishlaydi.</p>
+<p>Yomon niyatli odamlar bundan foydalanishga urinadi. Eng oddiy hiylasi shunday: mashhur paketning nomiga juda o&#39;xshash — bitta harfi ortiq, kam yoki o&#39;rni almashgan — nom bilan zararli paket joylanadi va kimdir nomni adashib yozishi kutiladi. Bu hiylaning nomi ham bor: <em>typosquatting</em>. PyPI bunday paketlar haqidagi shikoyatlarni qabul qiladi va zararli paketlarni olib tashlaydi, lekin bitta harfdagi xatodan eng yaxshi himoya — o&#39;zingizning diqqatingiz:</p>
+<ul>
+<li><strong>Enter tugmasini bosishdan oldin paket nomini harfma-harf o&#39;qing.</strong></li>
+<li><strong>Nomni paketning o&#39;z rasmiy saytidan yoki hujjatidan oling</strong> — masalan, NumPy uchun numpy.org dan. Chatda yoki video ostidagi izohda uchragan buyruqni tekshirmasdan ko&#39;chirmang.</li>
+<li><strong>Notanish paketni o&#39;rnatishdan oldin uning pypi.org dagi sahifasiga qarang</strong>: u qachondan beri bor, kodi ochiqmi, uni kim yuritadi. Masalan, <code>pyfiglet</code> PyPI&#39;da 2012-yildan beri turibdi, litsenziyasi ochiq (MIT), sahifasida esa kodi saqlanadigan GitHub manzili ko&#39;rsatilgan.</li>
+</ul>
+<p>Qo&#39;rqishga hojat yo&#39;q: NumPy va pandas kabi mashhur paketlarni har kuni juda ko&#39;p odam o&#39;rnatadi. Faqat nomini to&#39;g&#39;ri yozing.</p>
+<h2 id="amalda-qayerda-ishlatiladi">Amalda qayerda ishlatiladi</h2>
+<p><strong>Ma&#39;lumotlar tahlili: NumPy va pandas.</strong> 7-darsda tilga olingan pandas ham, sonlar bilan tez hisoblaydigan NumPy ham — paket: ular Python bilan birga kelmaydi. Ikkalasining rasmiy o&#39;rnatish sahifasida bugun o&#39;rgangan buyruq turibdi: <code>pip install numpy</code> va <code>pip install pandas</code>. (U yerda buyruq qisqa yozilgan; siz <code>python -m pip install numpy</code> deb yozing — sababi xatolar bo&#39;limida.) Ular odatda qisqa nom bilan ulanadi: <code>import numpy as np</code>, <code>import pandas as pd</code>. NumPy qo&#39;llanmasi buni «keng tarqalgan odat» deb ataydi: boshqalarning kodida <code>np.</code> va <code>pd.</code> ni ko&#39;rsangiz, nima ekanini endi bilasiz. Bu paketlar bilan «NumPy asoslari» va «Ma&#39;lumotlar tahlili asoslari» kurslarida ishlaymiz.</p>
+<p><strong>Sun&#39;iy intellekt: PyTorch.</strong> Neyron tarmoqlar quriladigan PyTorch kutubxonasi ham shu yo&#39;l bilan o&#39;rnatiladi. Rasmiy saytidagi buyruq: <code>pip3 install torch torchvision</code> — bitta buyruqda ikkita paket (<code>pip3</code> — <code>pip</code> ning yana bir nomi). Sun&#39;iy intellekt bilan ishlaydigan dasturlarning ko&#39;pi shunday boshlanadi: avval <code>pip install</code>, keyin <code>import</code>.</p>
+<p><strong><code>pip</code> ning o&#39;zi.</strong> <code>python -m pip list</code> chiqargan ro&#39;yxatga yana bir qarang: unda <code>pip</code> ham bor. Paketlarni o&#39;rnatadigan dasturning o&#39;zi ham — Python&#39;da yozilgan paket.</p>
+<h2 id="ko-39-p-uchraydigan-xatolar">Ko&#39;p uchraydigan xatolar</h2>
+<p><strong>1. Modul topilmadi.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_modul.py</code></p><pre><code class="language-python">import numpyy
+
+print(&quot;Dastur boshlandi&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_modul.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_modul.py&quot;, line 1, in &lt;module&gt;
+    import numpyy
+ModuleNotFoundError: No module named &#39;numpyy&#39;
+</samp></pre></div>
+<p><code>ModuleNotFoundError</code> — «modul topilmadi» xatosi: <code>No module named &#39;numpyy&#39;</code> — «<code>numpyy</code> degan modul yo&#39;q». Dastur birinchi qatordayoq to&#39;xtadi. Sabab odatda quyidagilardan biri:</p>
+<ul>
+<li><strong>Nom noto&#39;g&#39;ri yozilgan</strong>: bu yerda <code>numpy</code> o&#39;rniga <code>numpyy</code>. Standart kutubxonadagi modulning nomida adashsangiz, Python 3.15 to&#39;g&#39;risini o&#39;zi taklif qiladi: <code>import maths</code> uchun xabarning oxirida <code>Did you mean: &#39;math&#39;?</code> — «<code>math</code> demoqchimidingiz?» — degan savol chiqadi. 3.13 va undan eski versiyalarda bu savol chiqmaydi.</li>
+<li><strong>Paket o&#39;rnatilmagan.</strong> <code>numpy</code> ni to&#39;g&#39;ri yozsangiz ham, o&#39;rnatmagan bo&#39;lsangiz, shu xato chiqadi. Chorasi — <code>python -m pip install</code>, faqat to&#39;g&#39;ri nom bilan: xato xabaridagi noto&#39;g&#39;ri nomni <code>pip</code> ga ko&#39;chirib yozmang.</li>
+<li><strong>Paket boshqa Python&#39;ga o&#39;rnatilgan.</strong> Kompyuterda Python bir nechta bo&#39;lishi mumkin. Paketni qaysi buyruq bilan o&#39;rnatgan bo&#39;lsangiz, dasturni ham o&#39;sha buyruq bilan ishga tushiring: <code>python -m pip install ...</code> dan keyin — <code>python fayl.py</code>. Virtual muhit bilan ishlayotgan bo&#39;lsangiz, u yoqilganini tekshiring.</li>
+<li><strong>O&#39;z modulingiz boshqa papkada turibdi</strong> yoki nomiga <code>.py</code> qo&#39;shib yozilgan: <code>import hisob.py</code> ham <code>ModuleNotFoundError</code> beradi. To&#39;g&#39;risi — <code>import hisob</code>.</li>
+</ul>
+<p>Paketning PyPI&#39;dagi nomi bilan <code>import</code> da yoziladigan nomi har doim ham bir xil emas. Masalan, mashhur scikit-learn kutubxonasi <code>pip install scikit-learn</code> deb o&#39;rnatiladi, lekin <code>import sklearn</code> deb ulanadi. To&#39;g&#39;ri yozuvni paketning o&#39;z hujjatidan ko&#39;ring.</p>
+<p><strong>2. Faylga modulning nomi berilgan.</strong> Zar tashlaydigan dastur yozdingiz va faylni mavzusiga qarab <code>random.py</code> deb nomladingiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>random.py</code></p><pre><code class="language-python">import random
+
+print(random.randint(1, 6))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python random.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/random.py&quot;, line 1, in &lt;module&gt;
+    import random
+  File &quot;/home/ali/darslar/random.py&quot;, line 3, in &lt;module&gt;
+    print(random.randint(1, 6))
+          ^^^^^^^^^^^^^^
+AttributeError: module &#39;random&#39; has no attribute &#39;randint&#39; (consider renaming &#39;/home/ali/darslar/random.py&#39; since it has the same name as the standard library module named &#39;random&#39; and prevents importing that standard library module)
+</samp></pre><p class="v3-ex-k">Ishga tushirish: <code>python tasodif.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/tasodif.py&quot;, line 1, in &lt;module&gt;
+    import random
+  File &quot;/home/ali/darslar/random.py&quot;, line 3, in &lt;module&gt;
+    print(random.randint(1, 6))
+          ^^^^^^^^^^^^^^
+AttributeError: module &#39;random&#39; has no attribute &#39;randint&#39; (consider renaming &#39;/home/ali/darslar/random.py&#39; since it has the same name as the standard library module named &#39;random&#39; and prevents importing that standard library module)
+</samp></pre></div>
+<p>Dastur to&#39;g&#39;ri yozilgan, lekin ishlamadi. Undan ham yomoni: boya ishlab turgan <code>tasodif.py</code> ham buzildi.</p>
+<p><code>AttributeError</code> — «bunday narsa yo&#39;q» xatosi: <code>module &#39;random&#39; has no attribute &#39;randint&#39;</code> — «<code>random</code> modulida <code>randint</code> degan narsa yo&#39;q». Qanday qilib? Yuqorida aytdik: Python modulni avvalo ishga tushirilgan dastur turgan papkadan qidiradi. U yerda esa <code>random.py</code> turibdi — sizning faylingiz! Python standart kutubxonadagi <code>random</code> o&#39;rniga shu faylni uladi, unda esa <code>randint</code> yo&#39;q. Birinchi xabardagi ikkala <code>File</code> qatori ham bitta faylni ko&#39;rsatyapti: <code>random.py</code> o&#39;zini o&#39;zi uladi. <code>tasodif.py</code> ham <code>import random</code> qatorida o&#39;sha faylni topdi.</p>
+<p>Python 3.13 dan boshlab sababni qavs ichida o&#39;zi aytadi: <code>consider renaming &#39;/home/ali/darslar/random.py&#39; since it has the same name as the standard library module named &#39;random&#39;</code> — «faylning nomini o&#39;zgartiring: u standart kutubxonadagi <code>random</code> moduli bilan bir xil». (3.12 va undan eski versiyalarda xabar boshqacha: <code>partially initialized module &#39;random&#39; has no attribute &#39;randint&#39; (most likely due to a circular import)</code>. Sababi o&#39;sha.)</p>
+<p><strong>Faylni hoziroq boshqa nomga o&#39;tkazing</strong> — masalan, <code>zar_tashlash.py</code> — yoki o&#39;chirib tashlang. U <code>darslar</code> papkasida turar ekan, <code>import random</code> deb yozilgan har bir dasturingiz shu xato bilan to&#39;xtayveradi — bu darsning vazifalari ham.</p>
+<p>Qoida: <strong>o&#39;z fayllaringizga Python modullarining va o&#39;rnatgan paketlaringizning nomini bermang.</strong> <code>random.py</code>, <code>math.py</code>, <code>statistics.py</code>, <code>pyfiglet.py</code> — bunday nomlar yaramaydi.</p>
+<p><strong>3. <code>import math</code> dan keyin <code>sqrt(16)</code> deb yozilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_sqrt.py</code></p><pre><code class="language-python">import math
+
+print(sqrt(16))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_sqrt.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_sqrt.py&quot;, line 3, in &lt;module&gt;
+    print(sqrt(16))
+          ^^^^
+NameError: name &#39;sqrt&#39; is not defined
+</samp></pre></div>
+<p><code>NameError</code> — 2-darsdan tanish nom xatosi: <code>name &#39;sqrt&#39; is not defined</code> — «<code>sqrt</code> degan nom aniqlanmagan». <code>import math</code> dasturga faqat bitta nom beradi: <code>math</code>. Funksiya uning ichida: <code>math.sqrt(16)</code> deb yozing. Yoki funksiyaning o&#39;zini oling: <code>from math import sqrt</code>.</p>
+<p>Buning teskarisi ham uchraydi: <code>from math import sqrt</code> dan keyin <code>math.sqrt(16)</code> deb yozish. Unda xabar shunday: <code>NameError: name &#39;math&#39; is not defined. Did you forget to import &#39;math&#39;?</code> — «<code>math</code> degan nom aniqlanmagan. <code>math</code> ni ulashni unutdingizmi?». <code>import</code> qatori umuman yozilmaganda ham Python shu savolni beradi. (Savol Python 3.12 dan boshlab chiqadi; undan eski versiyalarda xabar <code>is not defined</code> bilan tugaydi.)</p>
+<p><strong>4. <code>pip</code> buyrug&#39;i topilmadi.</strong> Internetdagi qo&#39;llanmalarda o&#39;rnatish buyrug&#39;i ko&#39;pincha qisqa yoziladi: <code>pip install pyfiglet</code>. Ba&#39;zi kompyuterlarda u ishlaydi, ba&#39;zilarida esa terminal <code>pip</code> degan buyruqni tanimaydi: Windows&#39;da xabarda <code>is not recognized</code> («tanilmadi») degan so&#39;zlar bo&#39;ladi, Linux va macOS&#39;da — <code>not found</code> («topilmadi»).</p>
+<p>Ko&#39;pincha Python ham, <code>pip</code> ham joyida bo&#39;ladi — terminal <code>pip</code> degan qisqa buyruqni topa olmayapti, xolos. Buyruqni to&#39;liq yozing: <code>python -m pip install pyfiglet</code>. Bu yozuvning yana bir afzalligi bor: kompyuterda bir nechta Python bo&#39;lsa, qisqa <code>pip</code> ularning qaysi biriga o&#39;rnatishini bilmaysiz; <code>python -m pip</code> esa aniq — dasturlaringizni ishga tushiradigan o&#39;sha <code>python</code> ga o&#39;rnatadi.</p>
+<p>To&#39;liq buyruq ham <code>No module named pip</code> deb javob bersa, <code>pip</code> haqiqatan ham o&#39;rnatilmagan: bu holni «Tizim rad etsa» bo&#39;limida ko&#39;rdik. Chorasi — virtual muhit: uning ichida <code>pip</code> bo&#39;ladi.</p>
+<p>Yana bir narsa: bu — terminal buyrug&#39;i. Uni <code>.py</code> fayl ichiga yoki Python&#39;ning <code>&gt;&gt;&gt;</code> oynasiga yozsangiz, <code>SyntaxError: invalid syntax</code> chiqadi. Python 3.15 ning <code>&gt;&gt;&gt;</code> oynasi sababini ham aytadi: <code>pip</code> ni faqat shu oynadan tashqarida ishlatish mumkin (<code>can only be used outside of the Python REPL</code>). <code>exit()</code> deb yozib terminalga qayting va buyruqni o&#39;sha yerda yozing.</p>
+<p><strong>5. Modul ulanganda «o&#39;z-o&#39;zidan» ishlab ketadi.</strong> Modulga funksiya yozdingiz va uni sinash uchun pastiga bitta chaqiruv qo&#39;shdingiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>tabriklar.py</code></p><pre><code class="language-python">def tabrik(ism):
+    return f&quot;Tabriklaymiz, {ism}!&quot;
+
+print(tabrik(&quot;Ali&quot;))
+</code></pre></div>
+<p>Keyin modulni boshqa faylda uladingiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_tabrik.py</code></p><pre><code class="language-python">import tabriklar
+
+print(tabriklar.tabrik(&quot;Malika&quot;))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_tabrik.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Tabriklaymiz, Ali!
+Tabriklaymiz, Malika!
+</samp></pre></div>
+<p>Xato xabari yo&#39;q, lekin ekranda ortiqcha qator bor: Alini hech kim tabriklamoqchi emas edi. Gap shundaki, <code>import</code> modul faylini boshidan oxirigacha <strong>bajaradi</strong>. <code>def</code> qatorlari funksiyalarni yaratadi — bizga kerak bo&#39;lgani shu. Lekin faylda chekinishsiz yozilgan boshqa buyruqlar bo&#39;lsa, ular ham ishlaydi: <code>tabriklar.py</code> ning oxirgi qatori ham.</p>
+<p>Modul faylida faqat <code>def</code> lar (va kerakli qiymatlar) qolsin. Sinov uchun yozilgan chaqiruvlarni modulni ulaydigan faylga ko&#39;chiring — bu yerda <code>xato_tabrik.py</code> ga.</p>
+<h2 id="yangi-so-39-zlar">Yangi so&#39;zlar</h2>
+<ul>
+<li><strong>Modul</strong> (module) — boshqa fayl ulab ishlata oladigan fayl: ichida funksiyalar va qiymatlar bor. Har bir <code>.py</code> fayl — modul.</li>
+<li><strong>Ulash</strong> (import) — modulni dasturda ishlatsa bo&#39;ladigan qilish: <code>import math</code>.</li>
+<li><strong>Kutubxona</strong> (library) — boshqalar ishlatishi uchun yozilgan tayyor kod: bitta yoki bir nechta modul.</li>
+<li><strong>Standart kutubxona</strong> (standard library) — Python bilan birga o&#39;rnatiladigan modullar: <code>math</code>, <code>random</code> va boshqalar.</li>
+<li><strong>Paket</strong> (package) — <code>pip</code> o&#39;rnatadigan kutubxona: <code>pyfiglet</code>, <code>numpy</code>. Paketlar PyPI omborida (pypi.org) turadi.</li>
+<li><strong>O&#39;rnatish</strong> (install) — dasturni yoki paketni kompyuterga joylash: <code>python -m pip install pyfiglet</code>.</li>
+<li><strong>Virtual muhit</strong> (virtual environment) — papka ichidagi alohida Python nusxasi va uning o&#39;z paketlari.</li>
+</ul>
+<h2 id="xulosa">Xulosa</h2>
+<ul>
+<li><code>import math</code> modulni ulaydi; uning ichidagilar nuqta orqali olinadi: <code>math.sqrt(16)</code>, <code>math.pi</code>. <code>from math import sqrt</code> nomning o&#39;zini oladi, <code>import math as m</code> modulga qisqa nom beradi.</li>
+<li><code>random</code> — tasodif moduli: <code>random.randint(1, 6)</code> da ikkala chegara ham kiradi, <code>random.choice()</code> ro&#39;yxatdan bitta elementni tanlaydi.</li>
+<li>Har bir <code>.py</code> fayl — modul. O&#39;z funksiyalaringizni <code>hisob.py</code> ga yozing va shu papkadagi boshqa faylda <code>import hisob</code> deb ulang. Fayllaringizga Python modullarining nomini bermang.</li>
+<li>Standart kutubxona Python bilan birga keladi. Qolgan paketlar PyPI&#39;da turadi va <code>python -m pip install nom</code> buyrug&#39;i bilan o&#39;rnatiladi; tizim rad etsa — virtual muhit. Paket nomini harfma-harf tekshiring.</li>
+<li>n! ni 1-darsda qo&#39;lda, 5-darsda sikl bilan, 9-darsda o&#39;z funksiyamiz bilan hisobladik. Endi u tayyor: <code>math.factorial(6)</code> — o&#39;sha 720.</li>
+</ul>
+<h2 id="vazifalar">Vazifalar</h2>
+<p>Avval o&#39;zingiz yechib ko&#39;ring. Qiynalsangiz, maslahatni oching. Yechimni esa eng oxirida, o&#39;z javobingiz bilan solishtirish uchun oching.</p>
+<h3 id="1-vazifa-ikkita-zar">1-vazifa. Ikkita zar</h3>
+<p>Nardda va boshqa ko&#39;p stol o&#39;yinlarida ikkita zar tashlanadi. Dastur ikkita zar «tashlasin»: har birida 1 dan 6 gacha bo&#39;lgan tasodifiy son chiqsin. Ekranga ikkala son va ularning yig&#39;indisi chiqsin:</p>
+<pre><code class="language-text">Zarlar: 1 va 3
+Yig&#39;indi: 4
+</code></pre>
+<p>Sizda sonlar boshqacha bo&#39;ladi va har safar o&#39;zgaradi. Zarlar bir xil tushganda dastur uchinchi qatorni ham chiqarsin: <code>Ikkalasi bir xil!</code></p>
+<details>
+<summary>Maslahat</summary><p>Har bir zar — alohida <code>random.randint(1, 6)</code> chaqiruvi; natijalarini ikkita o&#39;zgaruvchiga yozib oling. Zarlar bir xil tushganini 4-darsdagi <code>==</code> bilan tekshiring.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>zarlar.py</code></p><pre><code class="language-python">import random
+
+zar1 = random.randint(1, 6)
+zar2 = random.randint(1, 6)
+print(f&quot;Zarlar: {zar1} va {zar2}&quot;)
+print(f&quot;Yig&#39;indi: {zar1 + zar2}&quot;)
+if zar1 == zar2:
+    print(&quot;Ikkalasi bir xil!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python zarlar.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(sizda boshqacha chiqadi)</span>:</p><pre class="v3-ex-out"><samp>Zarlar: 1 va 3
+Yig&#39;indi: 4
+</samp></pre><p class="v3-ex-k">Ishga tushirish: <code>python zarlar.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(sizda boshqacha chiqadi)</span>:</p><pre class="v3-ex-out"><samp>Zarlar: 4 va 4
+Yig&#39;indi: 8
+Ikkalasi bir xil!
+</samp></pre><p class="v3-ex-k">Ishga tushirish: <code>python zarlar.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(sizda boshqacha chiqadi)</span>:</p><pre class="v3-ex-out"><samp>Zarlar: 6 va 1
+Yig&#39;indi: 7
+</samp></pre></div>
+<p>Dasturni uch marta ishga tushirdik: ikkinchi safar zarlar bir xil tushdi va uchinchi qator ham chiqdi. Sizda uchala natija ham boshqacha bo&#39;ladi.</p>
+<p><strong>Nega ishlaydi.</strong> <code>random.randint(1, 6)</code> har chaqirilganda yangi tasodifiy son qaytaradi, shuning uchun ikki zar — ikki alohida chaqiruv. Sonlarni <code>zar1</code> va <code>zar2</code> ga yozib oldik: ular uch joyda kerak — ekranga chiqarishda, yig&#39;indida va taqqoslashda. Yig&#39;indi f-satrning jingalak qavsi ichida hisoblanadi (3-dars). <code>zar1 == zar2</code> rost bo&#39;lgandagina <code>if</code> ning bloki ishlaydi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Modulga qisqa nom bersa ham bo&#39;ladi: <code>import random as r</code>, keyin <code>r.randint(1, 6)</code>. Yoki funksiyaning o&#39;zini oling: <code>from random import randint</code>, keyin <code>randint(1, 6)</code>.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> Zarni bir marta tashlab, ikkinchisiga o&#39;sha sonni berish: <code>zar2 = zar1</code>. Unda zarlar har doim bir xil tushadi. Yana bir xato — yig&#39;indining o&#39;zini tasodifiy tanlash: <code>random.randint(2, 12)</code>. Bunda 2 ham 7 kabi tez-tez chiqadi. Haqiqiy zarlarda esa 7 eng ko&#39;p chiqadi: uni olti xil yo&#39;l bilan yig&#39;ish mumkin (1 va 6, 2 va 5, ...), 2 ni esa faqat bitta yo&#39;l bilan (1 va 1). <code>randint(1, 7)</code> deb yozish ham xato: <code>range()</code> dan farqli ravishda bu yerda ikkinchi son ham kiradi va zarda 7 chiqib qoladi.</p>
+</details><h3 id="2-vazifa-sonni-top-son-har-safar-boshqa">2-vazifa. «Sonni top»: son har safar boshqa</h3>
+<p>6-darsdagi <code>son_top.py</code> o&#39;yinida o&#39;ylangan son kodning o&#39;ziga yozilgan edi: <code>sir = 37</code>. O&#39;yinni bir marta o&#39;ynagan odam javobni bilib oladi. Dasturni shunday o&#39;zgartiringki, 1 dan 100 gacha bo&#39;lgan sonni har safar Python o&#39;zi tasodifiy tanlasin. Yangi dasturni <code>son_top_tasodif.py</code> nomi bilan saqlang. O&#39;yin, masalan, shunday kechadi:</p>
+<pre><code class="language-text">Son: 50
+Yo&#39;q, kichikroq.
+Son: 25
+Yo&#39;q, kattaroq.
+Son: 37
+Yo&#39;q, kichikroq.
+Son: 31
+Yo&#39;q, kattaroq.
+Son: 34
+Topdingiz!
+</code></pre>
+<p>Sizda o&#39;yin boshqacha kechadi: o&#39;ylangan son har safar yangi.</p>
+<details>
+<summary>Maslahat</summary><p><code>son_top.py</code> ning faqat birinchi qatori o&#39;zgaradi: <code>37</code> o&#39;rniga <code>random.randint(1, 100)</code> chaqiruvi yoziladi. Faylning eng boshiga <code>import random</code> qatorini qo&#39;shishni unutmang.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>son_top_tasodif.py</code></p><pre><code class="language-python">import random
+
+sir = random.randint(1, 100)
+while True:
+    javob = int(input(&quot;Son: &quot;))
+    if javob &lt; sir:
+        print(&quot;Yo&#39;q, kattaroq.&quot;)
+    elif javob &gt; sir:
+        print(&quot;Yo&#39;q, kichikroq.&quot;)
+    else:
+        print(&quot;Topdingiz!&quot;)
+        break
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python son_top_tasodif.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Son: <kbd>50</kbd>
+Yo&#39;q, kichikroq.
+Son: <kbd>25</kbd>
+Yo&#39;q, kattaroq.
+Son: <kbd>37</kbd>
+Yo&#39;q, kichikroq.
+Son: <kbd>31</kbd>
+Yo&#39;q, kattaroq.
+Son: <kbd>34</kbd>
+Topdingiz!
+</samp></pre></div>
+<p>Bu — bitta haqiqiy o&#39;yinning yozuvi: o&#39;sha safar Python 34 ni o&#39;ylagan edi. Sizda son boshqa bo&#39;ladi, demak o&#39;yin ham boshqacha kechadi.</p>
+<p>Dasturingizni tekshirmoqchi bo&#39;lsangiz, <code>sir = ...</code> qatoridan keyin vaqtincha <code>print(sir)</code> deb yozing: o&#39;ylangan son ekranda turadi. Undan kichik songa «kattaroq», katta songa «kichikroq», o&#39;ziga esa «Topdingiz!» chiqishi kerak. Dasturni ikki-uch marta ishga tushiring: son har safar boshqa bo&#39;lsin. Keyin bu qatorni o&#39;chirib tashlang.</p>
+<p><strong>Nega ishlaydi.</strong> 6-darsdagi dasturning to&#39;qqiz qatori o&#39;zgarmadi; o&#39;zgargani — faqat boshi. <code>import random</code> modulni ulaydi, <code>random.randint(1, 100)</code> esa 1 dan 100 gacha bo&#39;lgan tasodifiy sonni qaytaradi — 100 ning o&#39;zi ham chiqishi mumkin. Bu qator sikldan oldin turibdi: son bir marta tanlanadi va o&#39;yin oxirigacha o&#39;zgarmaydi. Endi javobni dastur muallifi ham bilmaydi: 6-darsdagi javob — 37 — bu o&#39;yinda «kichikroq» bo&#39;lib chiqdi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> <code>from random import randint</code> deb ulab, <code>sir = randint(1, 100)</code> deb yozsa ham bo&#39;ladi. 6-darsning 3-vazifasidagi <code>besh_urinish.py</code> ham xuddi shu ikki qator bilan tasodifiy songa o&#39;tadi.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>sir = random.randint(1, 100)</code> qatorini siklning ichiga yozish. Unda har bir urinishdan oldin yangi son o&#39;ylanadi: «kattaroq» va «kichikroq» degan maslahatlar bir-biriga zid bo&#39;lib qoladi va o&#39;yinni faqat tasodifan yutish mumkin. Yana bir xato — faylni <code>random.py</code> deb nomlash: nima bo&#39;lishini xatolar bo&#39;limida ko&#39;rdik.</p>
+</details><h3 id="3-vazifa-shakllar-moduli">3-vazifa. Shakllar moduli</h3>
+<p><code>shakllar.py</code> degan modul yozing. Unda ikkita funksiya bo&#39;lsin. <code>doira_yuzi(radius)</code> doiraning yuzini qaytarsin: buning uchun π soni radiusning kvadratiga ko&#39;paytiriladi. <code>tortburchak_yuzi(eni, boyi)</code> esa to&#39;g&#39;ri to&#39;rtburchakning yuzini qaytarsin: eni bo&#39;yiga ko&#39;paytiriladi. Keyin shu papkada <code>shakl_hisobi.py</code> degan ikkinchi fayl oching, modulni ulang va ikki narsani hisoblang: radiusi 3 metrli dumaloq gulzorning yuzini (nuqtadan keyin ikki xona bilan) va 4 × 5 metrli xonaning yuzini. Ikkalasi ham kvadrat metrda:</p>
+<pre><code class="language-text">Gulzor: 28.27
+Xona: 20
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>π ni qo&#39;lda yozmang: <code>math.pi</code> bor. <code>math</code> ni <code>shakllar.py</code> ning o&#39;zida ulang — hisob o&#39;sha faylda bajariladi. Kvadratga 2-darsdagi <code>**</code> amali ko&#39;taradi. Ikkinchi faylda modulning nomi uzunlik qilsa, unga <code>as</code> bilan qisqa nom bering.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><p>Modul:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>shakllar.py</code></p><pre><code class="language-python">import math
+
+def doira_yuzi(radius):
+    return math.pi * radius ** 2
+
+def tortburchak_yuzi(eni, boyi):
+    return eni * boyi
+</code></pre></div>
+<p>Uni ulaydigan dastur:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>shakl_hisobi.py</code></p><pre><code class="language-python">import shakllar as sh
+
+gulzor = sh.doira_yuzi(3)
+xona = sh.tortburchak_yuzi(4, 5)
+print(f&quot;Gulzor: {gulzor:.2f}&quot;)
+print(f&quot;Xona: {xona}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python shakl_hisobi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Gulzor: 28.27
+Xona: 20
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> <code>shakllar.py</code> da faqat ikkita <code>def</code> bor: u hech narsa chiqarmaydi, funksiyalarni saqlaydi, xolos. Modul boshqa modulni ulay oladi: <code>shakllar.py</code> ning o&#39;zi <code>math</code> ni ulab, undan <code>math.pi</code> ni oladi. <code>radius ** 2</code> — radiusning kvadrati; <code>**</code> ko&#39;paytirishdan oldin bajariladi (2-dars). <code>shakl_hisobi.py</code> modulni <code>sh</code> degan qisqa nom bilan ulaydi va funksiyalarni shu nom orqali chaqiradi. <code>:.2f</code> — 3-darsdagi kabi, nuqtadan keyin ikki xona.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Funksiyalarning o&#39;zini olish: <code>from shakllar import doira_yuzi</code>, keyin <code>doira_yuzi(3)</code>. Yoki <code>as</code> siz: <code>import shakllar</code>, keyin <code>shakllar.doira_yuzi(3)</code>.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>import math</code> ni <code>shakllar.py</code> ga emas, <code>shakl_hisobi.py</code> ga yozish. Unda dastur <code>doira_yuzi()</code> ning ichida <code>NameError: name &#39;math&#39; is not defined</code> xatosi bilan to&#39;xtaydi: har bir fayl o&#39;ziga kerakli modulni o&#39;zi ulaydi, boshqa faylning <code>import</code> qatori unga o&#39;tmaydi. Yana bir xato — π ni qo&#39;lda <code>3.14</code> deb yozish: javob <code>28.26</code> chiqadi, oxirgi raqami noto&#39;g&#39;ri. Fayllar ikki xil papkada tursa yoki <code>import shakllar.py</code> deb yozilsa, <code>ModuleNotFoundError</code> chiqadi.</p>
+</details><h2 id="qo-39-shimcha-manbalar">Qo&#39;shimcha manbalar</h2>
+<ul>
+<li><a href="/lessons/python/files/">10-dars: Fayllar bilan ishlash</a> (UZ) — papka va yo&#39;l: modul ham papkadan qidiriladi. O&#39;z modulimizga ko&#39;chgan <code>qaytim()</code> funksiyasi — <a href="/lessons/python/functions/">9-dars: Funksiyalar</a> da (UZ), <code>son_top.py</code> — <a href="/lessons/python/while-loop/">6-dars: Sikl: while</a> da (UZ).</li>
+<li><a href="https://docs.python.org/3/tutorial/modules.html#tut-modules" target="_blank" rel="noopener">The Python Tutorial: «Modules»</a> (EN; <a href="https://docs.python.org/ru/3/tutorial/modules.html#tut-modules" target="_blank" rel="noopener">ruscha tarjimasi</a> — RU) — Python mualliflarining o&#39;z qo&#39;llanmasi: modul nima, <code>import</code>, <code>from</code> va <code>as</code>, Python modulni qayerdan qidirishi, <code>__pycache__</code> papkasi. U yerda misollar faylga emas, <code>&gt;&gt;&gt;</code> dan keyin yozilgan: bu — «Boshlashdan oldin»da aytilgan, fayl nomisiz <code>python</code> buyrug&#39;i ochadigan oyna. <code>math</code>, <code>random</code> va <code>statistics</code> — <a href="https://docs.python.org/3/tutorial/stdlib.html#tut-mathematics" target="_blank" rel="noopener">«Mathematics»</a> bo&#39;limida (EN; <a href="https://docs.python.org/ru/3/tutorial/stdlib.html#tut-mathematics" target="_blank" rel="noopener">ruscha tarjimasi</a> — RU); <code>pip</code> va virtual muhit — <a href="https://docs.python.org/3/tutorial/venv.html#tut-venv" target="_blank" rel="noopener">«Virtual Environments and Packages»</a> bobida (EN; <a href="https://docs.python.org/ru/3/tutorial/venv.html#tut-venv" target="_blank" rel="noopener">ruscha tarjimasi</a> — RU).</li>
+<li>Darsda aytilganlarning manbalari (hammasi EN): <a href="https://docs.python.org/3/library/math.html" target="_blank" rel="noopener"><code>math</code></a> va <a href="https://docs.python.org/3/library/random.html" target="_blank" rel="noopener"><code>random</code></a> modullarining hujjatlari — hamma funksiyalar ro&#39;yxati; <code>random</code> sahifasida <code>secrets</code> haqidagi ogohlantirish ham bor. <a href="https://docs.python.org/3/installing/index.html" target="_blank" rel="noopener">«Installing Python Modules»</a> — <code>python -m pip</code> haqida. <a href="https://pypi.org/" target="_blank" rel="noopener">pypi.org</a> — paketlar ombori; darsdagi paketning sahifasi — <a href="https://pypi.org/project/pyfiglet/" target="_blank" rel="noopener">pyfiglet</a>. <code>externally-managed-environment</code> xabari nima uchun kiritilgani — <a href="https://peps.python.org/pep-0668/" target="_blank" rel="noopener">PEP 668</a> da. O&#39;xshash nomli zararli paketlar haqida shikoyat qilish tartibi — <a href="https://pypi.org/security/" target="_blank" rel="noopener">PyPI: «Security»</a> sahifasida; PyPI zararli paketlarni qanday to&#39;xtatishi va olib tashlashi — <a href="https://blog.pypi.org/posts/2024-12-30-quarantine/" target="_blank" rel="noopener">PyPI blogidagi «Project Quarantine»</a> maqolasida. O&#39;rnatish buyruqlari: <a href="https://numpy.org/install/" target="_blank" rel="noopener">NumPy</a>, <a href="https://pandas.pydata.org/docs/getting_started/install.html" target="_blank" rel="noopener">pandas</a>, <a href="https://pytorch.org/get-started/locally/" target="_blank" rel="noopener">PyTorch</a>, <a href="https://scikit-learn.org/stable/install.html" target="_blank" rel="noopener">scikit-learn</a>; <code>import numpy as np</code> odati — <a href="https://numpy.org/doc/stable/user/absolute_beginners.html" target="_blank" rel="noopener">NumPy qo&#39;llanmasida</a>.</li>
+<li><a href="https://python.sariq.dev/function/23-modules" target="_blank" rel="noopener">python.sariq.dev: «Modullar»</a> (UZ) — shu mavzu boshqa muallif bayonida, video bilan: Anvar Narzullaevning «Dasturlash asoslari» ochiq kursidan. O&#39;z moduli, <code>as</code> va <code>from</code>, <code>math</code> va <code>random</code> — boshqa misollarda; u yerda modulni ulash «chaqirib olish» deyilgan.</li>
+</ul>
+<p>Havolalar 2026-12-22 da tekshirilgan.</p>
+<p><strong>Keyingi dars:</strong> Kichik loyiha: matndagi so&#39;zlarni sanaymiz — kursda o&#39;rganganlarimizni bitta dasturga yig&#39;amiz: matnni fayldan o&#39;qiymiz, so&#39;zlarga ajratamiz, sanaymiz va eng ko&#39;p uchragan o&#39;nta so&#39;zni topamiz.</p>
+</div><p class="v3-muted v3-checked">Bu sahifadagi kod Python 3.15 bilan tekshirilgan: natijalar shu versiyadan olingan. Boshqa versiyada xato xabarlari biroz boshqacha yozilishi mumkin.</p>
+    <nav class="v3-pn" aria-label="Kursdagi darslar">
+      <a class="v3-pn-prev" href="/lessons/python/files/" rel="prev"><small>← Oldingi</small><b>Fayllar bilan ishlash</b></a>
+      <a class="v3-pn-next" href="/lessons/python/word-count-project/" rel="next"><small>Keyingi →</small><b>Kichik loyiha: matndagi so&#39;zlarni sanaymiz</b></a>
+    </nav>
+  </div>
+  <aside class="v3-side" aria-labelledby="v3-syl-h">
+    <h2 class="label" id="v3-syl-h"><a href="/lessons/python/">Python asoslari</a> · 12 ta dars</h2>
+    <ol class="v3-syl">
+    <li><a class="v3-syl-row" href="/lessons/python/first-program/"><span class="v3-syl-n">1-dars</span><span class="v3-syl-t">Birinchi dastur</span><span class="v3-syl-d">1:04</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/variables-and-types/"><span class="v3-syl-n">2-dars</span><span class="v3-syl-t">O&#39;zgaruvchilar va ma&#39;lumot turlari</span><span class="v3-syl-d">1:10</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/strings/"><span class="v3-syl-n">3-dars</span><span class="v3-syl-t">Satrlar: matn bilan ishlash</span><span class="v3-syl-d">1:12</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/conditions/"><span class="v3-syl-n">4-dars</span><span class="v3-syl-t">Shartlar: if, elif, else</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/for-loop/"><span class="v3-syl-n">5-dars</span><span class="v3-syl-t">Sikl: for</span><span class="v3-syl-d">1:20</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/while-loop/"><span class="v3-syl-n">6-dars</span><span class="v3-syl-t">Sikl: while</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/lists/"><span class="v3-syl-n">7-dars</span><span class="v3-syl-t">Ro&#39;yxatlar</span><span class="v3-syl-d">1:13</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/dictionaries/"><span class="v3-syl-n">8-dars</span><span class="v3-syl-t">Lug&#39;atlar</span><span class="v3-syl-d">1:17</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/functions/"><span class="v3-syl-n">9-dars</span><span class="v3-syl-t">Funksiyalar</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/files/"><span class="v3-syl-n">10-dars</span><span class="v3-syl-t">Fayllar bilan ishlash</span><span class="v3-syl-d">1:08</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><span class="v3-syl-row" aria-current="page"><span class="v3-syl-n">11-dars</span><span class="v3-syl-t">Modullar va pip: tayyor kodni ulaymiz</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"></span></span></li><li><a class="v3-syl-row" href="/lessons/python/word-count-project/"><span class="v3-syl-n">12-dars</span><span class="v3-syl-t">Kichik loyiha: matndagi so&#39;zlarni sanaymiz</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+  </ol>
+  </aside>
+</div>
+<div class="v3-band"><section class="frame v3-band-in" aria-label="Yangi darslar va yangiliklarni kuzatib boring.">
+  <p>Yangi darslar va yangiliklarni kuzatib boring.</p>
+  <div class="v3-band-btns"><a class="btn btn-blue" href="https://t.me/nfactorialuz" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg> Telegram kanal</a></div>
+</section></div>
+</main>
+<footer class="frame v3-foot" data-tma-hide>
+  <div class="v3-foot-brand">
+    <span class="lockup"><svg class="nf-logo lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/><circle cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span>
+    <span class="v3-foot-tag">Ilm bilan o&#39;s!</span>
+    <ul class="v3-social" aria-label="Ijtimoiy tarmoqlar"><li><a href="https://t.me/nfactorialuz" target="_blank" rel="me noopener" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg></a></li></ul>
+  </div>
+  <nav class="v3-foot-col" aria-label="Kompaniya"><span class="label">Kompaniya</span><a href="/projects/">Loyihalar</a><a href="/about/">Biz haqimizda</a><a href="/contact/">Aloqa</a></nav>
+  <nav class="v3-foot-col" aria-label="Bilim"><span class="label">Bilim</span><a href="/lessons/">Darslar</a><a href="/blog/">Blog</a><a href="/podcast/">Podkast</a><a href="/news/">Yangiliklar</a></nav>
+  <div class="v3-foot-col" data-lang-switch><span class="label">Til</span><a href="/lessons/python/modules-and-pip/" hreflang="uz" lang="uz" data-lang="uz" aria-current="true">O&#39;zbekcha</a></div>
+  <div class="v3-foot-bottom mono"><span>© 2026 nFactorial</span><a href="#top">Tepaga qaytish ↑</a></div>
+</footer>
+</body>
+</html>

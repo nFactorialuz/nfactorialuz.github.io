@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fayllar bilan ishlash — Python asoslari — nFactorial</title>
+<meta name="description" content="Python&#39;da fayllar bilan ishlash: with open(), faylga yozish, fayldan o&#39;qish va qator qo&#39;shish, qatorma-qator o&#39;qish, fayldagi sonlar, UTF-8 kodlash — misollar, vazifalar va yechimlari bilan.">
+<link rel="canonical" href="https://nfactorial.uz/lessons/python/files/">
+<link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/python/files/">
+<link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/python/files/">
+<meta property="og:site_name" content="nFactorial">
+<meta property="og:title" content="Fayllar bilan ishlash — Python asoslari — nFactorial">
+<meta property="og:description" content="Python&#39;da fayllar bilan ishlash: with open(), faylga yozish, fayldan o&#39;qish va qator qo&#39;shish, qatorma-qator o&#39;qish, fayldagi sonlar, UTF-8 kodlash — misollar, vazifalar va yechimlari bilan.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://nfactorial.uz/lessons/python/files/">
+<meta property="og:image" content="https://nfactorial.uz/assets/content/courses/python/lessons/10-files/python-10-dars-fayllar-bilan-ishlash.jpg">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBF9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121311">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Blog" href="/rss/blog.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Yangiliklar" href="/rss/news.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Podkast" href="/rss/podcast.xml">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('nf_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark')}catch(e){}})()</script>
+<link rel="preload" href="/assets/figtree-latin-wght-normal-D_ZTVpCC.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/main-225cqIb2.css">
+<script type="module" src="/assets/main-DpGkkwwa.js"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Fayllar bilan ishlash","description":"Python'da fayllar bilan ishlash: with open(), faylga yozish, fayldan o'qish va qator qo'shish, qatorma-qator o'qish, fayldagi sonlar, UTF-8 kodlash — misollar, vazifalar va yechimlari bilan.","thumbnailUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/10-files/python-10-dars-fayllar-bilan-ishlash.jpg","contentUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/10-files/python-10-dars-fayllar-bilan-ishlash.mp4","encodingFormat":"video/mp4","uploadDate":"2026-12-23","duration":"PT1M8S","url":"https://nfactorial.uz/lessons/python/files/","publisher":{"@type":"Organization","name":"nFactorial","url":"https://nfactorial.uz","logo":{"@type":"ImageObject","url":"https://nfactorial.uz/favicon.svg"}},"isAccessibleForFree":true,"inLanguage":"uz"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bosh sahifa","item":"https://nfactorial.uz/"},{"@type":"ListItem","position":2,"name":"Darslar","item":"https://nfactorial.uz/lessons/"},{"@type":"ListItem","position":3,"name":"Boshlang'ich","item":"https://nfactorial.uz/lessons/beginner/"},{"@type":"ListItem","position":4,"name":"Python asoslari","item":"https://nfactorial.uz/lessons/python/"},{"@type":"ListItem","position":5,"name":"Fayllar bilan ishlash","item":"https://nfactorial.uz/lessons/python/files/"}]}</script>
+
+</head>
+<body class="v3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="v3glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="v3barg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AB0FF" stop-opacity=".95"/><stop offset="1" stop-color="#1976D2" stop-opacity=".35"/></linearGradient><linearGradient id="v3wave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BD65E"/><stop offset="1" stop-color="#2E9E4F"/></linearGradient></defs></svg>
+<a class="v3-skip" href="#content">Asosiy kontentga o&#39;tish</a>
+<div class="v3-top"><header class="frame v3-head">
+  <a class="v3-logo" href="/" aria-label="nFactorial — Bosh sahifa"><span class="lockup"><svg class="nf-logo nf-logo--anim lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><mask id="nf-m-head" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="60"><path class="nf-logo-mask" d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3V12L44.6 15.5V33.3" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#nf-m-head)"><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/></g><circle class="nf-logo-dot" cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span></a>
+  <nav id="site-nav" class="v3-nav hidden" aria-label="Menyu">
+    <a class="v3-nav-link" href="/projects/">Loyihalar</a><a class="v3-nav-link" href="/lessons/" aria-current="page">Darslar</a><a class="v3-nav-link" href="/blog/">Blog</a><a class="v3-nav-link" href="/podcast/">Podkast</a><a class="v3-nav-link" href="/about/">Biz haqimizda</a>
+    <div class="v3-nav-extra">
+      <a class="btn" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="v3-langs mono" data-lang-switch><a href="/lessons/python/files/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    </div>
+  </nav>
+  <div class="v3-tools">
+    <button type="button" class="v3-icon-btn" data-theme-toggle aria-label="Tungi/kunduzgi rejim"><span class="v3-ico-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg></span><span class="v3-ico-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span></button>
+    <div class="v3-langs v3-langs--head mono" data-lang-switch><a href="/lessons/python/files/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    <a class="btn v3-head-cta" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button type="button" class="v3-icon-btn v3-menu-btn" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menyu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header></div>
+<div id="lang-banner" class="v3-banner" hidden>
+  <span>Bu sahifa siz tanlagan tilda ham mavjud.</span>
+  <a href="#" data-banner-link class="u">O&#39;tish</a>
+  <button type="button" data-banner-dismiss class="v3-banner-x" aria-label="Yopish">✕</button>
+</div>
+<main id="content">
+<div class="v3-paper"><header class="frame v3-ph">
+  <div class="v3-ph-text">
+    <nav class="v3-crumbs" aria-label="Sahifa yo&#39;li"><ol><li><a href="/">Bosh sahifa</a></li><li><a href="/lessons/">Darslar</a></li><li><a href="/lessons/beginner/">Boshlang&#39;ich</a></li><li><a href="/lessons/python/">Python asoslari</a></li><li aria-current="page">Fayllar bilan ishlash</li></ol></nav>
+    <p class="label v3-ph-label"><span>10-dars · 1:08</span><span class="v3-lvl v3-lv1"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" class="v3-bars"><rect x="0.5" y="8" width="3" height="3.5" rx=".6" fill="currentColor" fill-opacity="1"/><rect x="4.5" y="4.5" width="3" height="7" rx=".6" fill="currentColor" fill-opacity="0.25"/><rect x="8.5" y="1" width="3" height="10.5" rx=".6" fill="currentColor" fill-opacity="0.25"/></svg>Boshlang&#39;ich</span></p>
+    <h1 class="v3-ph-h1">Fayllar bilan ishlash</h1>
+    
+    
+  </div>
+  
+</header></div>
+<div class="frame v3-article">
+  <div class="v3-main">
+    <figure class="v3-player">
+  <video controls preload="none" playsinline width="1920" height="1080" poster="/assets/content/courses/python/lessons/10-files/python-10-dars-fayllar-bilan-ishlash.jpg" aria-label="Fayllar bilan ishlash">
+    <source src="/assets/content/courses/python/lessons/10-files/python-10-dars-fayllar-bilan-ishlash.mp4" type="video/mp4">
+    <a href="/assets/content/courses/python/lessons/10-files/python-10-dars-fayllar-bilan-ishlash.mp4">Videoni ochish</a>
+  </video>
+</figure>
+    <div class="v3-prose"><p>O&#39;tgan darsda funksiyalar bilan tanishdik: kodning bir bo&#39;lagiga nom berib, uni qayta-qayta chaqirishni o&#39;rgandik. Lekin shu paytgacha yozgan dasturlarimizning hammasida bitta kamchilik bor: dastur tugashi bilan u bilgan hamma narsa — o&#39;zgaruvchilar, ro&#39;yxatlar, lug&#39;atlar — yo&#39;qoladi. Bu darsda ma&#39;lumotni faylga yozishni va fayldan o&#39;qishni o&#39;rganamiz. Dars oxirida dasturingiz kundalik yurita oladi: bugun yozganingizni ertaga ham, bir oydan keyin ham eslab turadi.</p>
+<p>Matn muharririda yozgan hikoyangiz, o&#39;yinda saqlab qo&#39;yilgan natija, telefondagi suratlar — kompyuter yoki telefonni o&#39;chirib yoqsangiz ham, bularning hammasi joyida turadi, chunki ular faylga yozilgan. Fayl bilan ishlashni bilgan dastur ham shunday «xotira»ga ega bo&#39;ladi: ma&#39;lumotni bir marta kiritasiz, dastur esa uni har safar fayldan o&#39;qib oladi.</p>
+<p>Odatdagidek, har bir misol — alohida fayl. Uni o&#39;zingiz yozib, ishga tushirib ko&#39;ring. Python&#39;ni o&#39;rnatish va faylni ishga tushirish tartibi kurs sahifasidagi <a href="/lessons/python/#boshlashdan-oldin">«Boshlashdan oldin»</a> bo&#39;limida yozilgan. Bu darsga kompyuter kerak: «Boshlashdan oldin»da telefon uchun tavsiya qilingan sahifa (Programiz) faylga yoza olmaydi.</p>
+<h2 id="o-39-zgaruvchi-unutiladi-fayl-qoladi">O&#39;zgaruvchi unutiladi, fayl qoladi</h2>
+<p>Avval muammoning o&#39;zini ko&#39;raylik. Bu dastur necha marta ishga tushirilganini sanamoqchi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>unutadi.py</code></p><pre><code class="language-python">soni = 0
+soni = soni + 1
+print(f&quot;Dastur {soni}-marta ishladi.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python unutadi.py</code></p><p class="v3-ex-note">Linux va macOS&#39;da: <code>python3 unutadi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Dastur 1-marta ishladi.
+</samp></pre><p class="v3-ex-k">Ishga tushirish: <code>python unutadi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Dastur 1-marta ishladi.
+</samp></pre></div>
+<p>Dasturni ikki marta ishga tushirdik, javob esa ikkalasida ham bir xil. 2-darsda aytganimizdek, o&#39;zgaruvchining qiymati kompyuter xotirasida saqlanadi — aniqrog&#39;i, uning tezkor xotirasida (RAM). Bu xotira vaqtinchalik: dastur tugashi bilan undagi hamma narsa o&#39;chadi. Dastur har safar noldan boshlanadi va avvalgi safar nima bo&#39;lganini eslamaydi.</p>
+<p><strong>Fayl</strong> (inglizcha <em>file</em>) — diskda, ya&#39;ni kompyuterning o&#39;chirilganda ham ma&#39;lumotni saqlab turadigan qismida, nom bilan saqlanadigan ma&#39;lumot. U dastur tugaganda ham, kompyuter o&#39;chirilganda ham joyida qoladi. <code>unutadi.py</code> ning o&#39;zi ham — fayl: uni bugun yozdingiz, ertaga ham o&#39;sha yerda turadi. Fayllar <strong>papka</strong>larda (inglizcha <em>folder</em>) saqlanadi: sizning dasturlaringiz, masalan, <code>darslar</code> papkasida.</p>
+<p>Bu darsda matn fayllari bilan ishlaymiz: ularning ichida faqat matn bor, nomi esa odatda <code>.txt</code> bilan tugaydi. Bunday faylni istalgan matn muharririda ochib o&#39;qish mumkin. Surat, musiqa va video fayllari boshqacha tuzilgan; ular bu kursga kirmaydi.</p>
+<p>Yuqoridagi dasturga esa dars o&#39;rtasida qaytamiz va uni haqiqatan ham sanaydigan qilamiz.</p>
+<h2 id="faylga-yozish-with-open">Faylga yozish: with open()</h2>
+<p>7-darsda xaridlar ro&#39;yxatini tuzgan edik: non, sut, olma. Dastur tugashi bilan u yo&#39;qolar edi. Endi uni faylga yozib qo&#39;yamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>yozish.py</code></p><pre><code class="language-python">with open(&quot;xaridlar.txt&quot;, &quot;w&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    f.write(&quot;non\n&quot;)
+    f.write(&quot;sut\n&quot;)
+    f.write(&quot;olma\n&quot;)
+print(&quot;Fayl yozildi.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python yozish.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Fayl yozildi.
+</samp></pre></div>
+<p>Ekranga bitta qator chiqdi, lekin asosiy ish boshqa joyda bo&#39;ldi: <code>darslar</code> papkangizda <code>xaridlar.txt</code> degan yangi fayl paydo bo&#39;ldi. Uni matn muharririda oching. Terminalda ham ko&#39;rish mumkin: Windows&#39;da <code>type xaridlar.txt</code>, Linux va macOS&#39;da <code>cat xaridlar.txt</code> buyrug&#39;i fayl ichidagini ekranga chiqaradi. Faylda shu uch qator turibdi:</p>
+<pre><code class="language-text">non
+sut
+olma
+</code></pre>
+<p>Endi dasturni bo&#39;laklab o&#39;qiymiz.</p>
+<p>Birinchi ikki qator — aslida bitta buyruq: <code>with open(&quot;xaridlar.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</code>. U bir qatorda telefon ekraniga sig&#39;maydi, shuning uchun ikki qatorga bo&#39;lib yozdik; o&#39;zingiz bir qatorga yozsangiz ham bo&#39;ladi. 7-darsda uzun ro&#39;yxatni ham shunday ikki qatorga yozgan edik: qavs yopilmaguncha Python buni bitta buyruq deb o&#39;qiydi. Shuning uchun qatorni faqat qavs ichida, verguldan keyin bo&#39;lish mumkin. Ikkinchi qator boshidagi bo&#39;sh joylar blok yasamaydi: ular faqat ko&#39;rinish uchun. Biz sakkizta qo&#39;ydik — blokning to&#39;rtta bo&#39;sh joyli qatorlari bilan adashtirilmasin deb. Blok ikki nuqtadan keyin, uchinchi qatordan boshlanadi.</p>
+<p><code>open()</code> — faylni ochadigan funksiya (<em>open</em> — «ochish»). Chaqiruvda unga uchta argument berdik:</p>
+<ul>
+<li><code>&quot;xaridlar.txt&quot;</code> — faylning nomi.</li>
+<li><code>&quot;w&quot;</code> — <strong>rejim</strong> (inglizcha <em>mode</em>): fayl nima uchun ochilayotgani. <code>&quot;w&quot;</code> (inglizcha <em>write</em> — «yozish») — «yozish uchun». Bunday fayl hali yo&#39;q bo&#39;lsa, Python uni yaratadi.</li>
+<li><code>encoding=&quot;utf-8&quot;</code> — <strong>kodlash</strong> (inglizcha <em>encoding</em>): simvollar faylda qanday ko&#39;rinishda saqlanishi. 9-darsda ko&#39;rganimizdek, argumentni parametrning nomi bilan ham berish mumkin: bu yerda <code>encoding</code> — parametrning nomi, <code>&quot;utf-8&quot;</code> — unga berilgan qiymat. Bu haqda dars oxirida alohida gaplashamiz; hozircha uni har doim shunday yozing.</li>
+</ul>
+<p>Qolgan qismlari:</p>
+<ul>
+<li><code>as f</code> — ochilgan faylga <code>f</code> degan nom beradi. Bu — oddiy o&#39;zgaruvchi nomi: uning f-satr oldidagi <code>f</code> harfiga aloqasi yo&#39;q, uni <code>fayl</code> deb atasa ham bo&#39;ladi.</li>
+<li><code>with</code> blok ochadi. Buyruq <code>if</code> va <code>for</code> dagi kabi ikki nuqta bilan tugaydi, blok ichidagi qatorlar esa to&#39;rtta bo&#39;sh joy bilan boshlanadi. Fayl shu blok ichida ochiq turadi; blok tugashi bilan Python uni o&#39;zi yopadi.</li>
+<li><code>f.write(&quot;non\n&quot;)</code> — <code>.write()</code> metodi satrni faylga yozadi. <code>\n</code> — 3-darsdan tanish yangi qatorga o&#39;tish. <code>print()</code> dan farqli ravishda <code>.write()</code> satr oxiriga o&#39;zidan hech narsa qo&#39;shmaydi, shuning uchun har bir <code>\n</code> ni o&#39;zimiz yozamiz.</li>
+<li>Oxirgi <code>print()</code> chekinishsiz yozilgan: u blokdan tashqarida, ya&#39;ni fayl yopilgandan keyin ishlaydi.</li>
+</ul>
+<p>Faylni yopish nega muhim? Python yozilayotgan narsani diskka darhol tushirmasligi, biroz yig&#39;ib turishi mumkin; fayl yopilganda hammasi oxirigacha yozib qo&#39;yiladi. <code>with</code> bilan buni o&#39;ylab o&#39;tirmaysiz. Eski kodlarda <code>f = open(...)</code>, oxirida esa <code>f.close()</code> degan yozuvni uchratishingiz mumkin. U ham ishlaydi, lekin <code>close()</code> ni unutish oson. Shuning uchun faylni <code>with</code> bilan ochish — yaxshi odat.</p>
+<h2 id="fayldan-o-39-qish-read">Fayldan o&#39;qish: read()</h2>
+<p>Yozilgan faylni endi dasturning o&#39;zi o&#39;qisin:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>oqish.py</code></p><pre><code class="language-python">with open(&quot;xaridlar.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    matn = f.read()
+print(matn)
+print(len(matn))
+print(matn.split())
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python oqish.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>non
+sut
+olma
+
+13
+[&#39;non&#39;, &#39;sut&#39;, &#39;olma&#39;]
+</samp></pre></div>
+<ul>
+<li>Bu safar <code>open()</code> ga rejimni bermadik. Rejimning standart qiymati bor — <code>&quot;r&quot;</code> (<em>read</em> — «o&#39;qish»): argument berilmasa, fayl o&#39;qish uchun ochiladi. Uni o&#39;zingiz yozsangiz ham bo&#39;ladi: <code>open(&quot;xaridlar.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;)</code>.</li>
+<li><code>f.read()</code> faylni boshidan oxirigacha o&#39;qiydi va bitta satr qilib qaytaradi. Uni <code>matn</code> o&#39;zgaruvchisiga yozib oldik.</li>
+<li><code>print()</code> lar blokdan tashqarida. Fayl yopildi, lekin o&#39;qib olingan matn <code>matn</code> da qoldi. Odatiy tartib shunday: blok ichida fayldan o&#39;qiymiz yoki unga yozamiz, qolgan ishni blokdan keyin qilamiz.</li>
+<li><code>len(matn)</code> — 13. Harflar 10 ta, yana uchta <code>\n</code> bor: yangi qatorga o&#39;tish ham — simvol.</li>
+<li><code>olma</code> dan keyin bo&#39;sh qator chiqdi, chunki fayl <code>\n</code> bilan tugaydi, <code>print()</code> esa o&#39;zi ham yangi qatorga o&#39;tadi.</li>
+<li><code>matn</code> — oddiy satr, demak 3-darsdagi hamma narsa u bilan ishlaydi. <code>.split()</code> uni so&#39;zlarga ajratib, ro&#39;yxat berdi: <code>\n</code> ham bo&#39;sh joy kabi ajratadi.</li>
+</ul>
+<p>Kurs oxiridagi loyihada butun bir matnni fayldan xuddi shunday o&#39;qib, so&#39;zlarga ajratamiz.</p>
+<h2 id="qatorma-qator-o-39-qish">Qatorma-qator o&#39;qish</h2>
+<p>Ko&#39;pincha faylning har bir qatori — alohida yozuv: bitta xarid, bitta baho, bitta o&#39;quvchi. Bunday faylni qatorma-qator o&#39;qish qulay. Buning uchun <code>for</code> siklini faylning o&#39;zi bo&#39;ylab yurgizamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>qatorlar.py</code></p><pre><code class="language-python">with open(&quot;xaridlar.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    for qator in f:
+        print(qator.strip())
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python qatorlar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>non
+sut
+olma
+</samp></pre></div>
+<ul>
+<li>5-darsda <code>for</code> satrning simvollari bo&#39;ylab, 7-darsda ro&#39;yxatning elementlari bo&#39;ylab yurgan edi. Fayl bo&#39;ylab yurganda sikl o&#39;zgaruvchisi — bu yerda <code>qator</code> — navbat bilan faylning har bir qatorini oladi.</li>
+<li>Har bir <code>qator</code> — satr, va u <code>\n</code> bilan tugaydi: <code>&quot;non\n&quot;</code>. 3-darsdagi <code>.strip()</code> satr boshidagi va oxiridagi bo&#39;sh joylarni olib tashlar edi; u <code>\n</code> ni ham olib tashlaydi.</li>
+<li>Chekinishlarga qarang: <code>for</code> — <code>with</code> blokining ichida (to&#39;rtta bo&#39;sh joy), <code>print()</code> esa <code>for</code> blokining ichida (sakkizta bo&#39;sh joy). Ikkinchi qatordagi sakkizta bo&#39;sh joy bu hisobga kirmaydi: u — <code>open()</code> ning davomi. Fayldan faqat u ochiq turganda o&#39;qish mumkin, shuning uchun sikl <code>with</code> ning ichida turadi.</li>
+</ul>
+<p><code>.strip()</code> yozilmasa nima bo&#39;ladi?</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>qator_oxiri.py</code></p><pre><code class="language-python">with open(&quot;xaridlar.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    for qator in f:
+        print(qator)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python qator_oxiri.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>non
+
+sut
+
+olma
+</samp></pre></div>
+<p>Har bir xariddan keyin bo&#39;sh qator chiqdi. Yangi qatorga ikki marta o&#39;tildi: bir marta — qatorning o&#39;zidagi <code>\n</code> tufayli, ikkinchi marta — <code>print()</code> tufayli.</p>
+<p>Fayldagi qatorlarni ro&#39;yxatga yig&#39;ib olsak, ular bilan 7-darsda o&#39;rgangan hamma ishni qilish mumkin:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>fayldan_royxat.py</code></p><pre><code class="language-python">xaridlar = []
+with open(&quot;xaridlar.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    for qator in f:
+        xarid = qator.strip()
+        xaridlar.append(xarid)
+print(xaridlar)
+print(len(xaridlar), &quot;ta xarid&quot;)
+print(sorted(xaridlar))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python fayldan_royxat.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[&#39;non&#39;, &#39;sut&#39;, &#39;olma&#39;]
+3 ta xarid
+[&#39;non&#39;, &#39;olma&#39;, &#39;sut&#39;]
+</samp></pre></div>
+<p>Bo&#39;sh ro&#39;yxatdan boshladik va har bir qatorni tozalab, <code>.append()</code> bilan ro&#39;yxatga qo&#39;shdik. Blokdan keyin fayl yopilgan, ro&#39;yxat esa qo&#39;limizda: uni sanash ham, <code>sorted()</code> bilan saralash ham mumkin.</p>
+<p>7-darsda qatorlar ro&#39;yxatini boshqacha olgan edik: matnni <code>.split(&quot;\n&quot;)</code> bilan bo&#39;lib. Fayldan o&#39;qilgan matn bilan ham shunday qilsa bo&#39;ladi, faqat bitta nozik joyi bor. Faylimiz <code>\n</code> bilan tugaydi, shuning uchun <code>f.read().split(&quot;\n&quot;)</code> ro&#39;yxatning oxirida bitta ortiqcha bo&#39;sh satr qoldiradi: <code>[&#39;non&#39;, &#39;sut&#39;, &#39;olma&#39;, &#39;&#39;]</code>. Sikl bilan yig&#39;ilgan ro&#39;yxatda bunday «dum» bo&#39;lmaydi.</p>
+<p>Qachon <code>.read()</code>, qachon <code>for</code>? Matn bir butun bo&#39;lib kerak bo&#39;lsa — so&#39;zlarini sanash, ichidan biror so&#39;zni qidirish uchun — <code>.read()</code> qulay. Har bir qator alohida yozuv bo&#39;lsa — <code>for</code>. Juda katta fayllar uchun ham <code>for</code> ma&#39;qul: u faylni xotiraga butunicha yuklamaydi, bittadan qator o&#39;qiydi.</p>
+<h2 id="oxiriga-qo-39-shish-quot-a-quot-rejimi">Oxiriga qo&#39;shish: &quot;a&quot; rejimi</h2>
+<p>Ro&#39;yxatga tuxumni ham qo&#39;shmoqchimiz. <code>&quot;w&quot;</code> rejimi bunga yaramaydi: u faylni ochganda ichidagi hamma narsani o&#39;chirib tashlaydi. (<code>yozish.py</code> ni necha marta ishga tushirmang, faylda uch qator turishining sababi shu.) Faylning oxiriga qo&#39;shish uchun <code>&quot;a&quot;</code> rejimi bor (<em>append</em> — «qo&#39;shish»):</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>qator_qoshish.py</code></p><pre><code class="language-python">with open(&quot;xaridlar.txt&quot;, &quot;a&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    f.write(&quot;tuxum\n&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python qator_qoshish.py</code></p><p class="v3-ex-k">Ishga tushirish: <code>python qatorlar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>non
+sut
+olma
+tuxum
+</samp></pre></div>
+<p><code>qator_qoshish.py</code> ekranga hech narsa chiqarmaydi: u faqat faylga yozadi. Natijani ko&#39;rish uchun yuqoridagi <code>qatorlar.py</code> ni qayta ishga tushirdik. Eski uch qator joyida, to&#39;rtinchisi qo&#39;shildi. <code>qator_qoshish.py</code> ni yana bir marta ishga tushirsangiz, faylda yana bitta <code>tuxum</code> paydo bo&#39;ladi.</p>
+<p>Shunday qilib, uchta rejim bilan tanishdik:</p>
+<ul>
+<li><code>&quot;r&quot;</code> — o&#39;qish. Bu — standart qiymat: rejim yozilmasa, shu tanlanadi. Fayl bo&#39;lmasa, xato chiqadi. <code>&quot;r&quot;</code> bilan ochilgan faylga yozib bo&#39;lmaydi: <code>.write()</code> <code>not writable</code> («yozib bo&#39;lmaydi») xatosi bilan to&#39;xtaydi.</li>
+<li><code>&quot;w&quot;</code> — yozish. Fayl bo&#39;lmasa, yaratiladi; bo&#39;lsa, <strong>ichidagi hamma narsa o&#39;chiriladi</strong> va yozish boshidan boshlanadi.</li>
+<li><code>&quot;a&quot;</code> — qo&#39;shish. Fayl bo&#39;lmasa, yaratiladi; bo&#39;lsa, eskisiga tegilmaydi, yangisi oxiriga yoziladi.</li>
+</ul>
+<p>Endi dars boshidagi dasturga qaytamiz va uni haqiqatan ham sanaydigan qilamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>eslaydi.py</code></p><pre><code class="language-python">with open(&quot;sanoq.txt&quot;, &quot;a&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    f.write(&quot;+&quot;)
+with open(&quot;sanoq.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    soni = len(f.read())
+print(f&quot;Dastur {soni}-marta ishladi.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python eslaydi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Dastur 1-marta ishladi.
+</samp></pre><p class="v3-ex-k">Ishga tushirish: <code>python eslaydi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Dastur 2-marta ishladi.
+</samp></pre><p class="v3-ex-k">Ishga tushirish: <code>python eslaydi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Dastur 3-marta ishladi.
+</samp></pre></div>
+<p>Dastur har ishga tushganda <code>sanoq.txt</code> fayliga bitta <code>+</code> qo&#39;shadi — xuddi devorga chiziqcha tortib sanagandek. Birinchi safar fayl hali yo&#39;q edi: <code>&quot;a&quot;</code> rejimi uni o&#39;zi yaratdi. Keyin dastur faylni o&#39;qib, unda nechta simvol borligini sanaydi. Dastur tugaydi, <code>soni</code> o&#39;zgaruvchisi yo&#39;qoladi, <code>+</code> lar esa faylda qoladi.</p>
+<p>Bitta dasturda fayl ikki marta ochildi: avval qo&#39;shish uchun, keyin o&#39;qish uchun. Birinchi blok tugab, fayl yopilgandan keyingina ikkinchisi boshlanadi.</p>
+<p>Kompyuterni o&#39;chirib yoqing va dasturni yana ishga tushiring: sanoq to&#39;xtagan joyidan davom etadi.</p>
+<h2 id="fayldagi-son-ham-satr">Fayldagi son ham — satr</h2>
+<p>Matn fayli faqat matn saqlaydi. Sonni yozish uchun avval undan satr yasaymiz, o&#39;qiganda esa satrdan qayta son yasaymiz. Sardorning baholarini faylga yozamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>baho_yozish.py</code></p><pre><code class="language-python">baholar = [5, 4, 5, 3, 5]
+with open(&quot;baholar.txt&quot;, &quot;w&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    for baho in baholar:
+        f.write(f&quot;{baho}\n&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python baho_yozish.py</code></p></div>
+<p><code>.write()</code> faqat satr qabul qiladi. Shuning uchun har bir bahoni f-satr ichiga qo&#39;ydik: <code>f&quot;{baho}\n&quot;</code> sondan satr yasaydi va oxiriga <code>\n</code> qo&#39;shadi. Bu qatorda ikkita <code>f</code> bor: birinchisi — faylning nomi, ikkinchisi — f-satrning harfi. <code>str(baho) + &quot;\n&quot;</code> deb yozsa ham bo&#39;ladi. Sikl har bir bahoni alohida qatorga yozdi; <code>baholar.txt</code> ni ochsangiz, shuni ko&#39;rasiz:</p>
+<pre><code class="language-text">5
+4
+5
+3
+5
+</code></pre>
+<p>Endi shu fayldan o&#39;rtacha bahoni hisoblaymiz. Qatorlarni avvalgidek ro&#39;yxatga yig&#39;amiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>baholar_satr.py</code></p><pre><code class="language-python">baholar = []
+with open(&quot;baholar.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    for qator in f:
+        baholar.append(qator.strip())
+print(baholar)
+print(sum(baholar))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python baholar_satr.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>[&#39;5&#39;, &#39;4&#39;, &#39;5&#39;, &#39;3&#39;, &#39;5&#39;]
+Traceback (most recent call last):
+  File &quot;/home/ali/darslar/baholar_satr.py&quot;, line 7, in &lt;module&gt;
+    print(sum(baholar))
+          ~~~^^^^^^^^^
+TypeError: unsupported operand type(s) for +: &#39;int&#39; and &#39;str&#39;
+</samp></pre></div>
+<p>Tanish xato! Ro&#39;yxatga qarang: undagi baholar apostrof ichida turibdi. Bular — sonlar emas, satrlar: <code>&#39;5&#39;</code>, <code>&#39;4&#39;</code>. <code>sum()</code> ularni qo&#39;sha olmadi: <code>TypeError</code> — tur xatosi, «<code>int</code> bilan <code>str</code> ni <code>+</code> bilan qo&#39;shib bo&#39;lmaydi». (<code>int</code> qayerdan keldi? <code>sum()</code> hisobni <code>0</code> dan boshlaydi.) 7-darsda <code>.split()</code> bergan ro&#39;yxat bilan ham xuddi shunday bo&#39;lgan edi. 2-darsda <code>input()</code> haqida aytganimiz fayl uchun ham to&#39;g&#39;ri: <strong>fayldan o&#39;qilgan narsa — har doim satr</strong>. Chorasi ham o&#39;sha — <code>int()</code>:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>baholar_fayl.py</code></p><pre><code class="language-python">baholar = []
+with open(&quot;baholar.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    for qator in f:
+        baholar.append(int(qator))
+print(baholar)
+ortacha = sum(baholar) / len(baholar)
+print(f&quot;O&#39;rtacha baho: {ortacha:.1f}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python baholar_fayl.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[5, 4, 5, 3, 5]
+O&#39;rtacha baho: 4.4
+</samp></pre></div>
+<ul>
+<li><code>int(qator)</code> satrdan butun son yasaydi: <code>&quot;5\n&quot;</code> dan <code>5</code> chiqadi. <code>int()</code> satr chetidagi bo&#39;sh joylarga va <code>\n</code> ga e&#39;tibor bermaydi, shuning uchun bu yerda <code>.strip()</code> shart emas. Kasr sonlar uchun <code>float()</code> yoziladi.</li>
+<li>Endi ro&#39;yxatda sonlar turibdi — apostrofsiz. <code>sum()</code> va <code>len()</code> bilan o&#39;rtachani 7-darsdagi kabi hisobladik, <code>:.1f</code> esa, 3-darsdagi kabi, nuqtadan keyin bitta xona qoldirdi.</li>
+</ul>
+<p>Bu dasturning yaxshi tomoni bor: ma&#39;lumot dasturdan alohida turibdi. <code>baholar.txt</code> ga muharrirda yangi qator qo&#39;shib, dasturni qayta ishga tushirsangiz, kodga tegmasdan yangi o&#39;rtachani olasiz. Faqat faylda bo&#39;sh qator qolib ketmasin: <code>int()</code> bo&#39;sh qatorni songa aylantira olmaydi va dastur <code>ValueError</code> bilan to&#39;xtaydi.</p>
+<h2 id="fayl-qayerda-papka-va-yo-39-l">Fayl qayerda: papka va yo&#39;l</h2>
+<p><code>open(&quot;xaridlar.txt&quot;, ...)</code> deb faylning faqat nomini yozdik. Python bu faylni qayerdan qidiradi? <strong>Terminal turgan papkadan</strong>: <code>python ...</code> buyrug&#39;ini yozgan paytingizda terminal qaysi papkada bo&#39;lsa, o&#39;shandan. Biz dasturlarni <code>darslar</code> papkasining ichida turib ishga tushiryapmiz, shuning uchun fayllar ham shu papkada paydo bo&#39;ladi va shu yerdan o&#39;qiladi.</p>
+<p>Faylning to&#39;liq manzili <strong>yo&#39;l</strong> (inglizcha <em>path</em>) deyiladi. U fayl yotgan papkalardan va faylning nomidan iborat. Bizning faylimizning yo&#39;li taxminan shunday:</p>
+<ul>
+<li>Windows&#39;da: <code>C:\Users\ali\darslar\xaridlar.txt</code></li>
+<li>macOS&#39;da: <code>/Users/ali/darslar/xaridlar.txt</code></li>
+<li>Linux&#39;da: <code>/home/ali/darslar/xaridlar.txt</code></li>
+</ul>
+<p>Xato xabarlaridagi <code>File &quot;/home/ali/darslar/...&quot;</code> ham — yo&#39;l: dastur faylining yo&#39;li.</p>
+<p>Sinab ko&#39;ring: terminalda <code>cd ..</code> buyrug&#39;i bilan bir papka yuqoriga chiqing va dasturni <code>python darslar/oqish.py</code> deb ishga tushiring. Dasturning o&#39;zi topiladi va ishlay boshlaydi, lekin xato bilan to&#39;xtaydi: u <code>xaridlar.txt</code> ni endi <code>darslar</code> dan emas, terminal turgan papkadan qidiradi. Xabarning oxirgi qatori shunday bo&#39;ladi:</p>
+<pre><code class="language-text">FileNotFoundError: [Errno 2] No such file or directory: &#39;xaridlar.txt&#39;
+</code></pre>
+<p>Bu xato bilan quyida, xatolar bo&#39;limida batafsil tanishamiz. <code>cd darslar</code> buyrug&#39;i bilan qaytib kiring — hammasi yana ishlaydi.</p>
+<p>«Yozgan faylim qayerga ketdi?» degan savolning javobi ham shu: fayl terminal turgan papkada paydo bo&#39;ladi. Terminal qaysi papkada ekanini bilish oson: Linux va macOS&#39;da <code>pwd</code> buyrug&#39;i aytadi, Windows&#39;ning PowerShell oynasida esa u buyruq yoziladigan qatorning boshida yozib qo&#39;yilgan: <code>PS C:\Users\ali\darslar&gt;</code>.</p>
+<p>Nom o&#39;rniga yo&#39;l yozish ham mumkin. Masalan, <code>darslar</code> ichida <code>malumot</code> degan papka ochib, faylni o&#39;sha yerga ko&#39;chirsangiz, u <code>open(&quot;malumot/xaridlar.txt&quot;, ...)</code> deb ochiladi. Bunda ikki narsani yodda tuting:</p>
+<ul>
+<li>Papkalar orasiga <code>/</code> yozing: u Windows&#39;da ham ishlaydi. Windows yo&#39;lda teskari qiya chiziq (<code>\</code>) ishlatadi, u esa Python satrida maxsus ma&#39;noga ega (3-darsdagi <code>\n</code> ni eslang). Shuning uchun <code>&quot;C:\new\fayl.txt&quot;</code> kabi yo&#39;l kutilmagan natija beradi, <code>&quot;C:\Users\ali\...&quot;</code> esa dasturni <code>SyntaxError</code> bilan to&#39;xtatadi (xabarida <code>unicodeescape</code> degan so&#39;z bo&#39;ladi). To&#39;liq yo&#39;lni ham <code>/</code> bilan yozing: <code>&quot;C:/Users/ali/darslar/xaridlar.txt&quot;</code>.</li>
+<li>Python faylni o&#39;zi yaratadi, papkani esa yaratmaydi: yo&#39;ldagi papka oldindan bor bo&#39;lishi kerak.</li>
+</ul>
+<h2 id="kodlash-encoding-quot-utf-8-quot">Kodlash: encoding=&quot;utf-8&quot;</h2>
+<p>Disk harflarni emas, sonlarni saqlaydi. Qaysi simvol qaysi son bilan yozilishini kodlash belgilaydi. Kodlashlar ko&#39;p; bugun deyarli hamma joyda ishlatiladigani — UTF-8. Unda lotin va kirill harflari ham, <code>ʻ</code> kabi kam uchraydigan simvollar ham, hatto emojilar ham bor.</p>
+<p>Fayl qaysi kodlashda yozilgan bo&#39;lsa, o&#39;sha kodlashda o&#39;qilishi kerak. Aks holda mana bunday bo&#39;ladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>kodlash.py</code></p><pre><code class="language-python">with open(&quot;xabar.txt&quot;, &quot;w&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    f.write(&quot;Салом, дунё!\n&quot;)
+with open(&quot;xabar.txt&quot;,
+        encoding=&quot;cp1251&quot;) as f:
+    print(f.read().strip())
+with open(&quot;xabar.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    print(f.read().strip())
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kodlash.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>РЎР°Р»РѕРј, РґСѓРЅС‘!
+Салом, дунё!
+</samp></pre></div>
+<p>Faylni UTF-8 da yozdik va ikki marta o&#39;qidik. Birinchi safar boshqa kodlashni ko&#39;rsatdik: <code>cp1251</code> — Windows&#39;ning kirill yozuvi uchun eski kodlashi. Fayldagi sonlar boshqa harflar deb o&#39;qildi va ma&#39;nosiz yozuv chiqdi. Ikkinchi safar UTF-8 ni ko&#39;rsatdik — matn joyida. Fayl buzilgani yo&#39;q: u shunchaki noto&#39;g&#39;ri o&#39;qildi.</p>
+<p>Lotin harflari, raqamlar, nuqta va vergul ko&#39;p kodlashlarda bir xil sonlar bilan yoziladi, shuning uchun <code>Salom</code> kabi matnda farq bilinmaydi. Muammo boshqa simvollar paydo bo&#39;lganda chiqadi: kirill harflari, <code>ʻ</code>, <code>—</code>, « ».</p>
+<p><code>encoding</code> yozilmasa nima bo&#39;ladi?</p>
+<ul>
+<li><strong>Python 3.15 va undan keyingi versiyalar</strong> o&#39;zi UTF-8 ni tanlaydi.</li>
+<li><strong>Undan oldingi versiyalar</strong> kompyuter tizimining kodlashini ishlatadi. Linux va macOS&#39;da bu odatda UTF-8, Windows&#39;da esa — tizim tiliga qarab <code>cp1251</code> yoki <code>cp1252</code> kabi eski kodlashlardan biri.</li>
+</ul>
+<p>Demak, <code>encoding</code> yozilmagan dastur bir kompyuterda to&#39;g&#39;ri, boshqasida noto&#39;g&#39;ri ishlashi mumkin. Python hujjatlarining maslahati ham shunday: dastur hamma versiyada bir xil ishlashi uchun <code>encoding</code> ni har doim yozing. Biz ham shunday qilamiz: har bir <code>open()</code> da — <code>encoding=&quot;utf-8&quot;</code>.</p>
+<p>Muharrirda qo&#39;lda yaratgan faylingiz ham UTF-8 da saqlangan bo&#39;lishi kerak. VS Code va Windows&#39;ning «Bloknot»i (Notepad) odatda shunday saqlaydi. Fayl boshqa kodlashda saqlangan bo&#39;lsa, dastur ma&#39;nosiz yozuv chiqaradi yoki <code>UnicodeDecodeError</code> xatosi bilan to&#39;xtaydi: fayldagi sonlarni UTF-8 qoidasi bo&#39;yicha simvollarga aylantirib bo&#39;lmadi. Bu xabarni ko&#39;rsangiz, faylni muharrirda UTF-8 kodlashida qayta saqlang. VS Code faylning kodlashini oynaning pastidagi holat qatorida ko&#39;rsatib turadi; ustiga bosib, faylni boshqa kodlashda saqlash mumkin.</p>
+<p>Yana bir ogohlantirish: Windows terminalidagi <code>type</code> buyrug&#39;i UTF-8 faylidagi kirill harflarini noto&#39;g&#39;ri ko&#39;rsatishi mumkin. Bunda fayl buzilmagan: uni muharrirda oching.</p>
+<h2 id="amalda-qayerda-ishlatiladi">Amalda qayerda ishlatiladi</h2>
+<p><strong>Sozlamalar.</strong> VS Code muharriri sozlamalaringizni — shrift o&#39;lchami, ranglar va boshqalarni — <code>settings.json</code> degan matn faylida saqlaydi. Shuning uchun muharrirni yopib, qayta ochsangiz, hammasi o&#39;zingiz sozlagandek turadi.</p>
+<p><strong>Jurnallar.</strong> Uzoq ishlaydigan dasturlar — masalan, saytlarga xizmat qiladigan serverlar — nima bo&#39;layotganini faylga qatorma-qator yozib boradi: kim qachon kirdi, qanday xato chiqdi. Bunday fayl jurnal (inglizcha <em>log</em>) deyiladi. Python&#39;ning buning uchun tayyor vositasi — <code>logging</code> — jurnal faylini aynan <code>&quot;a&quot;</code> rejimida ochadi: eski yozuvlar o&#39;chmaydi, yangilari oxiriga qo&#39;shiladi.</p>
+<p><strong>Jadvallar.</strong> Jadvalni ham matn fayliga yozish mumkin: faylning har bir qatori — jadvalning bir qatori, ustunlar esa vergul bilan ajratiladi. Bu ko&#39;rinish CSV deb ataladi; Excel kabi jadval dasturlari va ma&#39;lumotlar bazalari ma&#39;lumotni ko&#39;pincha shu ko&#39;rinishda chiqarib beradi va qabul qiladi. 3-vazifadagi <code>ballar.txt</code> — shunday jadvalning eng sodda ko&#39;rinishi, faqat unda ustunlar vergul bilan emas, bo&#39;sh joy bilan ajratilgan. CSV bilan «Ma&#39;lumotlar tahlili asoslari» kursida ishlaymiz.</p>
+<p><strong>Matnlar.</strong> Matn bilan ishlaydigan dasturlar — tarjimon, qidiruv, sun&#39;iy intellekt modellari — o&#39;qiydigan matnlar ham fayllarda saqlanadi. Kurs oxiridagi loyihada biz ham matnni fayldan o&#39;qib, undagi so&#39;zlarni 8-darsdagi kabi lug&#39;at bilan sanaymiz.</p>
+<h2 id="ko-39-p-uchraydigan-xatolar">Ko&#39;p uchraydigan xatolar</h2>
+<p><strong>1. Fayl topilmadi.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_fayl_yoq.py</code></p><pre><code class="language-python">with open(&quot;yoq.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    print(f.read())
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_fayl_yoq.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_fayl_yoq.py&quot;, line 1, in &lt;module&gt;
+    with open(&quot;yoq.txt&quot;,
+         ~~~~^^^^^^^^^^^
+            encoding=&quot;utf-8&quot;) as f:
+            ^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: &#39;yoq.txt&#39;
+</samp></pre></div>
+<p><code>FileNotFoundError</code> — «fayl topilmadi» xatosi: <code>No such file or directory</code> — «bunday fayl yoki papka yo&#39;q». Oxiridagi apostroflar ichida Python qidirgan nom turibdi; <code>[Errno 2]</code> — xatoning tizimdagi raqami, unga e&#39;tibor bermasa ham bo&#39;ladi. <code>open()</code> ikki qatorga yozilgani uchun xabarda ham uning ikkala qatori ko&#39;rsatilgan (Python&#39;ning eski versiyalarida — faqat birinchi qatori). Sabab odatda uchtadan biri:</p>
+<ul>
+<li>Nom boshqacha yozilgan: <code>xaridlar.txt</code> o&#39;rniga <code>xarid.txt</code>. Windows fayl nomining oxirini (<code>.txt</code>) yashirib ko&#39;rsatishi mumkin: papkada <code>xaridlar.txt</code> bo&#39;lib ko&#39;ringan fayl aslida <code>xaridlar.txt.txt</code> bo&#39;ladi. Haqiqiy nomlarni terminaldagi <code>dir</code> buyrug&#39;i ko&#39;rsatadi (Linux va macOS&#39;da — <code>ls</code>).</li>
+<li>Terminal boshqa papkada turibdi («Fayl qayerda» bo&#39;limiga qarang).</li>
+<li>Fayl hali yaratilmagan: uni yozadigan dastur ishga tushirilmagan.</li>
+</ul>
+<p>Bu xato o&#39;qishda chiqadi: <code>&quot;w&quot;</code> va <code>&quot;a&quot;</code> rejimlari yo&#39;q faylni o&#39;zi yaratadi. Ularda ham shu xabarni ko&#39;rsangiz, demak yo&#39;lda ko&#39;rsatilgan papka yo&#39;q.</p>
+<p><strong>2. <code>&quot;a&quot;</code> o&#39;rniga <code>&quot;w&quot;</code> yozilgan.</strong> Ro&#39;yxatga tuxum qo&#39;shmoqchi edik:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_w.py</code></p><pre><code class="language-python">with open(&quot;xaridlar.txt&quot;, &quot;w&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    f.write(&quot;tuxum\n&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_w.py</code></p><p class="v3-ex-k">Ishga tushirish: <code>python qatorlar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>tuxum
+</samp></pre></div>
+<p>Xato xabari yo&#39;q, lekin ro&#39;yxatdan faqat tuxum qoldi: <code>&quot;w&quot;</code> faylni ochishi bilan ichidagini o&#39;chirib tashladi. Python «rostdan ham o&#39;chiraymi?» deb so&#39;ramaydi, o&#39;chirilganini qaytarib ham bo&#39;lmaydi. Mavjud faylni <code>&quot;w&quot;</code> bilan ochishdan oldin o&#39;ylab ko&#39;ring: sizga <code>&quot;a&quot;</code> kerak emasmi?</p>
+<p>Bizning ro&#39;yxatni tiklash oson — <code>yozish.py</code> ni qayta ishga tushiramiz:</p>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python yozish.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Fayl yozildi.
+</samp></pre></div>
+<p><strong>3. <code>\n</code> unutilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_qatorsiz.py</code></p><pre><code class="language-python">with open(&quot;uchlik.txt&quot;, &quot;w&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    f.write(&quot;non&quot;)
+    f.write(&quot;sut&quot;)
+    f.write(&quot;olma&quot;)
+with open(&quot;uchlik.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    print(f.read())
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_qatorsiz.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>nonsutolma
+</samp></pre></div>
+<p>Uch so&#39;z bir-biriga yopishib qoldi. <code>.write()</code> — <code>print()</code> emas: u yangi qatorga o&#39;zi o&#39;tmaydi. Har bir qatorning oxiriga <code>\n</code> yozing: <code>f.write(&quot;non\n&quot;)</code>.</p>
+<p><strong>4. <code>.read()</code> ikki marta chaqirilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_ikki_marta.py</code></p><pre><code class="language-python">with open(&quot;xaridlar.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    birinchi = f.read()
+    ikkinchi = f.read()
+print(len(birinchi))
+print(len(ikkinchi))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_ikki_marta.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>13
+0
+</samp></pre></div>
+<p>Birinchi <code>.read()</code> 13 ta simvolning hammasini o&#39;qidi, ikkinchisi esa bo&#39;sh satr qaytardi. Python faylni kitob o&#39;qigandek o&#39;qiydi: qayergacha o&#39;qiganini eslab turadi va keyingi safar o&#39;sha joydan davom etadi. Birinchi <code>.read()</code> dan keyin u faylning oxirida turibdi — u yerda o&#39;qiydigan narsa qolmagan. <code>for qator in f</code> sikli ham shunday: ikkinchi marta yurgizilsa, birorta ham qator bermaydi. O&#39;qilgan matnni o&#39;zgaruvchiga yozib oling va keyin shu o&#39;zgaruvchi bilan ishlang; faylni boshidan o&#39;qish kerak bo&#39;lsa, uni yangi <code>with open(...)</code> bilan qayta oching.</p>
+<p><strong>5. Faylga son yozilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_son_yozish.py</code></p><pre><code class="language-python">yosh = 16
+with open(&quot;yosh.txt&quot;, &quot;w&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    f.write(yosh)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_son_yozish.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_son_yozish.py&quot;, line 4, in &lt;module&gt;
+    f.write(yosh)
+    ~~~~~~~^^^^^^
+TypeError: write() argument must be str, not int
+</samp></pre></div>
+<p><code>write() argument must be str, not int</code> — «<code>write()</code> ga <code>int</code> emas, <code>str</code> berilishi kerak». Sonni avval satrga aylantiring: <code>f.write(f&quot;{yosh}\n&quot;)</code> yoki <code>f.write(str(yosh))</code>. E&#39;tibor bering: <code>yosh.txt</code> baribir yaratildi, faqat bo&#39;sh holda. <code>&quot;w&quot;</code> rejimi faylni ochilgan zahoti yaratadi, xato esa undan keyingi qatorda chiqdi.</p>
+<p><strong>6. Fayl bilan blokdan tashqarida ishlangan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_yopiq.py</code></p><pre><code class="language-python">with open(&quot;xaridlar.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    print(&quot;Fayl ochildi.&quot;)
+matn = f.read()
+print(matn)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_yopiq.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Fayl ochildi.
+Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_yopiq.py&quot;, line 4, in &lt;module&gt;
+    matn = f.read()
+ValueError: I/O operation on closed file.
+</samp></pre></div>
+<p><code>I/O operation on closed file</code> — «yopiq fayldan o&#39;qib ham, unga yozib ham bo&#39;lmaydi» (<code>I/O</code> — <em>input/output</em>, ya&#39;ni o&#39;qish va yozish). <code>matn = f.read()</code> qatori chekinishsiz yozilgan, ya&#39;ni u <code>with</code> blokidan tashqarida; blok tugaganda esa fayl yopilgan. Fayldan o&#39;qiydigan va unga yozadigan qatorlarni chekinish bilan blok ichiga oling.</p>
+<h2 id="yangi-so-39-zlar">Yangi so&#39;zlar</h2>
+<ul>
+<li><strong>Fayl</strong> (file) — diskda nom bilan saqlanadigan ma&#39;lumot.</li>
+<li><strong>Papka</strong> (folder) — fayllar saqlanadigan joy; uning ichida boshqa papkalar ham bo&#39;lishi mumkin.</li>
+<li><strong>Yo&#39;l</strong> (path) — faylning manzili: u yotgan papkalar va faylning nomi.</li>
+<li><strong>Rejim</strong> (mode) — fayl nima uchun ochilishi: <code>&quot;r&quot;</code> — o&#39;qish, <code>&quot;w&quot;</code> — yozish, <code>&quot;a&quot;</code> — qo&#39;shish.</li>
+<li><strong>Kodlash</strong> (encoding) — simvollarni sonlar bilan yozish qoidasi. Biz doim UTF-8 ni ishlatamiz.</li>
+</ul>
+<h2 id="xulosa">Xulosa</h2>
+<ul>
+<li>O&#39;zgaruvchilar dastur tugashi bilan yo&#39;qoladi, faylga yozilgan ma&#39;lumot esa qoladi.</li>
+<li>Fayl <code>with open(nom, rejim, encoding=&quot;utf-8&quot;) as f:</code> bilan ochiladi. Blok tugashi bilan Python uni o&#39;zi yopadi.</li>
+<li>Uchta rejim: <code>&quot;r&quot;</code> o&#39;qiydi, <code>&quot;w&quot;</code> faylni bo&#39;shatib, boshidan yozadi, <code>&quot;a&quot;</code> oxiriga qo&#39;shadi.</li>
+<li><code>.write()</code> faqat satr yozadi va <code>\n</code> ni o&#39;zi qo&#39;shmaydi. <code>.read()</code> butun faylni bitta satr qilib beradi, <code>for qator in f</code> esa qatorma-qator o&#39;qiydi.</li>
+<li>Fayldan o&#39;qilgan narsa — har doim satr: son kerak bo&#39;lsa, <code>int()</code> yoki <code>float()</code>.</li>
+<li><code>encoding=&quot;utf-8&quot;</code> ni doim yozing: shunda dastur har qanday kompyuterda bir xil ishlaydi. Fayl terminal turgan papkadan qidiriladi.</li>
+</ul>
+<h2 id="vazifalar">Vazifalar</h2>
+<p>Avval o&#39;zingiz yechib ko&#39;ring. Qiynalsangiz, maslahatni oching. Yechimni esa eng oxirida, o&#39;z javobingiz bilan solishtirish uchun oching.</p>
+<h3 id="1-vazifa-kundalik">1-vazifa. Kundalik</h3>
+<p>Dastur foydalanuvchidan bugun nima bo&#39;lganini so&#39;rasin, javobni <code>kundalik.txt</code> faylining oxiriga qo&#39;shsin va shundan keyin kundalikdagi hamma yozuvlarni chiqarsin. Dastur ikkinchi marta ishga tushirilganda birinchi yozuv ham joyida bo&#39;lishi kerak. Masalan, birinchi safar «Kitob o&#39;qidim» deb yozgan bo&#39;lsangiz, ikkinchi safar ekran shunday ko&#39;rinadi:</p>
+<pre><code class="language-text">Bugun nima bo&#39;ldi? Futbol o&#39;ynadik
+Kundalik:
+Kitob o&#39;qidim
+Futbol o&#39;ynadik
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Fayl ikki marta ochiladi: avval <code>&quot;a&quot;</code> rejimida — yangi yozuvni qo&#39;shish uchun, keyin o&#39;qish uchun. Yozuvning oxiriga <code>\n</code> qo&#39;shishni unutmang.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>kundalik.py</code></p><pre><code class="language-python">gap = input(&quot;Bugun nima bo&#39;ldi? &quot;)
+with open(&quot;kundalik.txt&quot;, &quot;a&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    f.write(gap + &quot;\n&quot;)
+print(&quot;Kundalik:&quot;)
+with open(&quot;kundalik.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    for qator in f:
+        print(qator.strip())
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kundalik.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Bugun nima bo&#39;ldi? <kbd>Kitob o&#39;qidim</kbd>
+Kundalik:
+Kitob o&#39;qidim
+</samp></pre></div>
+<p>Ikkinchi marta:</p>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kundalik.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Bugun nima bo&#39;ldi? <kbd>Futbol o&#39;ynadik</kbd>
+Kundalik:
+Kitob o&#39;qidim
+Futbol o&#39;ynadik
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> <code>&quot;a&quot;</code> rejimi birinchi safar <code>kundalik.txt</code> ni o&#39;zi yaratadi, keyingi safarlarda esa eski yozuvlarga tegmay, yangisini oxiriga qo&#39;shadi. <code>gap + &quot;\n&quot;</code> javobning oxiriga yangi qatorga o&#39;tishni ulaydi, shuning uchun har bir yozuv alohida qatorda turadi. Birinchi blok tugagach, fayl yopiladi; ikkinchi blok uni o&#39;qish uchun qayta ochadi va qatorma-qator chiqaradi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Faylni <code>.read()</code> bilan butunicha o&#39;qib chiqarsa ham bo&#39;ladi: <code>print(f.read())</code>. Unda oxirida bitta ortiqcha bo&#39;sh qator chiqadi.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>&quot;a&quot;</code> o&#39;rniga <code>&quot;w&quot;</code> yozilsa, kundalikda har doim bitta — oxirgi — yozuv qoladi. <code>&quot;\n&quot;</code> unutilsa, yozuvlar bir qatorga yopishib ketadi: <code>Kitob o&#39;qidimFutbol o&#39;ynadik</code>.</p>
+</details><h3 id="2-vazifa-faylni-sanaymiz">2-vazifa. Faylni sanaymiz</h3>
+<p>Muharrirda yangi fayl oching, unga quyidagi to&#39;rtta maqolni yozing va <code>maqollar.txt</code> nomi bilan <code>darslar</code> papkasiga saqlang:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>maqollar.txt</code></p><pre><code class="language-text">Olim bo&#39;lsang, olam seniki.
+Bilim baxt keltirar.
+Ko&#39;p o&#39;qigan ko&#39;p bilar.
+Bugungi ishni ertaga qo&#39;yma.
+</code></pre></div>
+<p>Dastur shu faylda nechta qator, nechta so&#39;z va nechta simvol borligini chiqarsin. Qator oxiridagi <code>\n</code> simvol deb sanalmasin:</p>
+<pre><code class="language-text">Qatorlar: 4
+So&#39;zlar: 15
+Simvollar: 99
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Faylni <code>for</code> bilan qatorma-qator o&#39;qing va uchta sanagich yuriting: sanagichni <code>soni = soni + 1</code> deb ham, <code>soni += 1</code> deb ham oshirish mumkin. Har bir qatorni avval <code>.strip()</code> bilan tozalang. Qatordagi so&#39;zlar soni — <code>len(qator.split())</code>, simvollar soni — <code>len(qator)</code>.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>fayl_hisobi.py</code></p><pre><code class="language-python">qator_soni = 0
+soz_soni = 0
+simvol_soni = 0
+with open(&quot;maqollar.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    for qator in f:
+        qator = qator.strip()
+        sozlar = qator.split()
+        qator_soni += 1
+        soz_soni += len(sozlar)
+        simvol_soni += len(qator)
+print(f&quot;Qatorlar: {qator_soni}&quot;)
+print(f&quot;So&#39;zlar: {soz_soni}&quot;)
+print(f&quot;Simvollar: {simvol_soni}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python fayl_hisobi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Qatorlar: 4
+So&#39;zlar: 15
+Simvollar: 99
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> Uchta sanagich noldan boshlanadi. Sikl har bir qator uchun bir marta aylanadi: <code>.strip()</code> qator oxiridagi <code>\n</code> ni olib tashlaydi, <code>.split()</code> qatorni so&#39;zlarga ajratadi. Shundan keyin qatorlar soniga 1, so&#39;zlar soniga shu qatordagi so&#39;zlar soni, simvollar soniga esa qatorning uzunligi qo&#39;shiladi. <code>qator_soni += 1</code> — 2- va 5-darslarda ko&#39;rganimizdek, <code>qator_soni = qator_soni + 1</code> ning qisqa yozilishi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> So&#39;zlarni sikl yuritmasdan ham sanash mumkin: <code>matn = f.read()</code> bilan butun faylni o&#39;qing, <code>len(matn.split())</code> esa so&#39;zlar sonini beradi. Kurs oxiridagi loyihada so&#39;zlarni shunday ajratamiz.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>.strip()</code> yozilmasa, simvollar soni 99 dan ko&#39;p chiqadi: qatorlar oxiridagi <code>\n</code> lar ham sanaladi. Qatorlar 5 ta chiqsa, fayl oxirida bo&#39;sh qator qolgan: uni muharrirda o&#39;chiring. E&#39;tibor bering, <code>seniki.</code> — nuqtasi bilan birga bitta so&#39;z, <code>bo&#39;lsang,</code> — verguli bilan: <code>.split()</code> faqat bo&#39;sh joy va <code>\n</code> dan ajratadi. So&#39;zlarni nuqta va verguldan tozalashni loyihada o&#39;rganamiz.</p>
+</details><h3 id="3-vazifa-kim-birinchi">3-vazifa. Kim birinchi?</h3>
+<p>To&#39;rt o&#39;quvchi test topshirdi. Natijalarni muharrirda <code>ballar.txt</code> fayliga yozing: har bir qatorda — ism va ball, orasida bo&#39;sh joy.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>ballar.txt</code></p><pre><code class="language-text">Ali 85
+Malika 92
+Sardor 78
+Laylo 88
+</code></pre></div>
+<p>Dastur shu fayldan o&#39;quvchilar sonini, o&#39;rtacha ballni va eng yuqori ball kimda ekanini chiqarsin:</p>
+<pre><code class="language-text">O&#39;quvchilar: 4
+O&#39;rtacha: 85.75
+Eng yuqori ball: Malika (92)
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Har bir qatorni <code>.split()</code> bilan ikkiga ajrating: birinchi bo&#39;lak — ism, ikkinchisi — ball. Ballni <code>int()</code> bilan songa aylantirib, ro&#39;yxatga qo&#39;shing. Eng yuqori ballni 8-darsda eng qimmat mevani topgandek toping. Ikkita o&#39;zgaruvchi tuting: hozirgacha uchragan eng katta ball va uning egasi. Yangi ball undan katta bo&#39;lsa, ikkalasini yangilang.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>ballar_hisobi.py</code></p><pre><code class="language-python">ballar = []
+eng_ism = &quot;&quot;
+eng_ball = 0
+with open(&quot;ballar.txt&quot;,
+        encoding=&quot;utf-8&quot;) as f:
+    for qator in f:
+        qismlar = qator.split()
+        ism = qismlar[0]
+        ball = int(qismlar[1])
+        ballar.append(ball)
+        if ball &gt; eng_ball:
+            eng_ism = ism
+            eng_ball = ball
+soni = len(ballar)
+ortacha = sum(ballar) / soni
+golib = f&quot;{eng_ism} ({eng_ball})&quot;
+print(f&quot;O&#39;quvchilar: {soni}&quot;)
+print(f&quot;O&#39;rtacha: {ortacha:.2f}&quot;)
+print(f&quot;Eng yuqori ball: {golib}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python ballar_hisobi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>O&#39;quvchilar: 4
+O&#39;rtacha: 85.75
+Eng yuqori ball: Malika (92)
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> <code>qator.split()</code> qatorni bo&#39;sh joydan ikkiga ajratadi: <code>&quot;Ali 85\n&quot;</code> dan <code>[&#39;Ali&#39;, &#39;85&#39;]</code> chiqadi (<code>\n</code> ham tashlab yuboriladi). <code>qismlar[0]</code> — ism, <code>qismlar[1]</code> — ball; u satr, shuning uchun uni <code>int()</code> bilan songa aylantirdik. Ballar ro&#39;yxatga yig&#39;iladi: o&#39;rtacha — yig&#39;indining ballar soniga bo&#39;linmasi; <code>:.2f</code> nuqtadan keyin ikki xona qoldiradi. <code>eng_ball</code> — «hozircha uchragan eng yuqori ball», <code>eng_ism</code> — uning egasi: 8-darsda eng qimmat mevani ham shu usulda topgan edik. <code>eng_ball</code> noldan boshlanadi; undan katta ball uchraganda uni va egasining ismini eslab qolamiz. Sikl tugaganda bu ikki o&#39;zgaruvchida eng yuqori natija turadi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Eng yuqori ballning o&#39;zini <code>max(ballar)</code> ham topib beradi, lekin u kimniki ekanini aytmaydi. Ism va ballni birga saqlash uchun 8-darsdagi lug&#39;at qo&#39;l keladi: <code>natijalar[ism] = ball</code>.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>int()</code> unutilsa, <code>ball &gt; eng_ball</code> qatorida <code>TypeError</code> chiqadi: 4-darsda ko&#39;rganimizdek, satrni son bilan taqqoslab bo&#39;lmaydi. Yana bir xato faylning o&#39;zida bo&#39;ladi: oxirida bo&#39;sh qator qolib ketsa, <code>.split()</code> bo&#39;sh ro&#39;yxat beradi va <code>qismlar[0]</code> 7-darsdan tanish <code>IndexError</code> bilan to&#39;xtaydi. Fayldagi bo&#39;sh qatorni o&#39;chiring. Yoki sikl ichidagi ishni <code>if len(qismlar) == 2:</code> blokiga oling: shunda dastur faqat ikki bo&#39;lakli qatorlarni hisobga oladi.</p>
+</details><h2 id="qo-39-shimcha-manbalar">Qo&#39;shimcha manbalar</h2>
+<ul>
+<li><a href="/lessons/python/functions/">9-dars: Funksiyalar</a> (UZ) — argument, parametrning nomi bilan berilgan argument va standart qiymat: <code>open()</code> ning chaqiruvi shu so&#39;zlar bilan tushuntirildi. <code>\n</code>, <code>.strip()</code> va <code>.split()</code> — <a href="/lessons/python/strings/">3-dars: Satrlar</a> da (UZ), ro&#39;yxat va <code>.append()</code> — <a href="/lessons/python/lists/">7-dars: Ro&#39;yxatlar</a> da (UZ).</li>
+<li><a href="https://docs.python.org/3/tutorial/inputoutput.html#tut-files" target="_blank" rel="noopener">The Python Tutorial: «Reading and Writing Files»</a> (EN; <a href="https://docs.python.org/ru/3/tutorial/inputoutput.html#tut-files" target="_blank" rel="noopener">ruscha tarjimasi</a> — RU) — Python mualliflarining o&#39;z qo&#39;llanmasi: <code>open()</code>, <code>with</code>, <code>.read()</code> va <code>.write()</code> qisqa misollarda. Barcha rejimlar va <code>encoding</code> haqida to&#39;liq ma&#39;lumot — <a href="https://docs.python.org/3/builtins/functions.html#open" target="_blank" rel="noopener"><code>open()</code> funksiyasining hujjatida</a> (EN).</li>
+<li><a href="https://docs.python.org/3/whatsnew/3.15.html#whatsnew315-utf8-default" target="_blank" rel="noopener">«What&#39;s New In Python 3.15»</a> (EN) — Python 3.15 dan boshlab o&#39;zi UTF-8 ni tanlashi va <code>encoding</code> ni baribir doim yozish maslahati shu yerda; sabablari — <a href="https://peps.python.org/pep-0686/" target="_blank" rel="noopener">PEP 686</a> da (EN). «Amalda qayerda ishlatiladi» bo&#39;limidagi misollar ham hujjatlardan olingan: <a href="https://code.visualstudio.com/docs/configure/settings#_settings-json-file" target="_blank" rel="noopener">VS Code: «Settings JSON file»</a> va <a href="https://code.visualstudio.com/docs/editing/codebasics#_file-encoding-support" target="_blank" rel="noopener">«File Encoding Support»</a> (EN), <a href="https://docs.python.org/3/library/logging.handlers.html#logging.FileHandler" target="_blank" rel="noopener"><code>logging.FileHandler</code></a> (EN) va <a href="https://docs.python.org/3/library/csv.html" target="_blank" rel="noopener"><code>csv</code> moduli</a> (EN). Yo&#39;lda <code>/</code> Windows&#39;da ham ishlashi — <a href="https://docs.python.org/3/faq/design.html#why-can-t-raw-strings-r-strings-end-with-a-backslash" target="_blank" rel="noopener">Python FAQ</a> da (EN).</li>
+<li><a href="https://python.sariq.dev/files-exceptions/33-files" target="_blank" rel="noopener">python.sariq.dev: «Fayllar bilan ishlash»</a> (UZ) — shu mavzu boshqa muallif bayonida, video va qo&#39;shimcha mashqlar bilan: Anvar Narzullaevning «Dasturlash asoslari» ochiq kursidan. U yerda <code>encoding</code> yozilmagan — siz yozing.</li>
+</ul>
+<p>Havolalar 2026-12-22 da tekshirilgan.</p>
+<p><strong>Keyingi dars:</strong> Modullar va pip: tayyor kodni ulaymiz — <code>math</code> va <code>random</code> modullari, o&#39;z modulimiz va <code>pip</code> bilan o&#39;rnatiladigan paketlar.</p>
+</div><p class="v3-muted v3-checked">Bu sahifadagi kod Python 3.15 bilan tekshirilgan: natijalar shu versiyadan olingan. Boshqa versiyada xato xabarlari biroz boshqacha yozilishi mumkin.</p>
+    <nav class="v3-pn" aria-label="Kursdagi darslar">
+      <a class="v3-pn-prev" href="/lessons/python/functions/" rel="prev"><small>← Oldingi</small><b>Funksiyalar</b></a>
+      <a class="v3-pn-next" href="/lessons/python/modules-and-pip/" rel="next"><small>Keyingi →</small><b>Modullar va pip: tayyor kodni ulaymiz</b></a>
+    </nav>
+  </div>
+  <aside class="v3-side" aria-labelledby="v3-syl-h">
+    <h2 class="label" id="v3-syl-h"><a href="/lessons/python/">Python asoslari</a> · 12 ta dars</h2>
+    <ol class="v3-syl">
+    <li><a class="v3-syl-row" href="/lessons/python/first-program/"><span class="v3-syl-n">1-dars</span><span class="v3-syl-t">Birinchi dastur</span><span class="v3-syl-d">1:04</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/variables-and-types/"><span class="v3-syl-n">2-dars</span><span class="v3-syl-t">O&#39;zgaruvchilar va ma&#39;lumot turlari</span><span class="v3-syl-d">1:10</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/strings/"><span class="v3-syl-n">3-dars</span><span class="v3-syl-t">Satrlar: matn bilan ishlash</span><span class="v3-syl-d">1:12</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/conditions/"><span class="v3-syl-n">4-dars</span><span class="v3-syl-t">Shartlar: if, elif, else</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/for-loop/"><span class="v3-syl-n">5-dars</span><span class="v3-syl-t">Sikl: for</span><span class="v3-syl-d">1:20</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/while-loop/"><span class="v3-syl-n">6-dars</span><span class="v3-syl-t">Sikl: while</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/lists/"><span class="v3-syl-n">7-dars</span><span class="v3-syl-t">Ro&#39;yxatlar</span><span class="v3-syl-d">1:13</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/dictionaries/"><span class="v3-syl-n">8-dars</span><span class="v3-syl-t">Lug&#39;atlar</span><span class="v3-syl-d">1:17</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/functions/"><span class="v3-syl-n">9-dars</span><span class="v3-syl-t">Funksiyalar</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><span class="v3-syl-row" aria-current="page"><span class="v3-syl-n">10-dars</span><span class="v3-syl-t">Fayllar bilan ishlash</span><span class="v3-syl-d">1:08</span><span class="v3-syl-x"></span></span></li><li><a class="v3-syl-row" href="/lessons/python/modules-and-pip/"><span class="v3-syl-n">11-dars</span><span class="v3-syl-t">Modullar va pip: tayyor kodni ulaymiz</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/word-count-project/"><span class="v3-syl-n">12-dars</span><span class="v3-syl-t">Kichik loyiha: matndagi so&#39;zlarni sanaymiz</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+  </ol>
+  </aside>
+</div>
+<div class="v3-band"><section class="frame v3-band-in" aria-label="Yangi darslar va yangiliklarni kuzatib boring.">
+  <p>Yangi darslar va yangiliklarni kuzatib boring.</p>
+  <div class="v3-band-btns"><a class="btn btn-blue" href="https://t.me/nfactorialuz" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg> Telegram kanal</a></div>
+</section></div>
+</main>
+<footer class="frame v3-foot" data-tma-hide>
+  <div class="v3-foot-brand">
+    <span class="lockup"><svg class="nf-logo lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/><circle cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span>
+    <span class="v3-foot-tag">Ilm bilan o&#39;s!</span>
+    <ul class="v3-social" aria-label="Ijtimoiy tarmoqlar"><li><a href="https://t.me/nfactorialuz" target="_blank" rel="me noopener" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg></a></li></ul>
+  </div>
+  <nav class="v3-foot-col" aria-label="Kompaniya"><span class="label">Kompaniya</span><a href="/projects/">Loyihalar</a><a href="/about/">Biz haqimizda</a><a href="/contact/">Aloqa</a></nav>
+  <nav class="v3-foot-col" aria-label="Bilim"><span class="label">Bilim</span><a href="/lessons/">Darslar</a><a href="/blog/">Blog</a><a href="/podcast/">Podkast</a><a href="/news/">Yangiliklar</a></nav>
+  <div class="v3-foot-col" data-lang-switch><span class="label">Til</span><a href="/lessons/python/files/" hreflang="uz" lang="uz" data-lang="uz" aria-current="true">O&#39;zbekcha</a></div>
+  <div class="v3-foot-bottom mono"><span>© 2026 nFactorial</span><a href="#top">Tepaga qaytish ↑</a></div>
+</footer>
+</body>
+</html>

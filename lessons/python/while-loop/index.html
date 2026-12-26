@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sikl: while — Python asoslari — nFactorial</title>
+<meta name="description" content="Python&#39;da while sikli: shart bajarilar ekan takrorlash, sanagich, while True va break, continue, cheksiz sikl va Ctrl+C, for yoki while — misollar, vazifalar va yechimlari bilan.">
+<link rel="canonical" href="https://nfactorial.uz/lessons/python/while-loop/">
+<link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/python/while-loop/">
+<link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/python/while-loop/">
+<meta property="og:site_name" content="nFactorial">
+<meta property="og:title" content="Sikl: while — Python asoslari — nFactorial">
+<meta property="og:description" content="Python&#39;da while sikli: shart bajarilar ekan takrorlash, sanagich, while True va break, continue, cheksiz sikl va Ctrl+C, for yoki while — misollar, vazifalar va yechimlari bilan.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://nfactorial.uz/lessons/python/while-loop/">
+<meta property="og:image" content="https://nfactorial.uz/assets/content/courses/python/lessons/06-while-loop/python-6-dars-sikl-while.jpg">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBF9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121311">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Blog" href="/rss/blog.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Yangiliklar" href="/rss/news.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Podkast" href="/rss/podcast.xml">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('nf_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark')}catch(e){}})()</script>
+<link rel="preload" href="/assets/figtree-latin-wght-normal-D_ZTVpCC.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/main-225cqIb2.css">
+<script type="module" src="/assets/main-DpGkkwwa.js"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Sikl: while","description":"Python'da while sikli: shart bajarilar ekan takrorlash, sanagich, while True va break, continue, cheksiz sikl va Ctrl+C, for yoki while — misollar, vazifalar va yechimlari bilan.","thumbnailUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/06-while-loop/python-6-dars-sikl-while.jpg","contentUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/06-while-loop/python-6-dars-sikl-while.mp4","encodingFormat":"video/mp4","uploadDate":"2026-12-22","duration":"PT1M19S","url":"https://nfactorial.uz/lessons/python/while-loop/","publisher":{"@type":"Organization","name":"nFactorial","url":"https://nfactorial.uz","logo":{"@type":"ImageObject","url":"https://nfactorial.uz/favicon.svg"}},"isAccessibleForFree":true,"inLanguage":"uz"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bosh sahifa","item":"https://nfactorial.uz/"},{"@type":"ListItem","position":2,"name":"Darslar","item":"https://nfactorial.uz/lessons/"},{"@type":"ListItem","position":3,"name":"Boshlang'ich","item":"https://nfactorial.uz/lessons/beginner/"},{"@type":"ListItem","position":4,"name":"Python asoslari","item":"https://nfactorial.uz/lessons/python/"},{"@type":"ListItem","position":5,"name":"Sikl: while","item":"https://nfactorial.uz/lessons/python/while-loop/"}]}</script>
+
+</head>
+<body class="v3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="v3glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="v3barg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AB0FF" stop-opacity=".95"/><stop offset="1" stop-color="#1976D2" stop-opacity=".35"/></linearGradient><linearGradient id="v3wave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BD65E"/><stop offset="1" stop-color="#2E9E4F"/></linearGradient></defs></svg>
+<a class="v3-skip" href="#content">Asosiy kontentga o&#39;tish</a>
+<div class="v3-top"><header class="frame v3-head">
+  <a class="v3-logo" href="/" aria-label="nFactorial — Bosh sahifa"><span class="lockup"><svg class="nf-logo nf-logo--anim lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><mask id="nf-m-head" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="60"><path class="nf-logo-mask" d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3V12L44.6 15.5V33.3" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#nf-m-head)"><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/></g><circle class="nf-logo-dot" cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span></a>
+  <nav id="site-nav" class="v3-nav hidden" aria-label="Menyu">
+    <a class="v3-nav-link" href="/projects/">Loyihalar</a><a class="v3-nav-link" href="/lessons/" aria-current="page">Darslar</a><a class="v3-nav-link" href="/blog/">Blog</a><a class="v3-nav-link" href="/podcast/">Podkast</a><a class="v3-nav-link" href="/about/">Biz haqimizda</a>
+    <div class="v3-nav-extra">
+      <a class="btn" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="v3-langs mono" data-lang-switch><a href="/lessons/python/while-loop/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    </div>
+  </nav>
+  <div class="v3-tools">
+    <button type="button" class="v3-icon-btn" data-theme-toggle aria-label="Tungi/kunduzgi rejim"><span class="v3-ico-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg></span><span class="v3-ico-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span></button>
+    <div class="v3-langs v3-langs--head mono" data-lang-switch><a href="/lessons/python/while-loop/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    <a class="btn v3-head-cta" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button type="button" class="v3-icon-btn v3-menu-btn" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menyu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header></div>
+<div id="lang-banner" class="v3-banner" hidden>
+  <span>Bu sahifa siz tanlagan tilda ham mavjud.</span>
+  <a href="#" data-banner-link class="u">O&#39;tish</a>
+  <button type="button" data-banner-dismiss class="v3-banner-x" aria-label="Yopish">✕</button>
+</div>
+<main id="content">
+<div class="v3-paper"><header class="frame v3-ph">
+  <div class="v3-ph-text">
+    <nav class="v3-crumbs" aria-label="Sahifa yo&#39;li"><ol><li><a href="/">Bosh sahifa</a></li><li><a href="/lessons/">Darslar</a></li><li><a href="/lessons/beginner/">Boshlang&#39;ich</a></li><li><a href="/lessons/python/">Python asoslari</a></li><li aria-current="page">Sikl: while</li></ol></nav>
+    <p class="label v3-ph-label"><span>6-dars · 1:19</span><span class="v3-lvl v3-lv1"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" class="v3-bars"><rect x="0.5" y="8" width="3" height="3.5" rx=".6" fill="currentColor" fill-opacity="1"/><rect x="4.5" y="4.5" width="3" height="7" rx=".6" fill="currentColor" fill-opacity="0.25"/><rect x="8.5" y="1" width="3" height="10.5" rx=".6" fill="currentColor" fill-opacity="0.25"/></svg>Boshlang&#39;ich</span></p>
+    <h1 class="v3-ph-h1">Sikl: while</h1>
+    
+    
+  </div>
+  
+</header></div>
+<div class="frame v3-article">
+  <div class="v3-main">
+    <figure class="v3-player">
+  <video controls preload="none" playsinline width="1920" height="1080" poster="/assets/content/courses/python/lessons/06-while-loop/python-6-dars-sikl-while.jpg" aria-label="Sikl: while">
+    <source src="/assets/content/courses/python/lessons/06-while-loop/python-6-dars-sikl-while.mp4" type="video/mp4">
+    <a href="/assets/content/courses/python/lessons/06-while-loop/python-6-dars-sikl-while.mp4">Videoni ochish</a>
+  </video>
+</figure>
+    <div class="v3-prose"><p>O&#39;tgan darsda <code>for</code> sikli bilan tanishdik: u blokni biz aytgan marta bajaradi — <code>range(5)</code> desak, besh marta. Lekin ba&#39;zan necha marta takrorlash kerakligini oldindan bilmaymiz. Foydalanuvchi parolni nechanchi urinishda to&#39;g&#39;ri yozadi? Kerakli pul necha oyda yig&#39;iladi? Bu darsda ikkinchi sikl — <code>while</code> bilan tanishamiz: u takrorlanishlarni sanamaydi, shartga qaraydi va shart bajarilar ekan, blokni takrorlayveradi. Dars oxirida dasturingiz parolni to&#39;g&#39;ri javob kelguncha qayta-qayta so&#39;raydi va siz bilan «Sonni top» o&#39;yinini o&#39;ynaydi.</p>
+<p>Atrofimizdagi ko&#39;p dasturlar shunday ishlaydi. Bankomat PIN-kod noto&#39;g&#39;ri kiritilsa, uni yana so&#39;raydi. O&#39;yin o&#39;yinchining «joni» tugaguncha davom etadi. Telefon batareyasi 100 foizga to&#39;lguncha quvvat oladi. Bularning hech birida takrorlanishlar soni oldindan yozib qo&#39;yilmagan: qachon to&#39;xtashni bitta shart hal qiladi.</p>
+<p>Odatdagidek, har bir misol — alohida fayl. Uni o&#39;zingiz yozib, ishga tushirib ko&#39;ring. Python&#39;ni o&#39;rnatish va faylni ishga tushirish tartibi kurs sahifasidagi <a href="/lessons/python/#boshlashdan-oldin">«Boshlashdan oldin»</a> bo&#39;limida yozilgan.</p>
+<h2 id="while-shart-bajarilar-ekan-takrorla">while: shart bajarilar ekan, takrorla</h2>
+<p><code>while</code> ning yozilishi 4-darsdagi <code>if</code> ga juda o&#39;xshaydi: avval <code>while</code>, keyin shart, oxirida ikki nuqta; undan keyin — chekinish bilan yozilgan blok. Farqi bitta, lekin katta. <code>if</code> blokni ko&#39;pi bilan bir marta bajaradi. <code>while</code> esa blok tugagach shartga qaytadi, uni yana tekshiradi — va shart bajarilar ekan, blokni takrorlayveradi. <code>while</code> — inglizcha «toki ... ekan» degani.</p>
+<p>1 dan 5 gacha sanaymiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>sanoq.py</code></p><pre><code class="language-python">i = 1
+while i &lt;= 5:
+    print(i)
+    i = i + 1
+print(&quot;Tamom!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python sanoq.py</code></p><p class="v3-ex-note">Linux va macOS&#39;da: <code>python3 sanoq.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>1
+2
+3
+4
+5
+Tamom!
+</samp></pre></div>
+<p>Python bu siklni shunday bajaradi:</p>
+<ol>
+<li><code>while</code> qatoriga keladi va shartni tekshiradi: <code>i &lt;= 5</code>.</li>
+<li>Shart <code>True</code> bo&#39;lsa, blokni boshidan oxirigacha bajaradi va yana <code>while</code> qatoriga, ya&#39;ni 1-qadamga qaytadi.</li>
+<li>Shart <code>False</code> bo&#39;lsa, blokni tashlab o&#39;tib, undan keyingi qatorga boradi. Sikl tugadi.</li>
+</ol>
+<pre><code class="language-text">  +-&gt; shart ? - False -&gt; sikldan keyin
+  |     | True
+  |    blok
+  +-----+
+</code></pre>
+<p>Endi dasturning o&#39;zini qatorma-qator o&#39;qiymiz:</p>
+<ul>
+<li><code>i = 1</code> — sanoq boshlanadigan son. <code>i</code> bu yerda — sanagich: 5-darsdagi kabi, sanaydigan o&#39;zgaruvchi. Faqat bu safar u noldan emas, 1 dan boshlanadi.</li>
+<li><code>while i &lt;= 5:</code> — «toki <code>i</code> 5 dan oshmagan ekan». Shart — 4-darsdagi oddiy taqqoslash.</li>
+<li>Blokda ikki qator bor. <code>print(i)</code> sonni chiqaradi. <code>i = i + 1</code> uni bittaga oshiradi — 2-darsdagi <code>yosh = yosh + 1</code> kabi. Buni qisqaroq yozsa ham bo&#39;ladi: <code>i += 1</code>.</li>
+<li><code>print(&quot;Tamom!&quot;)</code> chekinishsiz yozilgan: u blokda emas, shuning uchun bir marta, sikl tugagandan keyin bajarildi.</li>
+</ul>
+<p>Takrorlanishlarni birma-bir kuzatamiz:</p>
+<ul>
+<li><code>i</code> — 1: <code>1 &lt;= 5</code> — <code>True</code>. Ekranga <code>1</code> chiqadi, <code>i</code> 2 ga aylanadi.</li>
+<li><code>i</code> — 2: <code>True</code>. Ekranga <code>2</code> chiqadi, <code>i</code> — 3.</li>
+<li><code>i</code> — 3: <code>True</code>. Ekranga <code>3</code> chiqadi, <code>i</code> — 4.</li>
+<li><code>i</code> — 4: <code>True</code>. Ekranga <code>4</code> chiqadi, <code>i</code> — 5.</li>
+<li><code>i</code> — 5: <code>5 &lt;= 5</code> — <code>True</code>. Ekranga <code>5</code> chiqadi, <code>i</code> — 6.</li>
+<li><code>i</code> — 6: <code>6 &lt;= 5</code> — <code>False</code>. Sikl tugaydi, Python <code>print(&quot;Tamom!&quot;)</code> ga o&#39;tadi.</li>
+</ul>
+<p>Shart olti marta tekshirildi, blok esa besh marta ishladi: oltinchi tekshiruv siklni to&#39;xtatdi. Sikldan keyin <code>i</code> ning qiymati — 6.</p>
+<p>Bu dasturda sanoq uchun uch ish qilindi:</p>
+<ol>
+<li><strong>Sikldan oldin</strong> — boshlang&#39;ich qiymat: <code>i = 1</code>.</li>
+<li><strong><code>while</code> qatorida</strong> — shart: <code>i &lt;= 5</code>.</li>
+<li><strong>Blok ichida</strong> — o&#39;zgartirish: <code>i = i + 1</code>.</li>
+</ol>
+<p>Uchalasi ham kerak. Bittasi tushib qolsa nima bo&#39;lishini «Cheksiz sikl» bo&#39;limida ko&#39;ramiz.</p>
+<p>Xuddi shu ishni <code>for</code> bilan yozamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>sanoq_for.py</code></p><pre><code class="language-python">for i in range(1, 6):
+    print(i)
+print(&quot;Tamom!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python sanoq_for.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>1
+2
+3
+4
+5
+Tamom!
+</samp></pre></div>
+<p>Natija o&#39;sha, kod esa qisqaroq. O&#39;sha uch ish bu yerda ham bor, lekin uchalasini <code>for</code> bilan <code>range(1, 6)</code> o&#39;zi bajaradi: sikl o&#39;zgaruvchisiga boshlang&#39;ich sonni yozadi, har bir takrorlanishdan oldin navbatdagisini beradi va sonlar tugaganda to&#39;xtaydi. Unutib qo&#39;yadigan narsaning o&#39;zi yo&#39;q. Shuning uchun <strong>takrorlanishlar soni oldindan ma&#39;lum bo&#39;lsa, <code>for</code> yoziladi.</strong> <code>while</code> esa bu son oldindan ma&#39;lum bo&#39;lmagan joyda kerak — keyingi bo&#39;limdan boshlab shunday misollarni ko&#39;ramiz.</p>
+<p><code>while</code> haqida yana ikki narsani bilib qo&#39;ying:</p>
+<ul>
+<li>Shart blokdan <strong>oldin</strong> tekshiriladi. Birinchi tekshiruvdayoq <code>False</code> chiqsa, blok bir marta ham ishlamaydi: <code>sanoq.py</code> ning birinchi qatorini <code>i = 10</code> deb o&#39;zgartirsangiz, ekranga faqat <code>Tamom!</code> chiqadi.</li>
+<li>Blokdagi qatorlarning tartibi muhim. <code>print(i)</code> bilan <code>i = i + 1</code> ning o&#39;rnini almashtirsangiz, son avval oshadi, keyin chiqadi: ekranda 1 dan 5 gacha emas, 2 dan 6 gacha bo&#39;lgan sonlar paydo bo&#39;ladi.</li>
+</ul>
+<h2 id="takrorlanishlar-soni-oldindan-ma-39-lum-bo-39-lmaganda">Takrorlanishlar soni oldindan ma&#39;lum bo&#39;lmaganda</h2>
+<p>Sardor velosiped olmoqchi: u 3 000 000 so&#39;m turadi. Sardor har oy 250 000 so&#39;m yig&#39;adi. Pul necha oyda yig&#39;iladi?</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>jamgarma.py</code></p><pre><code class="language-python">pul = 0
+oy = 0
+while pul &lt; 3000000:
+    pul = pul + 250000
+    oy = oy + 1
+print(f&quot;{oy} oy kerak&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python jamgarma.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>12 oy kerak
+</samp></pre></div>
+<ul>
+<li><code>pul</code> — yig&#39;ilgan pul, <code>oy</code> — o&#39;tgan oylar soni. Hali hech narsa yig&#39;ilmagan, shuning uchun ikkalasi ham noldan boshlanadi.</li>
+<li><code>while pul &lt; 3000000:</code> — «toki pul 3 000 000 dan kam ekan».</li>
+<li>Blok — bitta oy: pulga 250 000 qo&#39;shiladi (5-darsdagi yig&#39;indi kabi), <code>oy</code> esa bittaga oshadi.</li>
+<li>Sikl tugagach, oxirgi qator javobni 3-darsdagi f-satr bilan chiqaradi.</li>
+</ul>
+<p>E&#39;tibor bering: 12 sonini kodning hech qayeriga yozmadik. <code>for</code> da takrorlanishlar sonini biz berar edik: <code>range(12)</code>. Bu yerda esa uni dasturning o&#39;zi topdi: <code>oy</code> — sikl necha marta aylanganini sanab turgan sanagich.</p>
+<p>Sikl ichida nima bo&#39;lganini ko&#39;rish uchun 5-darsdagi usulni qo&#39;llaymiz: blokning oxiriga yana bitta <code>print()</code> qo&#39;shamiz.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>jamgarma_oylar.py</code></p><pre><code class="language-python">pul = 0
+oy = 0
+while pul &lt; 3000000:
+    pul = pul + 250000
+    oy = oy + 1
+    print(f&quot;{oy}-oy: {pul} so&#39;m&quot;)
+print(f&quot;{oy} oy kerak&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python jamgarma_oylar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>1-oy: 250000 so&#39;m
+2-oy: 500000 so&#39;m
+3-oy: 750000 so&#39;m
+4-oy: 1000000 so&#39;m
+5-oy: 1250000 so&#39;m
+6-oy: 1500000 so&#39;m
+7-oy: 1750000 so&#39;m
+8-oy: 2000000 so&#39;m
+9-oy: 2250000 so&#39;m
+10-oy: 2500000 so&#39;m
+11-oy: 2750000 so&#39;m
+12-oy: 3000000 so&#39;m
+12 oy kerak
+</samp></pre></div>
+<p>12-oyda pul roppa-rosa 3 000 000 so&#39;mga yetdi. Shundan keyin Python yana <code>while</code> qatoriga qaytdi: <code>3000000 &lt; 3000000</code> — <code>False</code>. Sikl to&#39;xtadi.</p>
+<p>Velosiped 3 100 000 so&#39;m tursa-chi? Sonni o&#39;zgartirib ko&#39;ring: 13 oy chiqadi. 12-oydan keyin pul hali yetmaydi, shuning uchun sikl yana bir marta aylanadi.</p>
+<p>Bu masalani bo&#39;lish bilan ham yechsa bo&#39;lardi: 3 000 000 / 250 000 = 12. Keyingi masalada esa bunday tayyor amal yo&#39;q. Bir millionni ikkiga bo&#39;lamiz, chiqqan sonni yana ikkiga bo&#39;lamiz va hokazo. Necha qadamdan keyin son 1 dan oshmay qoladi?</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>yarmi.py</code></p><pre><code class="language-python">son = 1000000
+qadam = 0
+while son &gt; 1:
+    son = son / 2
+    qadam = qadam + 1
+print(qadam)
+print(son)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python yarmi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>20
+0.95367431640625
+</samp></pre></div>
+<ul>
+<li><code>while son &gt; 1:</code> — «toki son 1 dan katta ekan».</li>
+<li><code>son = son / 2</code> sonni yarmiga kamaytiradi. 2-darsda ko&#39;rganimizdek, <code>/</code> har doim kasr son beradi, shuning uchun oxirgi natija ham kasr son.</li>
+<li><code>qadam</code> — yana o&#39;sha sanagich: bo&#39;lishlar sonini sanaydi.</li>
+</ul>
+<p>Bir million atigi 20 qadamda 1 dan kichik bo&#39;lib qoldi: 19-qadamdan keyin son hali 1.9 atrofida edi, 20-qadamda esa 0.95 ga tushdi. Har qadamda yarmi yo&#39;qolsa, juda katta son ham tez tugaydi. Nega aynan 20 ekanini «Matematika asoslari» kursida tushuntiramiz.</p>
+<h2 id="to-39-g-39-ri-javob-kelguncha-so-39-raymiz">To&#39;g&#39;ri javob kelguncha so&#39;raymiz</h2>
+<p>4-darsdagi <code>parol.py</code> parolni bir marta so&#39;rar edi: noto&#39;g&#39;ri bo&#39;lsa, <code>Parol noto&#39;g&#39;ri.</code> deb chiqarardi-yu, tugardi. Haqiqiy dasturlar bunday qilmaydi: ular yana so&#39;raydi. Foydalanuvchi nechanchi urinishda to&#39;g&#39;ri yozishini esa hech kim bilmaydi — demak, bu <code>while</code> ning ishi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>parol_qayta.py</code></p><pre><code class="language-python">parol = input(&quot;Parol: &quot;)
+while parol != &quot;Anor2026&quot;:
+    print(&quot;Parol noto&#39;g&#39;ri.&quot;)
+    parol = input(&quot;Parol: &quot;)
+print(&quot;Xush kelibsiz!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python parol_qayta.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Parol: <kbd>anor2026</kbd>
+Parol noto&#39;g&#39;ri.
+Parol: <kbd>Anor2026</kbd>
+Xush kelibsiz!
+</samp></pre></div>
+<ul>
+<li>Birinchi qator parolni birinchi marta so&#39;raydi. Shartda <code>parol</code> bor, demak sikl boshlanishidan oldin unda qiymat turishi kerak.</li>
+<li><code>while parol != &quot;Anor2026&quot;:</code> — «toki parol to&#39;g&#39;ri emas ekan». <code>!=</code> — 4-darsdagi «teng emasmi?» amali.</li>
+<li>Blok ogohlantiradi va <strong>yana so&#39;raydi</strong>: yangi javob o&#39;sha <code>parol</code> nomiga yoziladi. Keyin Python <code>while</code> qatoriga qaytib, endi yangi javobni tekshiradi.</li>
+<li>Parol birinchi urinishdayoq to&#39;g&#39;ri yozilsa, shart darrov <code>False</code> bo&#39;ladi va blok bir marta ham ishlamaydi.</li>
+<li>Blokdagi <code>parol = input(&quot;Parol: &quot;)</code> qatori — bu siklning eng muhim qatori: shartdagi o&#39;zgaruvchi aynan shu yerda o&#39;zgaradi. <code>sanoq.py</code> da bu ishni <code>i = i + 1</code> qilgan edi.</li>
+</ul>
+<p>4-darsda bir va&#39;da bergan edik. O&#39;shanda <code>yosh_sorash.py</code> son o&#39;rniga so&#39;z yozilsa, «Raqam bilan yozing.» deb ogohlantirar va tugar edi; savolni to&#39;g&#39;ri javob kelguncha berishni shu darsga qoldirgan edik. Endi buni qila olamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>yosh_qayta.py</code></p><pre><code class="language-python">javob = input(&quot;Yoshingiz: &quot;)
+while not javob.strip().isdigit():
+    print(&quot;Raqam bilan yozing.&quot;)
+    javob = input(&quot;Yoshingiz: &quot;)
+yosh = int(javob)
+print(f&quot;Kelasi yil: {yosh + 1}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python yosh_qayta.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Yoshingiz: <kbd>o&#39;n olti</kbd>
+Raqam bilan yozing.
+Yoshingiz: <kbd>16 yosh</kbd>
+Raqam bilan yozing.
+Yoshingiz: <kbd>16</kbd>
+Kelasi yil: 17
+</samp></pre></div>
+<ul>
+<li>Shart — 4-darsdagi <code>not</code> bilan: <code>not javob.strip().isdigit()</code> — «toki javob faqat raqamlardan iborat emas ekan». <code>.strip()</code> va <code>.isdigit()</code> — 3-darsdagi metodlar.</li>
+<li>Tuzilishi <code>parol_qayta.py</code> dagidek: sikldan oldin so&#39;raymiz, blok ichida ogohlantirib, yana so&#39;raymiz.</li>
+<li><code>int(javob)</code> sikldan <strong>keyin</strong> turibdi. Python bu qatorga faqat shart <code>False</code> bo&#39;lgandagina yetib keladi, ya&#39;ni javob raqamlardan iborat ekani aniq bo&#39;lganda. Demak, foydalanuvchi so&#39;z yozganda ham, hech narsa yozmay Enter bosganda ham dastur endi <code>ValueError</code> bilan to&#39;xtamaydi.</li>
+</ul>
+<p>Bu — <code>while</code> ning foydali xususiyati: sikl sharti <code>False</code> bo&#39;lib tugagan bo&#39;lsa, undan keyingi qatorda shu shart bajarilmagani aniq.</p>
+<h2 id="while-true-va-break">while True va break</h2>
+<p>Oxirgi ikki dasturda bitta noqulaylik bor: <code>input()</code> qatori ikki marta yozilgan — sikldan oldin va blok ichida. Savolning matnini o&#39;zgartirmoqchi bo&#39;lsak, ikki joyni tuzatamiz; bittasini unutsak, dastur birinchi safar bir xil, keyingi safarlar boshqa xil so&#39;raydi.</p>
+<p>Buni boshqacha yozish mumkin. Siklning shartini «doim rost» qilib qo&#39;yamiz, qachon to&#39;xtashni esa blokning ichida, kerakli joyda o&#39;zimiz aytamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>parol_sorash.py</code></p><pre><code class="language-python">while True:
+    parol = input(&quot;Parol: &quot;)
+    if parol == &quot;Anor2026&quot;:
+        break
+print(&quot;Xush kelibsiz!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python parol_sorash.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Parol: <kbd>olma</kbd>
+Parol: <kbd>anor2026</kbd>
+Parol: <kbd>Anor2026</kbd>
+Xush kelibsiz!
+</samp></pre></div>
+<ul>
+<li><code>while True:</code> — shart o&#39;rnida tayyor <code>True</code> turibdi. U hech qachon <code>False</code> bo&#39;lmaydi, demak bu siklni shartning o&#39;zi hech qachon to&#39;xtatmaydi.</li>
+<li><code>break</code> — inglizcha «uz», «to&#39;xtat». Python <code>break</code> ga yetganda siklni shu zahoti tugatadi va blokdan keyingi birinchi qatorga o&#39;tadi: bu yerda — <code>print(&quot;Xush kelibsiz!&quot;)</code> ga.</li>
+<li><code>break</code> — <code>if</code> ning blokida, sakkizta bo&#39;sh joy bilan yozilgan: u faqat parol to&#39;g&#39;ri bo&#39;lganda bajariladi. Parol noto&#39;g&#39;ri bo&#39;lsa, <code>if</code> bloki tashlab o&#39;tiladi, sikl bloki tugaydi va Python yana <code>while</code> qatoriga qaytadi.</li>
+<li><code>input()</code> endi bitta: har bir takrorlanish savoldan boshlanadi.</li>
+</ul>
+<p>Bu siklni shunday o&#39;qish mumkin: «to&#39;xtovsiz so&#39;rayver; parol to&#39;g&#39;ri chiqsa — to&#39;xta».</p>
+<p>Noto&#39;g&#39;ri javobdan keyin ogohlantirish ham chiqsin desangiz, sikl blokining oxiriga — <code>if</code> bilan bir ustunda — <code>print(&quot;Parol noto&#39;g&#39;ri.&quot;)</code> qatorini qo&#39;shing. <code>break</code> ishlagan takrorlanishda Python bu qatorga yetib bormaydi, qolgan hamma takrorlanishlarda esa uni bajaradi. Buni o&#39;zingiz sinab ko&#39;ring.</p>
+<h3 id="tamom-deyilguncha">«tamom» deyilguncha</h3>
+<p><code>while True</code> va <code>break</code> foydalanuvchining o&#39;zi «bo&#39;ldi» deguncha ishlaydigan dasturlar uchun juda qulay. Bozordagi sotuvchiga yordam beramiz. Olmaning kilosi — 12 000 so&#39;m. Dastur har bir xaridor necha kilo olishini so&#39;raydi va summani aytadi. Sotuvchi <code>tamom</code> deb yozganda ish tugaydi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>tarozi.py</code></p><pre><code class="language-python">narx = 12000
+while True:
+    javob = input(&quot;Necha kg? &quot;)
+    if javob == &quot;tamom&quot;:
+        break
+    summa = int(javob) * narx
+    print(f&quot;{summa} so&#39;m&quot;)
+print(&quot;Savdo tugadi.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python tarozi.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Necha kg? <kbd>2</kbd>
+24000 so&#39;m
+Necha kg? <kbd>5</kbd>
+60000 so&#39;m
+Necha kg? <kbd>tamom</kbd>
+Savdo tugadi.
+</samp></pre></div>
+<ul>
+<li>Blokdagi tartibga qarang: avval <strong>so&#39;raymiz</strong>, keyin <strong>tekshiramiz</strong>, shundan keyingina <strong>hisoblaymiz</strong>.</li>
+<li><code>break</code> hisobdan oldin turibdi. <code>tamom</code> so&#39;zi kelganda sikl shu zahoti tugaydi va bu so&#39;z <code>int()</code> ga yetib bormaydi. Tekshiruv hisobdan keyin tursa, <code>int(&quot;tamom&quot;)</code> dasturni 2-darsdagi <code>ValueError</code> bilan to&#39;xtatar edi.</li>
+<li>Bugun nechta xaridor kelishini hech kim bilmaydi: ikkita bo&#39;lsa ham, ikki yuzta bo&#39;lsa ham, dastur o&#39;sha sakkiz qatorligicha qoladi.</li>
+</ul>
+<p>Keyingi darsda foydalanuvchi yozgan javoblarni ro&#39;yxatga yig&#39;ishda aynan shu qolipdan foydalanamiz.</p>
+<h3 id="continue-shu-takrorlanishni-tashlab-o-39-tamiz">continue: shu takrorlanishni tashlab o&#39;tamiz</h3>
+<p><code>tarozi.py</code> ning ikki kamchiligi bor.</p>
+<p>Birinchisi: u <code>tamom</code> so&#39;zini faqat harfma-harf shunday yozilgandagina taniydi. Telefon klaviaturasi esa birinchi harfni o&#39;zi katta qilib yuboradi: <code>Tamom</code>. Dastur uchun bu — boshqa so&#39;z: u <code>break</code> dan o&#39;tib ketadi, <code>int()</code> ga yetib boradi va dasturni <code>ValueError</code> bilan to&#39;xtatadi. Davosi 4-darsdan tanish: javobni taqqoslashdan oldin <code>.strip()</code> va <code>.lower()</code> bilan tozalaymiz.</p>
+<p>Ikkinchisi: sotuvchi adashib <code>2</code> o&#39;rniga <code>ikki</code> deb yozsa ham o&#39;sha <code>ValueError</code> chiqadi — savdo ham to&#39;xtaydi. Bunday javobni tashlab o&#39;tib, savolni qaytadan bersak yaxshi bo&#39;lardi.</p>
+<p><code>break</code> siklni butunlay tugatadi. <code>continue</code> esa — inglizcha «davom et» — faqat <strong>shu takrorlanishni</strong> tugatadi: blokning qolgan qatorlari tashlab o&#39;tiladi va Python <code>while</code> qatoriga qaytadi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>tarozi_tekshir.py</code></p><pre><code class="language-python">narx = 12000
+while True:
+    javob = input(&quot;Necha kg? &quot;)
+    javob = javob.strip().lower()
+    if javob == &quot;tamom&quot;:
+        break
+    if not javob.isdigit():
+        print(&quot;Raqam bilan yozing.&quot;)
+        continue
+    summa = int(javob) * narx
+    print(f&quot;{summa} so&#39;m&quot;)
+print(&quot;Savdo tugadi.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python tarozi_tekshir.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Necha kg? <kbd>ikki</kbd>
+Raqam bilan yozing.
+Necha kg? <kbd>2</kbd>
+24000 so&#39;m
+Necha kg? <kbd>Tamom</kbd>
+Savdo tugadi.
+</samp></pre></div>
+<ul>
+<li>Blokning ikkinchi qatori javobni tozalaydi: ortiqcha bo&#39;sh joylar olib tashlanadi, harflar kichrayadi. Shuning uchun oxirgi javob — <code>Tamom</code> — ham siklni to&#39;xtatdi.</li>
+<li><code>ikki</code> — <code>tamom</code> emas, demak birinchi <code>if</code> o&#39;tkazib yuboradi. Ikkinchi <code>if</code> uni ushlaydi: javob raqamlardan iborat emas. Dastur ogohlantiradi, <code>continue</code> esa hisob turgan ikki qatorni tashlab, keyingi takrorlanishga o&#39;tadi: savol yana beriladi.</li>
+<li><code>2</code> ikkala <code>if</code> dan ham o&#39;tadi va hisobga yetib boradi.</li>
+<li>3-darsda ko&#39;rganimizdek, <code>.isdigit()</code> nuqtali sonni ham o&#39;tkazmaydi: <code>2.5</code> deb yozilsa, dastur yana «Raqam bilan yozing.» deydi. Bu dastur faqat butun kilolarni hisoblaydi.</li>
+<li>Farqni eslab qoling: <code>break</code> dan keyin Python <strong>blokdan keyingi</strong> qatorga o&#39;tadi, <code>continue</code> dan keyin esa <strong><code>while</code> qatoriga</strong> qaytadi.</li>
+</ul>
+<p><code>break</code> va <code>continue</code> <code>for</code> siklida ham xuddi shunday ishlaydi. Faqat bir narsadan ehtiyot bo&#39;ling: sanagichli <code>while</code> da <code>continue</code> sanagichni o&#39;zgartiradigan qatordan oldin tursa, u qator ham tashlab o&#39;tiladi — sanagich o&#39;zgarmay qoladi va sikl hech qachon tugamaydi.</p>
+<h3 id="o-39-yin-sonni-top">O&#39;yin: «Sonni top»</h3>
+<p>Endi o&#39;yin yozish uchun hamma narsa bor. Dastur 1 dan 100 gacha bo&#39;lgan bitta sonni «o&#39;ylaydi», o&#39;yinchi uni topadi. Har bir urinishdan keyin dastur yordam beradi: o&#39;ylangan son kattaroqmi yoki kichikroqmi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>son_top.py</code></p><pre><code class="language-python">sir = 37
+while True:
+    javob = int(input(&quot;Son: &quot;))
+    if javob &lt; sir:
+        print(&quot;Yo&#39;q, kattaroq.&quot;)
+    elif javob &gt; sir:
+        print(&quot;Yo&#39;q, kichikroq.&quot;)
+    else:
+        print(&quot;Topdingiz!&quot;)
+        break
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python son_top.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Son: <kbd>50</kbd>
+Yo&#39;q, kichikroq.
+Son: <kbd>25</kbd>
+Yo&#39;q, kattaroq.
+Son: <kbd>37</kbd>
+Topdingiz!
+</samp></pre></div>
+<ul>
+<li><code>sir = 37</code> — o&#39;ylangan son. O&#39;yinchi uni bilmasligi kerak: sonni o&#39;zingiz tanlab, dasturni do&#39;stingizga o&#39;ynating.</li>
+<li><code>int(input(&quot;Son: &quot;))</code> — javob darrov butun songa aylantiriladi: sonlarni <code>&lt;</code> va <code>&gt;</code> bilan taqqoslaymiz.</li>
+<li>Sikl ichida 4-darsdagi zanjir turibdi. Javob kichik bo&#39;lsa — «kattaroq», katta bo&#39;lsa — «kichikroq» deymiz. Ikkalasi ham bo&#39;lmasa, bitta imkoniyat qoladi: javob <code>sir</code> ga teng. Shu yerda — va faqat shu yerda — <code>break</code> turibdi.</li>
+<li>Dastur o&#39;yinchi necha marta urinishini bilmaydi: uch martami, o&#39;n martami — sikl son topilguncha aylanadi.</li>
+</ul>
+<p>O&#39;ynab ko&#39;rsangiz, eng yaxshi usulni o&#39;zingiz topasiz: har safar qolgan oraliqning o&#39;rtasidagi sonni aytish. Shunda har bir javob oraliqni yarmiga qisqartiradi — <code>yarmi.py</code> dagi kabi — va 1 dan 100 gacha bo&#39;lgan istalgan sonni ko&#39;pi bilan 7 urinishda topasiz.</p>
+<p>Uch narsani bilib qo&#39;ying:</p>
+<ul>
+<li>Son o&#39;rniga so&#39;z yozilsa yoki hech narsa yozmay Enter bosilsa, <code>int()</code> dasturni 2-darsdagi <code>ValueError</code> bilan to&#39;xtatadi va o&#39;yin uziladi. Davosi shu darsda bor: <code>yosh_qayta.py</code> va <code>tarozi_tekshir.py</code> dagi <code>.isdigit()</code> tekshiruvi. Uni o&#39;zingiz qo&#39;shib ko&#39;ring.</li>
+<li>Telefonda, Programiz sahifasida o&#39;ynayotgan bo&#39;lsangiz, uzoq o&#39;ylab qolmang: javob bir-ikki daqiqa yozilmasa, sayt dasturni o&#39;zi tugatadi va <code>=== Session Ended Due To Inactivity ===</code> degan yozuv chiqadi. Bu xato emas: Run tugmasini bosib, qaytadan boshlang.</li>
+<li>Hozircha son kodning o&#39;ziga yozilgan, shuning uchun dastur muallifi javobni biladi. 11-darsda <code>sir = 37</code> qatorini o&#39;zgartiramiz: sonni har safar Python&#39;ning o&#39;zi tasodifiy tanlaydi.</li>
+</ul>
+<h2 id="cheksiz-sikl-va-ctrl-c">Cheksiz sikl va Ctrl+C</h2>
+<p><code>while True</code> — ataylab to&#39;xtovsiz qilingan sikl: undan chiqish yo&#39;li — <code>break</code> — bor. Lekin sikl bexosdan ham to&#39;xtovsiz bo&#39;lib qolishi mumkin: sharti hech qachon <code>False</code> bo&#39;lmaydi, <code>break</code> esa yo&#39;q. Bunday sikl <strong>cheksiz sikl</strong> (infinite loop) deyiladi.</p>
+<p><code>sanoq.py</code> dan bitta qatorni — <code>i = i + 1</code> ni — olib tashlaymiz. Bu dastur o&#39;zi to&#39;xtamaydi, shuning uchun uni ishga tushirishdan oldin qanday to&#39;xtatishni bilib oling: <strong>klaviaturada Ctrl tugmasini bosib turib, C ni bosing.</strong> Bu qisqacha Ctrl+C deb yoziladi; 5-darsda uni bir marta tilga olgan edik. Telefonda bo&#39;lsangiz, avval shu bo&#39;limning oxirini o&#39;qing.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>cheksiz.py</code></p><pre><code class="language-python">i = 1
+while i &lt;= 5:
+    print(i)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python cheksiz.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>1
+1
+1
+1
+^CTraceback (most recent call last):
+  File &quot;/home/ali/darslar/cheksiz.py&quot;, line 3, in &lt;module&gt;
+    print(i)
+    ~~~~~^^^
+KeyboardInterrupt
+</samp></pre></div>
+<p><code>i</code> ni endi hech narsa o&#39;zgartirmaydi: u 1 ligicha qoladi, <code>1 &lt;= 5</code> esa har safar <code>True</code>. Ekranda <code>1</code> lar to&#39;xtovsiz oqadi: kompyuter bir soniyada minglab qator chiqaradi, eskilari yuqoriga chiqib ketadi. Yuqorida faqat eng oxirgi qatorlar ko&#39;rsatilgan: ulardan oldin minglab shunday <code>1</code> lar chiqqan, eng oxirida esa biz Ctrl+C ni bosganmiz.</p>
+<ul>
+<li>Ctrl+C dan oldin terminal oynasiga sichqoncha bilan bir marta bosing: tugmalar o&#39;sha oynaga borishi kerak. Dastur birinchi bosishda to&#39;xtamasa, yana bosing.</li>
+<li>macOS&#39;da ham Command emas, aynan Control (Ctrl) tugmasi bosiladi.</li>
+<li><code>^C</code> — Linux terminali Ctrl+C bosilganini shunday ko&#39;rsatadi; biz shu yerda sinab ko&#39;rdik. Boshqa tizimda, masalan, Windows&#39;da bu yozuv boshqa joyda chiqishi yoki umuman chiqmasligi mumkin. Muhimi — oxirgi qator.</li>
+<li><code>KeyboardInterrupt</code> — «klaviaturadan to&#39;xtatildi». Bu sizning xatoyingiz haqidagi xabar emas: Python buyrug&#39;ingizni bajardi va shuni aytyapti.</li>
+<li>Undan yuqoridagi qatorlar dastur to&#39;xtatilgan paytda qaysi qatorda turganini ko&#39;rsatadi. Sizda bu boshqa qator bo&#39;lishi mumkin: Ctrl+C dasturni qayerda tutib olsa, o&#39;sha.</li>
+</ul>
+<p>Yana uch narsani bilib qo&#39;ying:</p>
+<ul>
+<li><strong>Sikl ichida <code>print()</code> bo&#39;lmasa, ekranda hech narsa ko&#39;rinmaydi.</strong> Dastur «qotib qolgandek» turadi, terminal esa yangi buyruqni qabul qilmaydi. Aslida dastur ishlayapti — to&#39;xtovsiz aylanyapti. Davosi o&#39;sha: Ctrl+C.</li>
+<li><strong>Ctrl+C <code>input()</code> javob kutib turgan dasturni ham to&#39;xtatadi.</strong> <code>parol_sorash.py</code> dan parolni bilmay turib chiqishning yo&#39;li — shu.</li>
+<li><strong>Cheksiz sikl kompyuterga zarar yetkazmaydi.</strong> Bu — har bir dasturchining boshidan o&#39;tadigan oddiy xato: dasturni to&#39;xtating, shartdagi o&#39;zgaruvchi blok ichida o&#39;zgaryaptimi-yo&#39;qmi, shuni tekshiring va kodni tuzating.</li>
+</ul>
+<p><strong>Telefonda.</strong> Telefon klaviaturasida Ctrl tugmasi yo&#39;q, lekin «Boshlashdan oldin» bo&#39;limidagi Programiz sahifasida dasturni saytning o&#39;zi to&#39;xtatadi. Biz sinab ko&#39;rganimizda shunday bo&#39;ldi:</p>
+<ul>
+<li><code>cheksiz.py</code> bir necha soniyadan keyin to&#39;xtadi va natijaning oxirida <code>=== Execution Halted ===</code> («bajarish to&#39;xtatildi») degan yozuv chiqdi.</li>
+<li>Ekranga hech narsa chiqarmaydigan cheksiz siklni sayt bir-ikki daqiqadan keyin to&#39;xtatdi. Yozuvi boshqacha: <code>=== Session Ended Due To Inactivity ===</code> («seans harakatsizlik sababli tugadi»).</li>
+<li><code>input()</code> da javob kutib turgan dastur ham bir-ikki daqiqa javobsiz qolgach, shu ikkinchi yozuv bilan tugadi. <code>parol_sorash.py</code> dan parolni bilmay turib chiqishning telefondagi yo&#39;li — shu.</li>
+</ul>
+<p>Dastur ishlab turgan paytda Run tugmasi bosilmaydi. Yozuv chiqishini kuting, keyin kodni tuzatib, Run tugmasini qayta bosing. Sahifani yangilamang: yozgan kodingiz o&#39;chib ketishi mumkin.</p>
+<h2 id="for-yoki-while">for yoki while?</h2>
+<p>Ikki sikl ham blokni takrorlaydi. Qaysi birini tanlash uchun o&#39;zingizga bitta savol bering: <strong>takrorlanishlar soni sikl boshlanishidan oldin ma&#39;lummi?</strong></p>
+<ul>
+<li><strong>Ma&#39;lum bo&#39;lsa — <code>for</code>.</strong> «Besh marta», «1 dan 100 gacha», «<code>n</code> marta» (<code>n</code> ni foydalanuvchi aytsa ham), «satrning har bir simvoli uchun».</li>
+<li><strong>Ma&#39;lum bo&#39;lmasa — <code>while</code>.</strong> «Pul yetguncha», «to&#39;g&#39;ri javob kelguncha», «foydalanuvchi <code>tamom</code> deguncha», «son topilguncha».</li>
+</ul>
+<p>Masalani o&#39;zbekcha aytib ko&#39;ring. Unda «har bir ... uchun» yoki «... marta» degan so&#39;zlar bo&#39;lsa, bu — <code>for</code>. «...guncha» yoki «toki ...» bo&#39;lsa — <code>while</code>.</p>
+<p>Faqat bir narsaga e&#39;tibor bering. «...guncha» sikl qachon <strong>to&#39;xtashini</strong> aytadi, <code>while</code> dan keyin esa sikl qachon <strong>davom etishi</strong> yoziladi — ya&#39;ni buning teskarisi:</p>
+<ul>
+<li>«pul 3 000 000 ga yetguncha» — <code>while pul &lt; 3000000:</code>, ya&#39;ni «toki pul kam ekan»;</li>
+<li>«to&#39;g&#39;ri parol kelguncha» — <code>while parol != &quot;Anor2026&quot;:</code>, ya&#39;ni «toki parol noto&#39;g&#39;ri ekan».</li>
+</ul>
+<p><code>while</code> ga to&#39;xtash shartining o&#39;zini yozib yuborsangiz, dastur teskari ishlaydi. <code>jamgarma.py</code> da <code>while pul &gt;= 3000000:</code> deb yozilsa, blok bir marta ham ishlamaydi va <code>0 oy kerak</code> chiqadi. <code>parol_qayta.py</code> da <code>while parol == &quot;Anor2026&quot;:</code> deb yozilsa, dastur noto&#39;g&#39;ri parolga ham darrov <code>Xush kelibsiz!</code> deydi.</p>
+<p><code>while True</code> da esa aksincha: <code>if</code> ga aynan to&#39;xtash sharti yoziladi, chunki uning blokida <code>break</code> turibdi — <code>if parol == &quot;Anor2026&quot;:</code>.</p>
+<p><code>sanoq.py</code> da ko&#39;rganimizdek, <code>for</code> ning ishini <code>while</code> bilan ham yozsa bo&#39;ladi. Lekin ikkalasi ham to&#39;g&#39;ri kelgan joyda <code>for</code> ni tanlang: u qisqaroq va <code>range()</code> bilan hech qachon cheksiz bo&#39;lib qolmaydi.</p>
+<h2 id="ko-39-p-uchraydigan-xatolar">Ko&#39;p uchraydigan xatolar</h2>
+<p><strong>1. Shartdagi o&#39;zgaruvchi blok ichida o&#39;zgarmaydi.</strong> Bu — cheksiz siklning eng ko&#39;p uchraydigan sababi. <code>cheksiz.py</code> da <code>i = i + 1</code> qatori unutilgan edi. Savol beradigan siklda esa ko&#39;pincha blok ichidagi <code>input()</code> unutiladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_cheksiz.py</code></p><pre><code class="language-python">parol = input(&quot;Parol: &quot;)
+while parol != &quot;Anor2026&quot;:
+    print(&quot;Parol noto&#39;g&#39;ri.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_cheksiz.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Parol: <kbd>olma</kbd>
+Parol noto&#39;g&#39;ri.
+Parol noto&#39;g&#39;ri.
+Parol noto&#39;g&#39;ri.
+Parol noto&#39;g&#39;ri.
+</samp></pre></div>
+<p>Dastur parolni bir marta so&#39;raydi. Noto&#39;g&#39;ri yozsangiz, <code>Parol noto&#39;g&#39;ri.</code> qatori to&#39;xtovsiz chiqaveradi (yuqorida — faqat boshi): <code>parol</code> ga yangi javob yozilmaydi va shart o&#39;sha eski javobni qayta-qayta tekshiradi. Ctrl+C bilan to&#39;xtating va blokning oxiriga <code>parol = input(&quot;Parol: &quot;)</code> qatorini qo&#39;shing.</p>
+<p>O&#39;zgartiradigan qator yozilgan, lekin chekinishsiz qolgan bo&#39;lsa ham natija shu: u blokdan tashqarida turadi va Python unga hech qachon yetib bormaydi. O&#39;zgarish noto&#39;g&#39;ri tomonga ketsa ham shunday: <code>while i &lt;= 5:</code> siklida <code>i = i - 1</code> deb yozilsa, <code>i</code> kichrayib boraveradi va 5 dan hech qachon oshmaydi.</p>
+<p><strong>2. Javob songa aylantirilmagan.</strong> <code>son_top.py</code> ning uchinchi qatoridan <code>int()</code> ni olib tashlaymiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_son_top.py</code></p><pre><code class="language-python">sir = 37
+while True:
+    javob = input(&quot;Son: &quot;)
+    if javob &lt; sir:
+        print(&quot;Yo&#39;q, kattaroq.&quot;)
+    elif javob &gt; sir:
+        print(&quot;Yo&#39;q, kichikroq.&quot;)
+    else:
+        print(&quot;Topdingiz!&quot;)
+        break
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_son_top.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi; ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Son: <kbd>50</kbd>
+Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_son_top.py&quot;, line 4, in &lt;module&gt;
+    if javob &lt; sir:
+       ^^^^^^^^^^^
+TypeError: &#39;&lt;&#39; not supported between instances of &#39;str&#39; and &#39;int&#39;
+</samp></pre></div>
+<p>4-darsdan tanish xato: <code>&#39;&lt;&#39; not supported between instances of &#39;str&#39; and &#39;int&#39;</code> — «<code>str</code> bilan <code>int</code> orasida <code>&lt;</code> amali ishlamaydi». <code>input()</code> har doim satr qaytaradi; <code>javob</code> da <code>50</code> soni emas, <code>&quot;50&quot;</code> satri turibdi. Javobni aylantiring: <code>javob = int(input(&quot;Son: &quot;))</code>.</p>
+<p><code>==</code> va <code>!=</code> bilan bundan ham yomon: ular xato xabari chiqarmaydi. Sikl <code>while javob != sir:</code> deb yozilgan, <code>javob</code> esa satr bo&#39;lsa, shart hech qachon <code>False</code> bo&#39;lmaydi: 4-darsda ko&#39;rganimizdek, satr songa teng emas — <code>&quot;37&quot; != 37</code> har doim <code>True</code>. O&#39;yinchi to&#39;g&#39;ri sonni yozsa ham sikl tugamaydi. Bu ham — cheksiz sikl, faqat sababi boshqa joyda.</p>
+<p><strong>3. <code>&lt;=</code> o&#39;rniga <code>&lt;</code> yozilgan — yoki aksincha.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_kam.py</code></p><pre><code class="language-python">i = 1
+while i &lt; 5:
+    print(i)
+    i = i + 1
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_kam.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>1
+2
+3
+4
+</samp></pre></div>
+<p>Xato xabari yo&#39;q, lekin 5 chiqmadi: <code>i</code> 5 ga yetganda <code>5 &lt; 5</code> — <code>False</code>, sikl bir takrorlanish erta tugadi. «1 dan 5 gacha» — bu <code>i &lt;= 5</code>.</p>
+<p>Teskarisi ham uchraydi: <code>jamgarma.py</code> da <code>pul &lt;= 3000000</code> deb yozilsa, 13 oy chiqadi. 12-oyda pul roppa-rosa yetgan, lekin <code>3000000 &lt;= 3000000</code> — <code>True</code>, va sikl yana bir marta ortiqcha aylanadi.</p>
+<p>4-darsdagi maslahat bu yerda ham o&#39;rinli: chegaradagi qiymatni har doim alohida o&#39;ylab ko&#39;ring. O&#39;zgaruvchi roppa-rosa chegaraga teng bo&#39;lganda shart nima deydi — va siz nima deyishini xohlaysiz?</p>
+<p><strong>4. <code>break</code> sikldan tashqarida yozilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_break.py</code></p><pre><code class="language-python">parol = input(&quot;Parol: &quot;)
+if parol == &quot;Anor2026&quot;:
+    print(&quot;Xush kelibsiz!&quot;)
+    break
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_break.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>  File &quot;/home/ali/darslar/xato_break.py&quot;, line 4
+    break
+    ^^^^^
+SyntaxError: &#39;break&#39; outside loop
+</samp></pre></div>
+<p><code>&#39;break&#39; outside loop</code> — «<code>break</code> sikldan tashqarida». <code>break</code> faqat <code>while</code> yoki <code>for</code> blokining ichida ma&#39;noga ega: u siklni to&#39;xtatadi. Bu yerda esa sikl yo&#39;q — <code>if</code> sikl emas, uning bloki shundoq ham ko&#39;pi bilan bir marta ishlaydi. <code>break</code> ni olib tashlang yoki, savol takrorlanishi kerak bo&#39;lsa, <code>if</code> ni <code>while True:</code> ning ichiga oling.</p>
+<p>Bu — <code>SyntaxError</code>, shuning uchun, 3-darsda ko&#39;rganimizdek, dasturning birorta ham qatori bajarilmadi: parol so&#39;ralmadi ham. <code>continue</code> sikldan tashqarida yozilsa, xabar biroz boshqacha: <code>SyntaxError: &#39;continue&#39; not properly in loop</code>.</p>
+<p><strong>5. <code>break</code> noto&#39;g&#39;ri chekinishda.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_break_joyi.py</code></p><pre><code class="language-python">while True:
+    parol = input(&quot;Parol: &quot;)
+    if parol == &quot;Anor2026&quot;:
+        print(&quot;Xush kelibsiz!&quot;)
+    break
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_break_joyi.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Parol: <kbd>olma</kbd>
+</samp></pre></div>
+<p>Parol noto&#39;g&#39;ri, dastur esa bir marta so&#39;radi-yu, indamay tugadi. <code>break</code> to&#39;rtta bo&#39;sh joy bilan yozilgan: u <code>if</code> ning emas, <code>while</code> ning blokida. Demak, u shartga qaramay, birinchi takrorlanishning oxiridayoq bajariladi va sikl bir martadan ortiq aylanmaydi. <code>break</code> ni <code>if</code> ning blokiga — sakkizta bo&#39;sh joyga — suring.</p>
+<p><strong>6. <code>True</code> kichik harf bilan yozilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_true.py</code></p><pre><code class="language-python">while true:
+    parol = input(&quot;Parol: &quot;)
+    if parol == &quot;Anor2026&quot;:
+        break
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_true.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_true.py&quot;, line 1, in &lt;module&gt;
+    while true:
+          ^^^^
+NameError: name &#39;true&#39; is not defined. Did you mean: &#39;True&#39;?
+</samp></pre></div>
+<p>2-darsdan tanish <code>NameError</code> — nom xatosi. Python uchun <code>true</code> — oddiy nom, bunday o&#39;zgaruvchi esa yo&#39;q. U to&#39;g&#39;risini o&#39;zi taklif qilyapti: <code>Did you mean: &#39;True&#39;?</code> — «<code>True</code> demoqchimidingiz?». <code>True</code> va <code>False</code> katta harf bilan boshlanadi; <code>while</code> esa, aksincha, faqat kichik harflar bilan yoziladi.</p>
+<h2 id="yangi-so-39-zlar">Yangi so&#39;zlar</h2>
+<ul>
+<li><strong>Cheksiz sikl</strong> (infinite loop) — sharti hech qachon <code>False</code> bo&#39;lmaydigan va <code>break</code> bilan ham to&#39;xtatilmaydigan sikl. Ctrl+C bilan to&#39;xtatiladi.</li>
+</ul>
+<h2 id="xulosa">Xulosa</h2>
+<ul>
+<li><code>while shart:</code> o&#39;zidan keyingi blokni shart bajarilar ekan takrorlaydi. Shart har bir takrorlanishdan oldin tekshiriladi; <code>False</code> bo&#39;lganda Python blokdan keyingi qatorga o&#39;tadi.</li>
+<li>Shartdagi o&#39;zgaruvchi sikldan oldin qiymat oladi va blok ichida o&#39;zgaradi. O&#39;zgarmasa, sikl cheksiz bo&#39;lib qoladi; uni Ctrl+C to&#39;xtatadi.</li>
+<li>Takrorlanishlar soni oldindan ma&#39;lum bo&#39;lsa — <code>for</code>, ma&#39;lum bo&#39;lmasa («...guncha») — <code>while</code>. «...guncha» sikl qachon to&#39;xtashini aytadi; <code>while</code> ga esa u qachon davom etishi yoziladi.</li>
+<li><code>while True:</code> va <code>break</code> — «to&#39;xtovsiz takrorla; kerakli paytda to&#39;xta» degan qolip: to&#39;g&#39;ri javob kelguncha yoki foydalanuvchi <code>tamom</code> deguncha so&#39;rash uchun. <code>continue</code> esa faqat shu takrorlanishning qolganini tashlab o&#39;tadi.</li>
+<li><code>input()</code> ning javobi sikl ichida ham satr: son bilan taqqoslashdan oldin uni <code>int()</code> bilan aylantiring.</li>
+</ul>
+<h2 id="vazifalar">Vazifalar</h2>
+<p>Avval o&#39;zingiz yechib ko&#39;ring. Qiynalsangiz, maslahatni oching. Yechimni esa eng oxirida, o&#39;z javobingiz bilan solishtirish uchun oching.</p>
+<h3 id="1-vazifa-orqaga-sanoq">1-vazifa. Orqaga sanoq</h3>
+<p>5-darsning birinchi vazifasida 10 dan 1 gacha <code>for</code> bilan sanagan edik. Bu safar sanoq qaysi sondan boshlanishini foydalanuvchi aytsin, siklni esa <code>while</code> bilan yozing. Oxirida «Start!» chiqsin:</p>
+<pre><code class="language-text">Nechadan? 5
+5
+4
+3
+2
+1
+Start!
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Sanagichni foydalanuvchi aytgan sondan boshlang va har bir takrorlanishda bittaga kamaytiring. Oxirgi chiqadigan son — 1: sikl qaysi shart bajarilar ekan davom etishi kerak? «Start!» bir marta chiqadi, demak u blokdan keyin yoziladi.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>orqaga_sanoq.py</code></p><pre><code class="language-python">son = int(input(&quot;Nechadan? &quot;))
+while son &gt;= 1:
+    print(son)
+    son = son - 1
+print(&quot;Start!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python orqaga_sanoq.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Nechadan? <kbd>5</kbd>
+5
+4
+3
+2
+1
+Start!
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> <code>son</code> foydalanuvchi aytgan sondan boshlanadi. Blok uni chiqaradi va bittaga kamaytiradi. <code>son</code> 1 bo&#39;lganda shart hali <code>True</code>: <code>1 &gt;= 1</code>. Shuning uchun 1 ham chiqadi, keyin <code>son</code> 0 ga aylanadi va <code>0 &gt;= 1</code> siklni to&#39;xtatadi. <code>print(&quot;Start!&quot;)</code> chekinishsiz yozilgan: u bir marta, sikldan keyin bajariladi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Shartni <code>son &gt; 0</code> deb yozsa ham bo&#39;ladi: butun sonlar uchun bu — o&#39;sha shart. Bu vazifada <code>for</code> ham to&#39;g&#39;ri keladi: son kiritilgach, takrorlanishlar soni ma&#39;lum bo&#39;ladi. <code>for i in range(son, 0, -1):</code> va blokda <code>print(i)</code> — 5-darsdagi yechimning o&#39;zi.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>son = son - 1</code> qatorini unutish: <code>son</code> o&#39;zgarmaydi va ekran bitta son bilan to&#39;ladi — cheksiz sikl. <code>son = son + 1</code> deb yozilsa ham shunday: son kamayish o&#39;rniga o&#39;sib boradi va shart doim <code>True</code> bo&#39;lib qoladi. Yana bir xato — <code>while son &gt; 1:</code> sharti: sanoq 2 da to&#39;xtaydi, 1 chiqmaydi.</p>
+</details><h3 id="2-vazifa-nol-kelguncha-qo-39-shamiz">2-vazifa. Nol kelguncha qo&#39;shamiz</h3>
+<p>Dastur foydalanuvchidan butun sonlarni bittalab so&#39;rasin va ularni qo&#39;shib borsin. Foydalanuvchi <code>0</code> yozganda dastur yig&#39;indini chiqarsin va tugasin. Sonlar nechta bo&#39;lishi oldindan ma&#39;lum emas:</p>
+<pre><code class="language-text">Son: 5
+Son: 12
+Son: -3
+Son: 0
+Yig&#39;indi: 14
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Yig&#39;indini 5-darsdagidek sikldan oldin noldan boshlang: <code>jami = 0</code>. Siklni <code>tarozi.py</code> qolipida yozing: <code>while True:</code> ichida avval so&#39;rang, keyin tekshiring — son nolga teng bo&#39;lsa, <code>break</code>; bo&#39;lmasa, uni <code>jami</code> ga qo&#39;shing. Javobni <code>int()</code> bilan aylantirishni unutmang.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>yigindi_nol.py</code></p><pre><code class="language-python">jami = 0
+while True:
+    son = int(input(&quot;Son: &quot;))
+    if son == 0:
+        break
+    jami = jami + son
+print(f&quot;Yig&#39;indi: {jami}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python yigindi_nol.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Son: <kbd>5</kbd>
+Son: <kbd>12</kbd>
+Son: <kbd>-3</kbd>
+Son: <kbd>0</kbd>
+Yig&#39;indi: 14
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> <code>jami</code> sikldan oldin noldan boshlanadi. Har bir takrorlanishda dastur bitta son so&#39;raydi va uni <code>int()</code> bilan butun songa aylantiradi; <code>int()</code> minusni ham tushunadi. Son nol bo&#39;lsa, <code>break</code> siklni tugatadi va Python oxirgi qatorga o&#39;tadi. Aks holda son <code>jami</code> ga qo&#39;shiladi va sikl yana savoldan boshlanadi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> <code>break</code> siz, shart bilan — <code>parol_qayta.py</code> qolipida. Bunda <code>input()</code> ikki marta yoziladi: sikldan oldin va blokning oxirida.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>yigindi_shart.py</code></p><pre><code class="language-python">jami = 0
+son = int(input(&quot;Son: &quot;))
+while son != 0:
+    jami = jami + son
+    son = int(input(&quot;Son: &quot;))
+print(f&quot;Yig&#39;indi: {jami}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python yigindi_shart.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Son: <kbd>5</kbd>
+Son: <kbd>12</kbd>
+Son: <kbd>-3</kbd>
+Son: <kbd>0</kbd>
+Yig&#39;indi: 14
+</samp></pre></div>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>int()</code> ni unutish: unda <code>son</code> — satr, va dastur birinchi javobdayoq <code>jami + son</code> qatorida <code>TypeError</code> bilan to&#39;xtaydi — songa satrni qo&#39;shib bo&#39;lmaydi. Javobni aylantirib, nolni esa satr qilib yozish — <code>if son == &quot;0&quot;:</code> — bundan ham yomon: xato xabari chiqmaydi, lekin son hech qachon satrga teng bo&#39;lmaydi va dastur <code>0</code> yozilganda ham so&#39;rayveradi. Yana bir xato — <code>jami = 0</code> ni siklning ichiga yozish: 5-darsda ko&#39;rganimizdek, yig&#39;indi har bir takrorlanishda qaytadan nolga tushadi.</p>
+</details><h3 id="3-vazifa-besh-urinish">3-vazifa. Besh urinish</h3>
+<p>«Sonni top» o&#39;yinini qiyinlashtiramiz: o&#39;yinchida faqat beshta urinish bo&#39;lsin. Son topilsa, dastur nechanchi urinishda topilganini aytsin:</p>
+<pre><code class="language-text">Son: 50
+Yo&#39;q, kichikroq.
+Son: 25
+Yo&#39;q, kattaroq.
+Son: 37
+Topdingiz!
+Urinish: 3
+</code></pre>
+<p>Besh urinishda ham topilmasa, o&#39;yin tugasin va dastur javobni aytsin:</p>
+<pre><code class="language-text">Son: 1
+Yo&#39;q, kattaroq.
+Son: 2
+Yo&#39;q, kattaroq.
+Son: 3
+Yo&#39;q, kattaroq.
+Son: 4
+Yo&#39;q, kattaroq.
+Son: 5
+Yo&#39;q, kattaroq.
+Urinishlar tugadi.
+Javob: 37
+</code></pre>
+<details>
+<summary>Maslahat</summary><p><code>son_top.py</code> dan boshlang va unga uch narsa qo&#39;shing. Birinchisi — urinishlarni sanaydigan sanagich: u noldan boshlanadi va har bir javobdan keyin bittaga oshadi. Ikkinchisi — shart: <code>while True</code> o&#39;rniga «toki urinishlar beshtadan kam ekan». Endi siklni ikki narsa to&#39;xtata oladi: urinishlarning tugashi (buni shart tekshiradi) va sonning topilishi (buni <code>break</code> bajaradi). Uchinchisi — sikldan keyingi xabar: u faqat son topilmagan bo&#39;lsa chiqishi kerak, shuning uchun oxirgi javobni <code>sir</code> bilan yana bir marta taqqoslang.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>besh_urinish.py</code></p><pre><code class="language-python">sir = 37
+urinish = 0
+while urinish &lt; 5:
+    javob = int(input(&quot;Son: &quot;))
+    urinish = urinish + 1
+    if javob &lt; sir:
+        print(&quot;Yo&#39;q, kattaroq.&quot;)
+    elif javob &gt; sir:
+        print(&quot;Yo&#39;q, kichikroq.&quot;)
+    else:
+        print(&quot;Topdingiz!&quot;)
+        print(&quot;Urinish:&quot;, urinish)
+        break
+if javob != sir:
+    print(&quot;Urinishlar tugadi.&quot;)
+    print(f&quot;Javob: {sir}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python besh_urinish.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Son: <kbd>50</kbd>
+Yo&#39;q, kichikroq.
+Son: <kbd>25</kbd>
+Yo&#39;q, kattaroq.
+Son: <kbd>37</kbd>
+Topdingiz!
+Urinish: 3
+</samp></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python besh_urinish.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Son: <kbd>1</kbd>
+Yo&#39;q, kattaroq.
+Son: <kbd>2</kbd>
+Yo&#39;q, kattaroq.
+Son: <kbd>3</kbd>
+Yo&#39;q, kattaroq.
+Son: <kbd>4</kbd>
+Yo&#39;q, kattaroq.
+Son: <kbd>5</kbd>
+Yo&#39;q, kattaroq.
+Urinishlar tugadi.
+Javob: 37
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> Bu — <code>son_top.py</code>, unga uch narsa qo&#39;shilgan. <code>urinish</code> — sanagich: har bir javobdan keyin bittaga oshadi. <code>while True</code> o&#39;rnida endi shart turibdi: <code>urinish &lt; 5</code>. Sikldan ikki yo&#39;l bilan chiqiladi:</p>
+<ol>
+<li>Son topildi — dastur tabriklaydi, urinish raqamini chiqaradi va <code>break</code> siklni shu zahoti tugatadi.</li>
+<li>Besh urinish tugadi — <code>urinish</code> 5 ga yetadi va <code>5 &lt; 5</code> sharti <code>False</code> bo&#39;ladi.</li>
+</ol>
+<p>Sikldan keyingi kod qaysi yo&#39;l bilan chiqilganini bilmaydi, shuning uchun <code>if javob != sir:</code> buni qaytadan so&#39;raydi: oxirgi javob ham noto&#39;g&#39;ri bo&#39;lsa, demak urinishlar tugagan. Son aynan beshinchi urinishda topilsa ham hammasi to&#39;g&#39;ri ishlaydi: <code>javob</code> <code>sir</code> ga teng, va «Urinishlar tugadi.» chiqmaydi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Urinishlar soni ko&#39;pi bilan beshta ekani oldindan ma&#39;lum — demak, <code>for</code> ham to&#39;g&#39;ri keladi. <code>break</code> unda ham ishlaydi, sanagichni esa <code>range(1, 6)</code> o&#39;zi yuritadi: ikki qator kamayadi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>besh_urinish_for.py</code></p><pre><code class="language-python">sir = 37
+for urinish in range(1, 6):
+    javob = int(input(&quot;Son: &quot;))
+    if javob &lt; sir:
+        print(&quot;Yo&#39;q, kattaroq.&quot;)
+    elif javob &gt; sir:
+        print(&quot;Yo&#39;q, kichikroq.&quot;)
+    else:
+        print(&quot;Topdingiz!&quot;)
+        print(&quot;Urinish:&quot;, urinish)
+        break
+if javob != sir:
+    print(&quot;Urinishlar tugadi.&quot;)
+    print(f&quot;Javob: {sir}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python besh_urinish_for.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Son: <kbd>50</kbd>
+Yo&#39;q, kichikroq.
+Son: <kbd>25</kbd>
+Yo&#39;q, kattaroq.
+Son: <kbd>37</kbd>
+Topdingiz!
+Urinish: 3
+</samp></pre></div>
+<p>«Topdingiz!» ni sikldan keyin chiqarsa ham bo&#39;ladi: unda <code>else</code> blokida faqat <code>break</code> qoladi, sikldan keyin esa <code>if javob == sir:</code> va <code>else:</code> yoziladi. Dasturingiz shunday tuzilgan bo&#39;lsa, u ham to&#39;g&#39;ri.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> Sikldan keyin <code>if urinish == 5:</code> deb tekshirish: «besh urinish o&#39;tgan bo&#39;lsa, demak topilmagan». Son beshinchi urinishda topilganda <code>urinish</code> ham 5 ga teng bo&#39;ladi va g&#39;olibga «Topdingiz!» dan keyin «Urinishlar tugadi.» ham deyiladi. Topilgan-topilmaganini urinishlar soni emas, javobning o&#39;zi aytadi. Yana bir xato — <code>urinish = urinish + 1</code> qatorini blokning oxiriga yozish: son topilgan takrorlanishda <code>break</code> undan oldin ishlaydi, shuning uchun urinish raqami bitta kam chiqadi.</p>
+</details><h2 id="qo-39-shimcha-manbalar">Qo&#39;shimcha manbalar</h2>
+<ul>
+<li><a href="/lessons/python/for-loop/">5-dars: Sikl: for</a> (UZ) — sikl, takrorlanish, sanagich va natijani sikl ichida yig&#39;ish. Shartlar va <code>not</code> — <a href="/lessons/python/conditions/">4-dars: Shartlar</a> da (UZ).</li>
+<li><a href="https://docs.python.org/3/tutorial/introduction.html#tut-firststeps" target="_blank" rel="noopener">The Python Tutorial: «First Steps Towards Programming»</a> (EN; <a href="https://docs.python.org/ru/3/tutorial/introduction.html#tut-firststeps" target="_blank" rel="noopener">ruscha tarjimasi</a> — RU) — Python mualliflarining o&#39;z qo&#39;llanmasi: <code>while</code> sikli Fibonachchi sonlari misolida. Undagi <code>a, b = 0, 1</code> yozuvi bir qatorda ikki o&#39;zgaruvchiga qiymat beradi. <code>break</code> va <code>continue</code> haqida — <a href="https://docs.python.org/3/tutorial/controlflow.html#tut-break" target="_blank" rel="noopener">«break and continue Statements»</a> bo&#39;limida (EN; <a href="https://docs.python.org/ru/3/tutorial/controlflow.html#tut-break" target="_blank" rel="noopener">ruscha tarjimasi</a> — RU); misollari <code>for</code> sikli bilan yozilgan.</li>
+<li><a href="https://python.sariq.dev/while/17-while-loop" target="_blank" rel="noopener">python.sariq.dev: «while tsikli»</a> (UZ) — shu mavzu boshqa muallif bayonida, qo&#39;shimcha mashqlar bilan: Anvar Narzullaevning «Dasturlash asoslari» ochiq kursidan. U yerda sikl «tsikl», cheksiz sikl esa «abadiy tsikl» deb atalgan.</li>
+</ul>
+<p>Havolalar 2026-12-22 da tekshirilgan.</p>
+<p><strong>Keyingi dars:</strong> Ro&#39;yxatlar — ko&#39;p qiymatni bitta nom ostida saqlaymiz: baholar, xaridlar, ismlar.</p>
+</div><p class="v3-muted v3-checked">Bu sahifadagi kod Python 3.15 bilan tekshirilgan: natijalar shu versiyadan olingan. Boshqa versiyada xato xabarlari biroz boshqacha yozilishi mumkin.</p>
+    <nav class="v3-pn" aria-label="Kursdagi darslar">
+      <a class="v3-pn-prev" href="/lessons/python/for-loop/" rel="prev"><small>← Oldingi</small><b>Sikl: for</b></a>
+      <a class="v3-pn-next" href="/lessons/python/lists/" rel="next"><small>Keyingi →</small><b>Ro&#39;yxatlar</b></a>
+    </nav>
+  </div>
+  <aside class="v3-side" aria-labelledby="v3-syl-h">
+    <h2 class="label" id="v3-syl-h"><a href="/lessons/python/">Python asoslari</a> · 12 ta dars</h2>
+    <ol class="v3-syl">
+    <li><a class="v3-syl-row" href="/lessons/python/first-program/"><span class="v3-syl-n">1-dars</span><span class="v3-syl-t">Birinchi dastur</span><span class="v3-syl-d">1:04</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/variables-and-types/"><span class="v3-syl-n">2-dars</span><span class="v3-syl-t">O&#39;zgaruvchilar va ma&#39;lumot turlari</span><span class="v3-syl-d">1:10</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/strings/"><span class="v3-syl-n">3-dars</span><span class="v3-syl-t">Satrlar: matn bilan ishlash</span><span class="v3-syl-d">1:12</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/conditions/"><span class="v3-syl-n">4-dars</span><span class="v3-syl-t">Shartlar: if, elif, else</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/for-loop/"><span class="v3-syl-n">5-dars</span><span class="v3-syl-t">Sikl: for</span><span class="v3-syl-d">1:20</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><span class="v3-syl-row" aria-current="page"><span class="v3-syl-n">6-dars</span><span class="v3-syl-t">Sikl: while</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"></span></span></li><li><a class="v3-syl-row" href="/lessons/python/lists/"><span class="v3-syl-n">7-dars</span><span class="v3-syl-t">Ro&#39;yxatlar</span><span class="v3-syl-d">1:13</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/dictionaries/"><span class="v3-syl-n">8-dars</span><span class="v3-syl-t">Lug&#39;atlar</span><span class="v3-syl-d">1:17</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/functions/"><span class="v3-syl-n">9-dars</span><span class="v3-syl-t">Funksiyalar</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/files/"><span class="v3-syl-n">10-dars</span><span class="v3-syl-t">Fayllar bilan ishlash</span><span class="v3-syl-d">1:08</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/modules-and-pip/"><span class="v3-syl-n">11-dars</span><span class="v3-syl-t">Modullar va pip: tayyor kodni ulaymiz</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/word-count-project/"><span class="v3-syl-n">12-dars</span><span class="v3-syl-t">Kichik loyiha: matndagi so&#39;zlarni sanaymiz</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+  </ol>
+  </aside>
+</div>
+<div class="v3-band"><section class="frame v3-band-in" aria-label="Yangi darslar va yangiliklarni kuzatib boring.">
+  <p>Yangi darslar va yangiliklarni kuzatib boring.</p>
+  <div class="v3-band-btns"><a class="btn btn-blue" href="https://t.me/nfactorialuz" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg> Telegram kanal</a></div>
+</section></div>
+</main>
+<footer class="frame v3-foot" data-tma-hide>
+  <div class="v3-foot-brand">
+    <span class="lockup"><svg class="nf-logo lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/><circle cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span>
+    <span class="v3-foot-tag">Ilm bilan o&#39;s!</span>
+    <ul class="v3-social" aria-label="Ijtimoiy tarmoqlar"><li><a href="https://t.me/nfactorialuz" target="_blank" rel="me noopener" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg></a></li></ul>
+  </div>
+  <nav class="v3-foot-col" aria-label="Kompaniya"><span class="label">Kompaniya</span><a href="/projects/">Loyihalar</a><a href="/about/">Biz haqimizda</a><a href="/contact/">Aloqa</a></nav>
+  <nav class="v3-foot-col" aria-label="Bilim"><span class="label">Bilim</span><a href="/lessons/">Darslar</a><a href="/blog/">Blog</a><a href="/podcast/">Podkast</a><a href="/news/">Yangiliklar</a></nav>
+  <div class="v3-foot-col" data-lang-switch><span class="label">Til</span><a href="/lessons/python/while-loop/" hreflang="uz" lang="uz" data-lang="uz" aria-current="true">O&#39;zbekcha</a></div>
+  <div class="v3-foot-bottom mono"><span>© 2026 nFactorial</span><a href="#top">Tepaga qaytish ↑</a></div>
+</footer>
+</body>
+</html>

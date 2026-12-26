@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funksiyalar — Python asoslari — nFactorial</title>
+<meta name="description" content="Python&#39;da funksiyalar: def va chaqirish, parametr va argument, return bilan print() ning farqi, standart qiymat, mahalliy o&#39;zgaruvchi va faktorial(n) funksiyasi — misollar, vazifalar va yechimlari bilan.">
+<link rel="canonical" href="https://nfactorial.uz/lessons/python/functions/">
+<link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/python/functions/">
+<link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/python/functions/">
+<meta property="og:site_name" content="nFactorial">
+<meta property="og:title" content="Funksiyalar — Python asoslari — nFactorial">
+<meta property="og:description" content="Python&#39;da funksiyalar: def va chaqirish, parametr va argument, return bilan print() ning farqi, standart qiymat, mahalliy o&#39;zgaruvchi va faktorial(n) funksiyasi — misollar, vazifalar va yechimlari bilan.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://nfactorial.uz/lessons/python/functions/">
+<meta property="og:image" content="https://nfactorial.uz/assets/content/courses/python/lessons/09-functions/python-9-dars-funksiyalar.jpg">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBF9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121311">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Blog" href="/rss/blog.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Yangiliklar" href="/rss/news.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Podkast" href="/rss/podcast.xml">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('nf_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark')}catch(e){}})()</script>
+<link rel="preload" href="/assets/figtree-latin-wght-normal-D_ZTVpCC.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/main-225cqIb2.css">
+<script type="module" src="/assets/main-DpGkkwwa.js"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Funksiyalar","description":"Python'da funksiyalar: def va chaqirish, parametr va argument, return bilan print() ning farqi, standart qiymat, mahalliy o'zgaruvchi va faktorial(n) funksiyasi — misollar, vazifalar va yechimlari bilan.","thumbnailUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/09-functions/python-9-dars-funksiyalar.jpg","contentUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/09-functions/python-9-dars-funksiyalar.mp4","encodingFormat":"video/mp4","uploadDate":"2026-12-26","duration":"PT1M19S","url":"https://nfactorial.uz/lessons/python/functions/","publisher":{"@type":"Organization","name":"nFactorial","url":"https://nfactorial.uz","logo":{"@type":"ImageObject","url":"https://nfactorial.uz/favicon.svg"}},"isAccessibleForFree":true,"inLanguage":"uz"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bosh sahifa","item":"https://nfactorial.uz/"},{"@type":"ListItem","position":2,"name":"Darslar","item":"https://nfactorial.uz/lessons/"},{"@type":"ListItem","position":3,"name":"Boshlang'ich","item":"https://nfactorial.uz/lessons/beginner/"},{"@type":"ListItem","position":4,"name":"Python asoslari","item":"https://nfactorial.uz/lessons/python/"},{"@type":"ListItem","position":5,"name":"Funksiyalar","item":"https://nfactorial.uz/lessons/python/functions/"}]}</script>
+
+</head>
+<body class="v3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="v3glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="v3barg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AB0FF" stop-opacity=".95"/><stop offset="1" stop-color="#1976D2" stop-opacity=".35"/></linearGradient><linearGradient id="v3wave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BD65E"/><stop offset="1" stop-color="#2E9E4F"/></linearGradient></defs></svg>
+<a class="v3-skip" href="#content">Asosiy kontentga o&#39;tish</a>
+<div class="v3-top"><header class="frame v3-head">
+  <a class="v3-logo" href="/" aria-label="nFactorial — Bosh sahifa"><span class="lockup"><svg class="nf-logo nf-logo--anim lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><mask id="nf-m-head" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="60"><path class="nf-logo-mask" d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3V12L44.6 15.5V33.3" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#nf-m-head)"><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/></g><circle class="nf-logo-dot" cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span></a>
+  <nav id="site-nav" class="v3-nav hidden" aria-label="Menyu">
+    <a class="v3-nav-link" href="/projects/">Loyihalar</a><a class="v3-nav-link" href="/lessons/" aria-current="page">Darslar</a><a class="v3-nav-link" href="/blog/">Blog</a><a class="v3-nav-link" href="/podcast/">Podkast</a><a class="v3-nav-link" href="/about/">Biz haqimizda</a>
+    <div class="v3-nav-extra">
+      <a class="btn" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="v3-langs mono" data-lang-switch><a href="/lessons/python/functions/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    </div>
+  </nav>
+  <div class="v3-tools">
+    <button type="button" class="v3-icon-btn" data-theme-toggle aria-label="Tungi/kunduzgi rejim"><span class="v3-ico-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg></span><span class="v3-ico-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span></button>
+    <div class="v3-langs v3-langs--head mono" data-lang-switch><a href="/lessons/python/functions/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    <a class="btn v3-head-cta" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button type="button" class="v3-icon-btn v3-menu-btn" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menyu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header></div>
+<div id="lang-banner" class="v3-banner" hidden>
+  <span>Bu sahifa siz tanlagan tilda ham mavjud.</span>
+  <a href="#" data-banner-link class="u">O&#39;tish</a>
+  <button type="button" data-banner-dismiss class="v3-banner-x" aria-label="Yopish">✕</button>
+</div>
+<main id="content">
+<div class="v3-paper"><header class="frame v3-ph">
+  <div class="v3-ph-text">
+    <nav class="v3-crumbs" aria-label="Sahifa yo&#39;li"><ol><li><a href="/">Bosh sahifa</a></li><li><a href="/lessons/">Darslar</a></li><li><a href="/lessons/beginner/">Boshlang&#39;ich</a></li><li><a href="/lessons/python/">Python asoslari</a></li><li aria-current="page">Funksiyalar</li></ol></nav>
+    <p class="label v3-ph-label"><span>9-dars · 1:19</span><span class="v3-lvl v3-lv1"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" class="v3-bars"><rect x="0.5" y="8" width="3" height="3.5" rx=".6" fill="currentColor" fill-opacity="1"/><rect x="4.5" y="4.5" width="3" height="7" rx=".6" fill="currentColor" fill-opacity="0.25"/><rect x="8.5" y="1" width="3" height="10.5" rx=".6" fill="currentColor" fill-opacity="0.25"/></svg>Boshlang&#39;ich</span></p>
+    <h1 class="v3-ph-h1">Funksiyalar</h1>
+    
+    
+  </div>
+  
+</header></div>
+<div class="frame v3-article">
+  <div class="v3-main">
+    <figure class="v3-player">
+  <video controls preload="none" playsinline width="1920" height="1080" poster="/assets/content/courses/python/lessons/09-functions/python-9-dars-funksiyalar.jpg" aria-label="Funksiyalar">
+    <source src="/assets/content/courses/python/lessons/09-functions/python-9-dars-funksiyalar.mp4" type="video/mp4">
+    <a href="/assets/content/courses/python/lessons/09-functions/python-9-dars-funksiyalar.mp4">Videoni ochish</a>
+  </video>
+</figure>
+    <div class="v3-prose"><p>O&#39;tgan darsda lug&#39;at bilan tanishdik: qiymatlarni kalitlar ostida saqladik, harflarni va so&#39;zlarni sanadik. Kurs boshidan beri esa tayyor funksiyalarni ishlatib kelyapmiz: <code>print()</code>, <code>len()</code>, <code>input()</code>, <code>sum()</code>. Bu darsda funksiyani o&#39;zimiz yozamiz: kodning bir bo&#39;lagiga nom beramiz va uni kerak bo&#39;lgan joyda shu nom bilan chaqiramiz. Dars oxirida dasturingizda o&#39;z <code>faktorial()</code> funksiyangiz bo&#39;ladi: 5-darsdagi sikl uning ichiga ko&#39;chadi, 6! va 20! esa bittadan qator bilan hisoblanadi.</p>
+<p>Hayotda ham shunday qilamiz. Ukangizga «choy damlab kel» deysiz — «suv qaynat, choynakni chay, choy sol, qaynoq suv quy, biroz kut» deb har safar sanab o&#39;tirmaysiz. Ko&#39;p qadamli ishga bir marta nom berilgan, keyin shu nomning o&#39;zi yetadi. Dasturlarda ham shunday: internet-do&#39;kon chegirmani o&#39;nlab joyda hisoblaydi, qoidaning o&#39;zi esa bitta funksiyada yozilgan. Qoida o&#39;zgarsa, bitta joy tuzatiladi. Katta dasturlar shunday kichik funksiyalardan quriladi — kurs oxiridagi loyihamiz ham.</p>
+<p>Odatdagidek, har bir misol — alohida fayl. Uni o&#39;zingiz yozib, ishga tushirib ko&#39;ring. Python&#39;ni o&#39;rnatish va faylni ishga tushirish tartibi kurs sahifasidagi <a href="/lessons/python/#boshlashdan-oldin">«Boshlashdan oldin»</a> bo&#39;limida yozilgan.</p>
+<h2 id="bir-xil-kod-uch-marta">Bir xil kod uch marta</h2>
+<p>7-darsda Alining baholari o&#39;rtachasini hisoblagan edik. Endi o&#39;quvchilar uchta va har birining o&#39;rtacha bahosi kerak:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>uch_oquvchi.py</code></p><pre><code class="language-python">ali = [4, 5, 3, 5, 5]
+jami = sum(ali)
+soni = len(ali)
+print(f&quot;{jami / soni:.1f}&quot;)
+
+malika = [5, 5, 4, 5, 5]
+jami = sum(malika)
+soni = len(malika)
+print(f&quot;{jami / soni:.1f}&quot;)
+
+sardor = [3, 4, 4]
+jami = sum(sardor)
+soni = len(sardor)
+print(f&quot;{jami / soni:.1f}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python uch_oquvchi.py</code></p><p class="v3-ex-note">Linux va macOS&#39;da: <code>python3 uch_oquvchi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>4.4
+4.8
+3.7
+</samp></pre></div>
+<p>Dastur ishlaydi, lekin unda uch qatorli hisob uch marta yozilgan: har safar faqat ro&#39;yxatning nomi o&#39;zgaradi. Bundan uchta noqulaylik kelib chiqadi:</p>
+<ul>
+<li>Sinfda o&#39;ttiz o&#39;quvchi bo&#39;lsa, shu uch qatorni o&#39;ttiz marta ko&#39;chiramiz.</li>
+<li>Qoida o&#39;zgarsa — masalan, eng past baho hisobga olinmaydigan bo&#39;lsa — har bir nusxani alohida tuzatamiz. Bittasini unutsak, dastur ikki xil hisoblaydigan bo&#39;lib qoladi.</li>
+<li>Bu uch qator nima qilishi hech qayerda yozilmagan: kodni o&#39;qigan odam buni har safar o&#39;zi tushunib olishi kerak.</li>
+</ul>
+<p>5-darsda takrorlashni siklga topshirgan edik. Lekin sikl bir ishni bir joyda, ketma-ket takrorlaydi. Bu yerda esa bitta hisob dasturning har xil joyida, har safar boshqa qiymat bilan kerak bo&#39;lyapti.</p>
+<p>Yechim aslida bizga tanish. <code>len()</code> ni deyarli har darsda ishlatdik, lekin uzunlik qanday sanalishini biror marta ham o&#39;zimiz yozmadik. Bu kodni kimdir bir marta yozib, unga <code>len</code> deb nom bergan. Biz nomni yozamiz, qavs ichida qiymat beramiz va tayyor natijani olamiz. <code>print()</code>, <code>input()</code>, <code>int()</code>, <code>sum()</code>, <code>sorted()</code> — bularning hammasi <strong>funksiya</strong> (function): nom berilgan kod bo&#39;lagi. U nomi qavs bilan yozilganda, ya&#39;ni chaqirilganda ishlaydi.</p>
+<p>Bu funksiyalar Python bilan birga keladi. Bugun o&#39;zimiznikini yozamiz. Yuqoridagi dasturga esa dars o&#39;rtasida qaytamiz: uch qatorli hisob bitta funksiyaga aylanadi.</p>
+<h2 id="def-funksiya-yaratamiz-va-chaqiramiz">def: funksiya yaratamiz va chaqiramiz</h2>
+<p>Eng sodda funksiyadan boshlaymiz: u ekranga ikki qator chiqaradi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>salomlash.py</code></p><pre><code class="language-python">def salomlash():
+    print(&quot;Salom!&quot;)
+    print(&quot;Xush kelibsiz!&quot;)
+
+salomlash()
+salomlash()
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python salomlash.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Salom!
+Xush kelibsiz!
+Salom!
+Xush kelibsiz!
+</samp></pre></div>
+<p>Dasturda ikki ish bor: avval funksiyani yaratdik, keyin uni ikki marta chaqirdik.</p>
+<p><strong>Funksiyani yaratish</strong> — birinchi uch qator:</p>
+<ul>
+<li><code>def</code> — inglizcha <em>define</em> («aniqla», «ta&#39;rifla») so&#39;zining qisqartmasi. U Python&#39;ga «hozir yangi funksiya yaratiladi» deydi.</li>
+<li><code>salomlash</code> — funksiyaning nomi. Uni o&#39;zimiz tanlaymiz.</li>
+<li><code>()</code> — qavslar. Hozircha ular bo&#39;sh; ichiga nima yozilishini keyingi bo&#39;limda ko&#39;ramiz. Bo&#39;sh bo&#39;lsa ham, qavs shart.</li>
+<li>Qator <code>if</code> va <code>for</code> dagi kabi ikki nuqta bilan tugaydi.</li>
+<li>Keyingi ikki qator to&#39;rtta bo&#39;sh joy bilan boshlangan. Bu — funksiyaning bloki: funksiya chaqirilganda bajariladigan buyruqlar. Blok va chekinishning qoidalari 4-darsdagining o&#39;zi.</li>
+</ul>
+<p><strong>Funksiyani chaqirish</strong> (call) — oxirgi ikki qator: funksiyaning nomi va qavs. <code>salomlash()</code> — «<code>salomlash</code> funksiyasining blokidagi buyruqlarni bajar» degani. Ikki marta chaqirdik — blok ikki marta ishladi.</p>
+<p>Blokdan keyin bitta bo&#39;sh qator qoldirdik. Python uchun u shart emas, lekin funksiya qayerda tugashi ko&#39;zga yaxshi ko&#39;rinadi. Undan keyingi chaqiruv qator boshidan, <code>def</code> bilan bir ustundan yoziladi. Ehtiyot bo&#39;ling: ko&#39;p matn muharrirlari bo&#39;sh qatordan keyin ham kursorni to&#39;rtta bo&#39;sh joy ichkarida qoldiradi. Shu bo&#39;sh joylarni o&#39;chirmasangiz, chaqiruv blokning ichida qolib ketadi. (Python dasturchilari bu yerda odatda ikkita bo&#39;sh qator qoldirishadi. Telefon ekraniga ko&#39;proq kod sig&#39;ishi uchun bu kursda bittadan qoldiramiz.)</p>
+<p>Eng muhimi: <strong><code>def</code> ning o&#39;zi blokni ishga tushirmaydi.</strong> U funksiyani faqat eslab qoladi. Buni tekshirib ko&#39;ramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>chaqiruv_tartibi.py</code></p><pre><code class="language-python">print(&quot;Boshlandi&quot;)
+
+def salomlash():
+    print(&quot;Salom!&quot;)
+
+print(&quot;def dan o&#39;tdik&quot;)
+salomlash()
+print(&quot;Tugadi&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python chaqiruv_tartibi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Boshlandi
+def dan o&#39;tdik
+Salom!
+Tugadi
+</samp></pre></div>
+<p>Python faylni yuqoridan pastga qarab bajaradi:</p>
+<ol>
+<li>Birinchi qator <code>Boshlandi</code> ni chiqaradi.</li>
+<li>Python <code>def</code> ga keladi. Blok hozir ishlamaydi: Python uni <code>salomlash</code> nomi ostida eslab qoladi va blokdan keyingi qatorga o&#39;tadi. Shuning uchun <code>Salom!</code> hali chiqmadi.</li>
+<li><code>def dan o&#39;tdik</code> chiqadi.</li>
+<li><code>salomlash()</code> — chaqiruv. Python shu joyda to&#39;xtaydi, funksiyaning blokiga o&#39;tadi, undagi buyruqlarni bajaradi (<code>Salom!</code>) va chaqiruv turgan joyga qaytadi.</li>
+<li>Dastur keyingi qatordan davom etadi: <code>Tugadi</code>.</li>
+</ol>
+<p>Bundan ikkita xulosa chiqadi:</p>
+<ul>
+<li>Funksiyani yozib, chaqirishni unutsangiz, dastur hech narsa chiqarmaydi va xato ham bermaydi. Chaqiruv chekinish bilan yozilib, blokning ichida qolib ketsa ham shunday bo&#39;ladi: blok hech qachon ishlamaydi, demak uning ichidagi chaqiruv ham. Ekran bo&#39;sh qolsa, birinchi navbatda shu ikkisini tekshiring.</li>
+<li><strong>Funksiya chaqirilishidan oldin yaratilgan bo&#39;lishi kerak.</strong> Python chaqiruvga yetib kelganda <code>def</code> ni hali ko&#39;rmagan bo&#39;lsa, u bunday nomni tanimaydi (xatolar bo&#39;limida ko&#39;ramiz). Shuning uchun funksiyalar faylning boshida, ularni chaqiradigan qatorlar esa pastda yoziladi.</li>
+</ul>
+<p>Funksiyaga nom o&#39;zgaruvchiga nom tanlagandek tanlanadi (2-dars): lotin harflari, raqamlar va pastki chiziqcha; nom raqam bilan boshlanmaydi va unda apostrof bo&#39;lmaydi. Nom funksiya nima qilishini yoki nimani hisoblashini aytib tursin: <code>salomlash</code>, <code>ortacha</code>, <code>faktorial</code>.</p>
+<p>Yana bir narsa: funksiya o&#39;zi yozilgan fayldagina bor. <code>salomlash.py</code> dagi funksiyani boshqa fayl bilmaydi. Shuning uchun bu darsdagi har bir faylda kerakli funksiyani boshida qaytadan yozamiz. Bir faylda yozilgan funksiyani boshqa faylda ishlatishni 11-darsda o&#39;rganamiz.</p>
+<h2 id="parametr-va-argument">Parametr va argument</h2>
+<p><code>salomlash()</code> har safar bir xil ish qiladi. <code>print()</code> esa har safar boshqa narsani chiqara oladi, chunki unga qavs ichida qiymat beramiz. O&#39;z funksiyamizga ham qiymat berish mumkin. Buning uchun <code>def</code> qatoridagi qavs ichiga nom yoziladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>salom_ism.py</code></p><pre><code class="language-python">def salomlash(ism):
+    print(f&quot;Salom, {ism}!&quot;)
+    print(&quot;Xush kelibsiz!&quot;)
+
+salomlash(&quot;Ali&quot;)
+salomlash(&quot;Malika&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python salom_ism.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Salom, Ali!
+Xush kelibsiz!
+Salom, Malika!
+Xush kelibsiz!
+</samp></pre></div>
+<ul>
+<li><code>def salomlash(ism):</code> — qavs ichidagi <code>ism</code> <strong>parametr</strong> (parameter) deyiladi. Bu — funksiyaning o&#39;z o&#39;zgaruvchisi: funksiya chaqirilganda unga qiymat yoziladi.</li>
+<li><code>salomlash(&quot;Ali&quot;)</code> — chaqiruvdagi qavs ichida turgan <code>&quot;Ali&quot;</code> <strong>argument</strong> (argument) deyiladi. Bu — funksiyaga berilayotgan qiymat.</li>
+<li>Chaqiruv paytida Python argumentni parametrga yozadi — go&#39;yo blokdan oldin <code>ism = &quot;Ali&quot;</code> degan qator bajarilgandek. Keyin blok ishlaydi va f-satrdagi <code>{ism}</code> o&#39;rniga <code>Ali</code> qo&#39;yiladi.</li>
+<li>Ikkinchi chaqiruvda <code>ism</code> — <code>&quot;Malika&quot;</code>. Blok o&#39;sha, natija boshqa.</li>
+</ul>
+<pre><code class="language-text">   salomlash(&quot;Ali&quot;)    ← argument
+               |
+               v
+def salomlash(ism):    ← parametr
+</code></pre>
+<p>Qisqasi: <strong>parametr — <code>def</code> qatoridagi nom, argument — chaqiruvdagi qiymat.</strong> Bu ikki so&#39;z yangi, ishning o&#39;zi esa tanish: <code>print(&quot;Salom&quot;)</code>, <code>len(shahar)</code>, <code>int(&quot;16&quot;)</code> — shu paytgacha funksiya nomidan keyingi qavs ichida yozganlarimizning hammasi argument edi.</p>
+<p>Argument tayyor qiymat bo&#39;lishi shart emas. U o&#39;zgaruvchi ham bo&#39;lishi mumkin — masalan, sikl o&#39;zgaruvchisi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>salom_sinf.py</code></p><pre><code class="language-python">def salomlash(ism):
+    print(f&quot;Salom, {ism}!&quot;)
+
+sinf = [&quot;Ali&quot;, &quot;Malika&quot;, &quot;Laylo&quot;]
+for oquvchi in sinf:
+    salomlash(oquvchi)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python salom_sinf.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Salom, Ali!
+Salom, Malika!
+Salom, Laylo!
+</samp></pre></div>
+<ul>
+<li>Sikl ro&#39;yxatdagi har bir ism uchun funksiyani bir marta chaqiradi. O&#39;quvchilar o&#39;ttizta bo&#39;lsa ham, shu ikki qator yetadi.</li>
+<li><code>salomlash(oquvchi)</code> — argument o&#39;rnida o&#39;zgaruvchi turibdi. Funksiyaga uning o&#39;sha paytdagi qiymati beriladi.</li>
+<li>O&#39;zgaruvchining nomi (<code>oquvchi</code>) parametrning nomi (<code>ism</code>) bilan bir xil bo&#39;lishi shart emas: funksiyaga nom emas, qiymat beriladi.</li>
+<li>Argument ifoda ham bo&#39;lishi mumkin: <code>salomlash(javob.strip().capitalize())</code>. Python avval ifodani hisoblaydi — bu yerda satrni 3-darsdagi metodlar bilan tozalaydi — keyin tayyor qiymatni parametrga yozadi.</li>
+</ul>
+<h2 id="return-funksiya-qiymat-qaytaradi">return: funksiya qiymat qaytaradi</h2>
+<p>Hozirgacha yozgan funksiyalarimiz ekranga chiqardi, xolos. <code>len()</code> esa boshqacha ishlaydi. <code>len(&quot;Toshkent&quot;)</code> ekranga hech narsa chiqarmaydi: u <code>8</code> sonini <strong>qaytaradi</strong>, biz esa bu sonni xohlagancha ishlatamiz — o&#39;zgaruvchiga yozamiz, u bilan hisoblaymiz, uni taqqoslaymiz. O&#39;z funksiyamiz ham qiymat qaytara oladi. Buning uchun <code>return</code> bor (<em>return</em> — inglizcha «qaytar»):</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>kvadrat.py</code></p><pre><code class="language-python">def kvadrat(son):
+    return son * son
+
+natija = kvadrat(5)
+print(natija)
+print(kvadrat(12))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kvadrat.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>25
+144
+</samp></pre></div>
+<p><code>natija = kvadrat(5)</code> qatorida shunday bo&#39;ladi:</p>
+<ol>
+<li>Argument parametrga yoziladi: <code>son</code> — <code>5</code>.</li>
+<li>Blok ishlaydi. Python <code>return</code> dan keyingi ifodani hisoblaydi: <code>5 * 5</code> — <code>25</code>.</li>
+<li><code>return</code> shu qiymatni chaqiruv turgan joyga qaytaradi. Funksiya shu yerda tugaydi.</li>
+<li>Chaqiruvning o&#39;rniga qaytarilgan qiymat qo&#39;yiladi: <code>natija = kvadrat(5)</code> endi <code>natija = 25</code> degani.</li>
+</ol>
+<pre><code class="language-text">natija = kvadrat(5)
+              |   5 kiradi
+              v
+          son * son
+              |   25 qaytadi
+              v
+natija =     25
+</code></pre>
+<p>To&#39;rtinchi qadam — eng muhimi: <strong>chaqiruv qaytarilgan qiymatga aylanadi.</strong> <code>kvadrat(5)</code> yozilgan joyda <code>25</code> turgandek bo&#39;ladi. Shuning uchun chaqiruvni qiymat tura oladigan har qanday joyga yozish mumkin: <code>=</code> ning o&#39;ng tomoniga, ifodaga, shartga, boshqa funksiyaning qavsi ichiga. Oxirgi qatorda shunday qildik: <code>print(kvadrat(12))</code>. Python avval ichkaridagi <code>kvadrat(12)</code> ni hisoblaydi, keyin natijani — <code>144</code> ni — <code>print()</code> ga beradi. 2-darsdagi <code>int(input(...))</code> ham shunday ishlagan edi.</p>
+<p>Yana ikki narsaga e&#39;tibor bering:</p>
+<ul>
+<li>Funksiyaning ichida <code>print()</code> yo&#39;q. U ekranga hech narsa chiqarmaydi: hisoblaydi va qaytaradi. Natijani chiqarish yoki chiqarmaslikni funksiyani chaqirgan tomon hal qiladi.</li>
+<li>Qaytarilgan qiymat bilan hech narsa qilmasak, u yo&#39;qoladi. <code>kvadrat(5)</code> ni alohida qatorga yozib qo&#39;ysangiz, funksiya ishlaydi, <code>25</code> qaytadi — va hech qayerga yozilmaydi: ekranda ham hech narsa ko&#39;rinmaydi. 3-darsda <code>ism.upper()</code> bilan ham shunday bo&#39;lgan edi.</li>
+</ul>
+<h3 id="print-bilan-return-farqi-nimada">print() bilan return: farqi nimada</h3>
+<p>Shu funksiyani <code>return</code> o&#39;rniga <code>print()</code> bilan yozib ko&#39;ramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>kvadrat_print.py</code></p><pre><code class="language-python">def kvadrat(son):
+    print(son * son)
+
+kvadrat(5)
+natija = kvadrat(12)
+print(natija)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kvadrat_print.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>25
+144
+None
+</samp></pre></div>
+<p>Bir qarashda farq yo&#39;q: <code>25</code> ham, <code>144</code> ham ekranda. Lekin natijaning oxirgi qatoriga qarang: <code>natija</code> da <code>144</code> emas, <code>None</code> turibdi.</p>
+<p>Qaysi qator nimani chiqarganiga e&#39;tibor bering. <code>144</code> ni beshinchi qator — <code>natija = kvadrat(12)</code> — chiqardi: funksiya chaqirilgan zahoti uning ichidagi <code>print()</code> ishladi. Oltinchi qatordagi <code>print(natija)</code> esa <code>None</code> ni chiqardi.</p>
+<ul>
+<li>Bu funksiya sonni ekranga chiqaradi, lekin hech narsa qaytarmaydi. <code>return</code> yozilmagan funksiya <code>None</code> ni qaytaradi — 7-darsda <code>.sort()</code> da ko&#39;rganimiz «hech narsa yo&#39;q» degan maxsus qiymatni.</li>
+<li>Ekranga chiqqan son — odam uchun. Dastur uni qayta ololmaydi: <code>144</code> ekranda ko&#39;rindi, lekin hech bir o&#39;zgaruvchida qolmadi.</li>
+</ul>
+<p>Qaytarilgan qiymat bilan esa istalgan ishni qilsa bo&#39;ladi. <code>return</code> bilan yozilgan funksiyaga qaytamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>kvadrat_hisob.py</code></p><pre><code class="language-python">def kvadrat(son):
+    return son * son
+
+jami = kvadrat(3) + kvadrat(4)
+print(jami)
+
+if kvadrat(9) &gt; 80:
+    print(&quot;80 dan katta&quot;)
+
+print(f&quot;Kvadrati: {kvadrat(7)}&quot;)
+
+kvadratlar = []
+for tomon in [2, 3, 4]:
+    kvadratlar.append(kvadrat(tomon))
+print(kvadratlar)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kvadrat_hisob.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>25
+80 dan katta
+Kvadrati: 49
+[4, 9, 16]
+</samp></pre></div>
+<ul>
+<li>Ikki chaqiruvning natijasini qo&#39;shdik: <code>9 + 16</code>.</li>
+<li>Chaqiruv shartning ichida turibdi: <code>81 &gt; 80</code>.</li>
+<li>Chaqiruv f-satrning jingalak qavsi ichida turibdi.</li>
+<li>Sikl har bir son uchun funksiyani chaqirib, natijalarni 7-darsdagi kabi ro&#39;yxatga yig&#39;di.</li>
+</ul>
+<p><code>print()</code> bilan yozilgan funksiya bularning birortasini ham qila olmaydi: u <code>None</code> qaytaradi, <code>None + None</code> esa — xato (xatolar bo&#39;limida ko&#39;ramiz).</p>
+<p>Farqni shunday eslab qoling:</p>
+<ul>
+<li><code>print()</code> qiymatni <strong>ekranga</strong>, odamga ko&#39;rsatadi.</li>
+<li><code>return</code> qiymatni <strong>dasturga</strong>, chaqiruv turgan joyga qaytaradi.</li>
+</ul>
+<p>Hisoblaydigan funksiya natijani <code>return</code> bilan qaytargani ma&#39;qul. Natijani ko&#39;rish kerak bo&#39;lsa, <code>print(kvadrat(5))</code> deb yozasiz; kerak bo&#39;lmasa — hisobda ishlataverasiz. <code>print()</code> bilan yozilgan funksiyada bunday tanlov yo&#39;q.</p>
+<h3 id="return-funksiyani-tugatadi">return funksiyani tugatadi</h3>
+<p><code>return</code> ikki ish qiladi: qiymatni qaytaradi va funksiyani shu zahoti tugatadi. Shuning uchun funksiyada bir nechta <code>return</code> bo&#39;lishi mumkin — har bir yo&#39;lning o&#39;z javobi. 4-darsdagi ballni bahoga aylantiradigan zanjirni funksiyaga ko&#39;chiramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>baho_funksiya.py</code></p><pre><code class="language-python">def baho(ball):
+    if ball &gt;= 86:
+        return 5
+    elif ball &gt;= 71:
+        return 4
+    elif ball &gt;= 56:
+        return 3
+    else:
+        return 2
+
+ballar = [90, 75, 60, 40]
+for b in ballar:
+    print(b, baho(b))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python baho_funksiya.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>90 5
+75 4
+60 3
+40 2
+</samp></pre></div>
+<ul>
+<li>4-darsda zanjirning har bir yo&#39;lida <code>print(&quot;Baho: 5&quot;)</code> kabi qator turgan edi. Bu yerda — <code>return 5</code>: funksiya bahoni chiqarmaydi, son qilib qaytaradi.</li>
+<li>Birinchi bajarilgan shartning blokidagi <code>return</code> ishlaydi va funksiya tugaydi. <code>baho(75)</code> uchun bu — <code>return 4</code>: qolgan shartlarga navbat kelmaydi.</li>
+<li>Qaytarilgan baho — oddiy son. Uni chiqarish ham, ro&#39;yxatga yig&#39;ish ham, o&#39;rtachasini hisoblash ham mumkin.</li>
+<li><code>return</code> dan keyin shu blokka yana qator yozsangiz, u hech qachon ishlamaydi: Python funksiyadan chiqib ketgan bo&#39;ladi.</li>
+</ul>
+<h3 id="o-39-rtacha-baho-uch-qator-bitta-funksiyaga-aylanadi">O&#39;rtacha baho: uch qator bitta funksiyaga aylanadi</h3>
+<p>Endi dars boshidagi dasturga qaytamiz. Uch marta yozilgan hisobni bir marta, funksiya qilib yozamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>ortacha.py</code></p><pre><code class="language-python">def ortacha(sonlar):
+    jami = sum(sonlar)
+    return jami / len(sonlar)
+
+ali = [4, 5, 3, 5, 5]
+malika = [5, 5, 4, 5, 5]
+sardor = [3, 4, 4]
+
+print(f&quot;{ortacha(ali):.1f}&quot;)
+print(f&quot;{ortacha(malika):.1f}&quot;)
+print(f&quot;{ortacha(sardor):.1f}&quot;)
+
+if ortacha(malika) &gt; ortacha(ali):
+    print(&quot;Malika oldinda.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python ortacha.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>4.4
+4.8
+3.7
+Malika oldinda.
+</samp></pre></div>
+<p>Birinchi uch qator — dars boshidagi o&#39;sha natija. Dastur esa boshqacha:</p>
+<ul>
+<li>Argument ro&#39;yxat ham bo&#39;lishi mumkin: <code>sonlar</code> ga har safar boshqa ro&#39;yxat yoziladi.</li>
+<li>Hisob bir marta, funksiyaning ichida yozilgan. O&#39;quvchi qo&#39;shilsa, bitta qisqa chaqiruv qo&#39;shiladi.</li>
+<li>Qoida o&#39;zgarsa, bitta joyni — funksiyaning ichini — tuzatamiz.</li>
+<li>Kod o&#39;zini o&#39;zi tushuntiradi: <code>ortacha(ali)</code> degan yozuvning o&#39;zi nima hisoblanayotganini aytib turibdi.</li>
+<li>Funksiya qiymat qaytargani uchun ikki o&#39;quvchining o&#39;rtachasini taqqoslay oldik.</li>
+<li>Funksiyaning ichida boshqa funksiyalar chaqirilgan: <code>sum()</code> va <code>len()</code>. O&#39;zingiz yozgan funksiyani ham boshqa funksiyangiz ichida shunday chaqirsangiz bo&#39;ladi.</li>
+<li>Jingalak qavs ichida chaqiruvdan keyin 3-darsdagi <code>:.1f</code> turibdi: Python avval funksiyani chaqiradi, keyin qaytgan sonni nuqtadan keyin bir xona bilan ko&#39;rsatadi.</li>
+</ul>
+<p>Bir narsadan ehtiyot bo&#39;ling: ro&#39;yxat bo&#39;sh bo&#39;lsa, <code>len(sonlar)</code> — <code>0</code> va funksiya 7-darsda aytilgan <code>ZeroDivisionError</code> bilan to&#39;xtaydi.</p>
+<h3 id="satr-oladi-son-qaytaradi">Satr oladi, son qaytaradi</h3>
+<p>Funksiya istalgan turdagi qiymatni olishi va istalgan turdagi qiymatni qaytarishi mumkin. <code>kvadrat()</code> son olib, son qaytardi; <code>ortacha()</code> ro&#39;yxat olib, son qaytardi. Endi satr olib, son qaytaradigan funksiya yozamiz — u matnda nechta so&#39;z borligini sanaydi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>sozlar_soni.py</code></p><pre><code class="language-python">def sozlar_soni(matn):
+    sozlar = matn.split()
+    return len(sozlar)
+
+gap = &quot;Bir tup tut, bir tup turp&quot;
+print(sozlar_soni(gap))
+print(sozlar_soni(&quot;Salom&quot;))
+print(sozlar_soni(&quot;&quot;))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python sozlar_soni.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>6
+1
+0
+</samp></pre></div>
+<p>3-darsdagi <code>.split()</code> matnni so&#39;zlar ro&#39;yxatiga ajratadi, <code>len()</code> esa ro&#39;yxatda nechta element borligini aytadi. Bo&#39;sh satrda so&#39;z yo&#39;q: <code>.split()</code> bo&#39;sh ro&#39;yxat beradi, uzunligi — <code>0</code>.</p>
+<p>Kurs oxiridagi loyiha shunday kichik funksiyalardan quriladi: masalan, biri matnni so&#39;zlarga ajratadi, biri so&#39;zni tozalaydi, biri sanaydi. Har biri bitta ishni qiladi va natijasini <code>return</code> bilan qaytaradi.</p>
+<h2 id="bir-nechta-parametr-va-standart-qiymat">Bir nechta parametr va standart qiymat</h2>
+<p>Parametr bir nechta bo&#39;lishi mumkin: ular vergul bilan ajratiladi. Bozorda xaridor sotuvchiga pul berdi, sotuvchi esa qaytim berishi kerak:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>qaytim.py</code></p><pre><code class="language-python">def qaytim(berilgan, narx):
+    return berilgan - narx
+
+print(qaytim(50000, 36000))
+print(qaytim(36000, 50000))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python qaytim.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>14000
+-14000
+</samp></pre></div>
+<ul>
+<li>Argumentlar parametrlarga <strong>tartib bilan</strong> yoziladi: birinchi argument — birinchi parametrga, ikkinchisi — ikkinchisiga. <code>qaytim(50000, 36000)</code> da <code>berilgan</code> — 50 000, <code>narx</code> — 36 000.</li>
+<li>Ikkinchi chaqiruvda argumentlarning o&#39;rnini almashtirdik va qaytim manfiy chiqdi. Xato xabari yo&#39;q: Python qaysi son nimani bildirishini bilmaydi, u faqat tartibga qaraydi.</li>
+<li>Argumentlar soni parametrlar soniga teng bo&#39;lishi kerak (bitta istisnosi — quyida, «Standart qiymat» bo&#39;limida). <code>qaytim(50000)</code> deb yozilsa, dastur xato bilan to&#39;xtaydi; buni xatolar bo&#39;limida ko&#39;ramiz.</li>
+</ul>
+<h3 id="standart-qiymat">Standart qiymat</h3>
+<p>Ko&#39;pincha parametrlardan biri deyarli har doim bir xil bo&#39;ladi. Do&#39;kon doimiy xaridorlariga 10 foiz chegirma qiladi, bayram kunlari esa — ko&#39;proq. Har safar <code>10</code> deb yozmaslik uchun parametrga <strong>standart qiymat</strong> (default value) beriladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>chegirma.py</code></p><pre><code class="language-python">def yangi_narx(narx, foiz=10):
+    chegirma = narx * foiz // 100
+    return narx - chegirma
+
+print(yangi_narx(50000))
+print(yangi_narx(50000, 20))
+print(yangi_narx(50000, foiz=50))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python chegirma.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>45000
+40000
+25000
+</samp></pre></div>
+<ul>
+<li><code>foiz=10</code> — «<code>foiz</code> ga argument berilmasa, u 10 ga teng bo&#39;lsin» degani.</li>
+<li><code>yangi_narx(50000)</code> — argument bitta: <code>narx</code> — 50 000, <code>foiz</code> ga esa standart qiymat yozildi. Chegirma — 5 000 so&#39;m.</li>
+<li><code>yangi_narx(50000, 20)</code> — ikkinchi argument berildi: standart qiymat ishlatilmadi.</li>
+<li><code>yangi_narx(50000, foiz=50)</code> — argument parametrning nomi bilan berildi. Bu yozuv sizga tanish: 7-darsda <code>sorted(ballar, reverse=True)</code> deb yozgan edik. <code>reverse</code> — <code>sorted()</code> ning standart qiymatli parametri: uning standart qiymati — <code>False</code>.</li>
+<li><code>narx * foiz // 100</code> — <code>*</code> va <code>//</code> chapdan o&#39;ngga, navbati bilan bajariladi: avval <code>50000 * 10</code> — <code>500000</code>, keyin <code>500000 // 100</code> — <code>5000</code>. <code>//</code> o&#39;rniga <code>/</code> yozsak, narx kasr son bo&#39;lib chiqar edi: <code>45000.0</code>.</li>
+</ul>
+<p>Standart qiymatli parametr <code>def</code> qatorida standart qiymatsiz parametrlardan keyin yoziladi. <code>def yangi_narx(foiz=10, narx):</code> deb yozib bo&#39;lmaydi: bu — <code>SyntaxError</code>.</p>
+<p>Tayyor funksiya va metodlarda standart qiymatlarni ko&#39;p uchratganmiz, faqat nomini bilmas edik:</p>
+<ul>
+<li><code>round(7.9)</code> va <code>round(0.1 + 0.2, 2)</code> (2-dars);</li>
+<li><code>gap.split()</code> va <code>sana.split(&quot;-&quot;)</code> (7-dars);</li>
+<li><code>kontaktlar.get(&quot;Laylo&quot;)</code> va <code>kontaktlar.get(&quot;Laylo&quot;, &quot;yo&#39;q&quot;)</code> (8-dars).</li>
+</ul>
+<p>Uchalasida ham ikkinchi yozuvdagi oxirgi argument birinchisida berilmagan — va Python standart qiymatni ishlatgan. Masalan, <code>.get()</code> ning ikkinchi parametrining standart qiymati — <code>None</code>; shuning uchun <code>kontaktlar.get(&quot;Laylo&quot;)</code> <code>None</code> ni qaytargan edi.</p>
+<h2 id="mahalliy-o-39-zgaruvchi-ichkaridagi-ichkarida-qoladi">Mahalliy o&#39;zgaruvchi: ichkaridagi ichkarida qoladi</h2>
+<p><code>yangi_narx()</code> ning ichida <code>chegirma</code> degan o&#39;zgaruvchi yaratdik. Funksiya tugagandan keyin unga nima bo&#39;ladi? Shunday o&#39;zgaruvchini funksiyadan tashqarida ekranga chiqarib ko&#39;ramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>ichki.py</code></p><pre><code class="language-python">def kvadrat(son):
+    ichki = son * son
+    return ichki
+
+print(kvadrat(5))
+print(ichki)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python ichki.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>25
+Traceback (most recent call last):
+  File &quot;/home/ali/darslar/ichki.py&quot;, line 6, in &lt;module&gt;
+    print(ichki)
+          ^^^^^
+NameError: name &#39;ichki&#39; is not defined
+</samp></pre></div>
+<p><code>NameError</code> — 2-darsdan tanish nom xatosi: <code>name &#39;ichki&#39; is not defined</code> — «<code>ichki</code> degan nom aniqlanmagan», ya&#39;ni Python bunday nomni topa olmadi. Holbuki funksiya ishladi: birinchi <code>print()</code> <code>25</code> ni chiqardi.</p>
+<p>Funksiya ichida yaratilgan o&#39;zgaruvchi <strong>mahalliy o&#39;zgaruvchi</strong> (local variable) deyiladi. U funksiya chaqirilganda paydo bo&#39;ladi va funksiya tugashi bilan yo&#39;qoladi. Funksiyadan tashqarida uni hech kim ko&#39;rmaydi. Parametr ham shunday: oxirgi qatorga <code>print(son)</code> deb yozsak ham, shu xato chiqar edi.</p>
+<p>Funksiyani yopiq xonaga o&#39;xshatish mumkin. Ichkariga qiymatlar eshikdan — parametrlar orqali — kiradi, tashqariga esa <code>return</code> orqali chiqadi. Xona ichida ishlatilgan qoralama qog&#39;ozlar — mahalliy o&#39;zgaruvchilar — ish tugagach tashlab yuboriladi.</p>
+<p>Bu noqulaylik emas, katta qulaylik: funksiyaning ichidagi nomlar tashqaridagi nomlar bilan to&#39;qnashmaydi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>bir_xil_nom.py</code></p><pre><code class="language-python">def ikkilangan(son):
+    natija = son * 2
+    return natija
+
+natija = 100
+print(ikkilangan(7))
+print(natija)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python bir_xil_nom.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>14
+100
+</samp></pre></div>
+<p>Dasturda <code>natija</code> degan ikkita o&#39;zgaruvchi bor: biri funksiyaning ichida, ikkinchisi tashqarida. Ular — bir xil nomli ikki xil o&#39;zgaruvchi. Funksiya o&#39;z <code>natija</code> o&#39;zgaruvchisiga <code>14</code> ni yozdi, tashqaridagi <code>natija</code> da esa <code>100</code> turibdi.</p>
+<p>Shu tufayli funksiya yozayotganda dasturning qolgan qismida qanday nomlar borligini o&#39;ylab o&#39;tirmaysiz. Tayyor funksiyani ishlatayotganda esa uning ichidagi nomlarni bilishingiz shart emas: <code>len()</code> ning ichidagi o&#39;zgaruvchilar qanday atalganini hech qachon o&#39;ylab ko&#39;rmagansiz.</p>
+<p>Bu xonaning ikkita tirqishi bor; ularni ham bilib qo&#39;ying.</p>
+<p><strong>Funksiya tashqaridagi o&#39;zgaruvchini o&#39;qiy oladi; unga <code>=</code> bilan qiymat bersa, tashqaridagisi o&#39;zgarmaydi.</strong> Funksiyadan tashqarida yaratilgan o&#39;zgaruvchining qiymatini blok ichida ishlatsa bo&#39;ladi. Blok ichida shu nomga <code>=</code> bilan qiymat berilganda esa funksiyaning ichida shu nomli yangi mahalliy o&#39;zgaruvchi paydo bo&#39;ladi — yuqoridagi <code>natija</code> kabi; tashqaridagisi o&#39;z qiymatida qoladi. Yaxshi odat shunday: funksiyaga kerak bo&#39;lgan hamma narsani parametr orqali bering, natijani esa <code>return</code> orqali oling. Shunda funksiya nimaga bog&#39;liq ekani <code>def</code> qatorining o&#39;zidan ko&#39;rinib turadi.</p>
+<p><strong>Ro&#39;yxat argument qilib berilsa, undan nusxa olinmaydi.</strong> 7-darsdagi «ikki nom, bitta ro&#39;yxat» qoidasi bu yerda ham ishlaydi: parametr o&#39;sha ro&#39;yxatning ikkinchi nomi bo&#39;ladi. Shuning uchun funksiya ichida <code>royxat.append(&quot;olma&quot;)</code> yoki <code>royxat[0] = &quot;tuz&quot;</code> deb yozilsa, tashqaridagi ro&#39;yxat ham o&#39;zgaradi — funksiyada <code>return</code> bo&#39;lmasa ham. Bu yerda <code>=</code> nomga emas, ro&#39;yxatning ichiga yozadi. Lug&#39;at bilan ham shunday: <code>lugat[kalit] = qiymat</code>. Sonlar va satrlar bilan bunday bo&#39;lmaydi: ularning o&#39;zini o&#39;zgartirib bo&#39;lmaydi.</p>
+<h2 id="faktorial-n-siklni-funksiyaga-ko-39-chiramiz">faktorial(n): siklni funksiyaga ko&#39;chiramiz</h2>
+<p>1-darsda 6! ni — 1 dan 6 gacha bo&#39;lgan sonlarning ko&#39;paytmasini — qo&#39;lda yozib hisobladik: <code>1 * 2 * 3 * 4 * 5 * 6</code>, ya&#39;ni 720. 5-darsda bu ishni sikl bajardi. O&#39;sha dastur — <code>faktorial.py</code> — shunday edi:</p>
+<pre><code class="language-python">n = int(input(&quot;n: &quot;))
+natija = 1
+for i in range(1, n + 1):
+    natija = natija * i
+print(f&quot;{n}! = {natija}&quot;)
+</code></pre>
+<p>U to&#39;g&#39;ri ishlaydi, lekin ikki kamchiligi bor. Faktorial dasturning boshqa joyida ham kerak bo&#39;lsa, siklni o&#39;sha yerga qaytadan ko&#39;chirish kerak. Natija esa ekranga chiqadi, xolos: u bilan hisobni davom ettirib bo&#39;lmaydi. Endi shu siklni funksiyaga ko&#39;chiramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>faktorial_funksiya.py</code></p><pre><code class="language-python">def faktorial(n):
+    natija = 1
+    for i in range(1, n + 1):
+        natija = natija * i
+    return natija
+
+print(faktorial(6))
+print(faktorial(20))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python faktorial_funksiya.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>720
+2432902008176640000
+</samp></pre></div>
+<p>Siklning o&#39;zi o&#39;zgarmadi: o&#39;sha uch qator, faqat to&#39;rtta bo&#39;sh joy ichkariga surildi. O&#39;zgargani — ikki chetdagi qatorlar:</p>
+<ul>
+<li><code>n = int(input(&quot;n: &quot;))</code> o&#39;rnida — parametr: <code>def faktorial(n):</code>. <code>n</code> ni endi foydalanuvchidan so&#39;ramaymiz: uni funksiyani chaqirgan tomon argument qilib beradi.</li>
+<li><code>print(...)</code> o&#39;rnida — <code>return natija</code>. Funksiya natijani chiqarmaydi, qaytaradi.</li>
+<li><code>return</code> sikldan keyin, <code>for</code> bilan bir ustunda turibdi: u sikl oxirigacha aylanib bo&#39;lgach ishlaydi. Uni sakkizta bo&#39;sh joy bilan, siklning blokiga yozib qo&#39;ysangiz, funksiya birinchi takrorlanishdayoq tugaydi va <code>faktorial(6)</code> ham <code>1</code> ni qaytaradi.</li>
+<li><code>natija</code> va <code>i</code> — mahalliy o&#39;zgaruvchilar: har bir chaqiruvda yangidan yaratiladi. Shuning uchun ikkinchi chaqiruv birinchisidan qolgan 720 dan emas, yana <code>1</code> dan boshlaydi.</li>
+</ul>
+<p>720 — 1-darsdagi va 5-darsdagi o&#39;sha son. Endi u bitta chaqiruvdan chiqdi: <code>faktorial(6)</code>. 20! uchun ham bitta qator yetdi: dasturni qayta ishga tushirish ham, siklni ko&#39;chirish ham kerak bo&#39;lmadi.</p>
+<p>Chegaradagi qiymatlarda funksiya 5-darsdagi dastur kabi ishlaydi. <code>faktorial(0)</code> — <code>1</code>: <code>range(1, 1)</code> bo&#39;sh, sikl bir marta ham aylanmaydi (0! = 1). Manfiy son uchun ham <code>1</code> qaytadi, holbuki manfiy sonning faktoriali yo&#39;q: funksiya noto&#39;g&#39;ri javobni xato xabarisiz beradi. Kasr son berilsa (<code>faktorial(2.5)</code>), dastur <code>TypeError</code> bilan to&#39;xtaydi: <code>range()</code> faqat butun son oladi. Funksiyaga yaroqli qiymat berish — uni chaqirgan tomonning ishi.</p>
+<p>Funksiya tayyor bo&#39;lgach, uni istalgan joyda ishlatamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>faktorial_jadval.py</code></p><pre><code class="language-python">def faktorial(n):
+    natija = 1
+    for i in range(1, n + 1):
+        natija = natija * i
+    return natija
+
+for son in range(1, 8):
+    natija = faktorial(son)
+    print(f&quot;{son}! = {natija}&quot;)
+
+navbat = [&quot;Ali&quot;, &quot;Malika&quot;, &quot;Laylo&quot;]
+print(faktorial(len(navbat)))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python faktorial_jadval.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>1! = 1
+2! = 2
+3! = 6
+4! = 24
+5! = 120
+6! = 720
+7! = 5040
+6
+</samp></pre></div>
+<ul>
+<li>Sikl funksiyani yetti marta chaqirdi — har safar boshqa argument bilan. Jadvaldan faktorial qanchalik tez o&#39;sishi ko&#39;rinib turibdi.</li>
+<li>Tashqarida ham <code>natija</code> degan o&#39;zgaruvchi bor. U funksiyaning ichidagi <code>natija</code> bilan to&#39;qnashmaydi: oldingi bo&#39;limda ko&#39;rganimizdek, bular — ikki xil o&#39;zgaruvchi.</li>
+<li><code>faktorial(len(navbat))</code> — chaqiruv ichida chaqiruv. Python avval <code>len(navbat)</code> ni hisoblaydi — <code>3</code>, keyin uni <code>faktorial()</code> ga beradi. Uch kishi navbatga 3! = 6 xil tartibda turishi mumkin: 5-darsda aytganimizdek, n! — n ta narsani necha xil tartibda terish mumkinligi.</li>
+<li><code>n</code> ni foydalanuvchidan so&#39;rash kerak bo&#39;lsa, buni funksiyadan tashqarida qilamiz: <code>n = int(input(&quot;n: &quot;))</code>, keyin <code>print(faktorial(n))</code>. Funksiya hisoblaydi; so&#39;rash va chiqarish — uni chaqirgan tomonning ishi.</li>
+</ul>
+<p>Faktorial bilan yana bir marta uchrashamiz: 11-darsda bu funksiya Python&#39;ning o&#39;zida tayyor turganini ko&#39;ramiz. Lekin endi uning ichida nima borligini bilasiz.</p>
+<h2 id="ko-39-p-uchraydigan-xatolar">Ko&#39;p uchraydigan xatolar</h2>
+<p><strong>1. Chaqiruvda qavs unutilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_chaqiruv.py</code></p><pre><code class="language-python">def salomlash():
+    print(&quot;Salom!&quot;)
+
+salomlash
+print(salomlash)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_chaqiruv.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(sizda boshqacha chiqadi)</span>:</p><pre class="v3-ex-out"><samp>&lt;function salomlash at 0x7f898ba2b1c0&gt;
+</samp></pre></div>
+<p>Xato xabari yo&#39;q, lekin <code>Salom!</code> ham yo&#39;q. To&#39;rtinchi qatorda Python <code>salomlash</code> nomini topdi va u bilan hech narsa qilmadi: qavssiz nom — funksiyaning o&#39;zi, chaqiruv emas. Beshinchi qatorda ham blok ishlamadi: <code>print()</code> funksiyaning o&#39;zi haqida ma&#39;lumot chiqardi: <code>function salomlash</code> — «<code>salomlash</code> funksiyasi», <code>at</code> dan keyingi son esa — uning xotiradagi manzili. Bu son sizda boshqacha bo&#39;ladi va dasturni qayta ishga tushirganingizda ham o&#39;zgarishi mumkin: Python funksiyani xotiraning qaysi joyiga yozishi har safar har xil bo&#39;lishi mumkin.</p>
+<p>3-darsda <code>ism.upper</code> deb yozganimizda ham shunday bo&#39;lgan edi. Qavs — «chaqir» degan buyruq: <code>salomlash()</code>. Argument kerak bo&#39;lmasa ham, qavs yoziladi.</p>
+<p><strong>2. Funksiya yaratilmasdan oldin chaqirilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_oldin.py</code></p><pre><code class="language-python">salomlash()
+
+def salomlash():
+    print(&quot;Salom!&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_oldin.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_oldin.py&quot;, line 1, in &lt;module&gt;
+    salomlash()
+    ^^^^^^^^^
+NameError: name &#39;salomlash&#39; is not defined
+</samp></pre></div>
+<p><code>NameError: name &#39;salomlash&#39; is not defined</code> — «<code>salomlash</code> degan nom aniqlanmagan». Xabardagi <em>defined</em> so&#39;zi <code>def</code> bilan bir o&#39;zakdan: nomni aniqlaydigan <code>def</code> qatoriga Python hali yetib kelmagan. Funksiya faylda bor, lekin pastda turibdi. Funksiyani chaqiruvdan yuqoriga ko&#39;chiring.</p>
+<p>Funksiyaning nomi chaqiruvda noto&#39;g&#39;ri yozilganda ham (<code>salomlas()</code>) shu xato chiqadi. Unda Python ko&#39;pincha to&#39;g&#39;ri nomni o&#39;zi taklif qiladi: <code>Did you mean: &#39;salomlash&#39;?</code> — «<code>salomlash</code> demoqchimidingiz?».</p>
+<p><strong>3. Argument yetishmaydi yoki ortiqcha.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_argument.py</code></p><pre><code class="language-python">def qaytim(berilgan, narx):
+    return berilgan - narx
+
+print(qaytim(50000))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_argument.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_argument.py&quot;, line 4, in &lt;module&gt;
+    print(qaytim(50000))
+          ~~~~~~^^^^^^^
+TypeError: qaytim() missing 1 required positional argument: &#39;narx&#39;
+</samp></pre></div>
+<p><code>TypeError</code> — tur xatosi; bu safar gap argumentlar sonida. <code>qaytim() missing 1 required positional argument: &#39;narx&#39;</code> — «<code>qaytim()</code> ga bitta majburiy argument yetishmayapti: <code>narx</code>». Python qaysi parametr qiymatsiz qolganini ham aytyapti. Funksiyada ikkita parametr bor, demak ikkita argument bering: <code>qaytim(50000, 36000)</code>.</p>
+<p>Argument ortiqcha bo&#39;lsa ham xato chiqadi: <code>qaytim(50000, 36000, 1000)</code> — <code>TypeError: qaytim() takes 2 positional arguments but 3 were given</code>, ya&#39;ni «<code>qaytim()</code> 2 ta argument oladi, 3 ta berildi». Faqat standart qiymatli parametrga argument bermasa bo&#39;ladi.</p>
+<p><strong>4. Argument noto&#39;g&#39;ri turda: xato funksiyaning ichida chiqadi.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_ichkarida.py</code></p><pre><code class="language-python">def qaytim(berilgan, narx):
+    return berilgan - narx
+
+pul = input(&quot;Necha so&#39;m berdingiz? &quot;)
+print(qaytim(pul, 36000))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_ichkarida.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi; ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Necha so&#39;m berdingiz? <kbd>50000</kbd>
+Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_ichkarida.py&quot;, line 5, in &lt;module&gt;
+    print(qaytim(pul, 36000))
+          ~~~~~~^^^^^^^^^^^^
+  File &quot;/home/ali/darslar/xato_ichkarida.py&quot;, line 2, in qaytim
+    return berilgan - narx
+           ~~~~~~~~~^~~~~~
+TypeError: unsupported operand type(s) for -: &#39;str&#39; and &#39;int&#39;
+</samp></pre></div>
+<p>Bu xabarda yangilik bor: <code>File</code> qatori ikkita. Xato funksiyaning ichida chiqqanda Python u yerga qaysi yo&#39;l bilan kelganini ham ko&#39;rsatadi:</p>
+<ul>
+<li>Birinchi <code>File</code> qatori: <code>line 5, in &lt;module&gt;</code> — faylning 5-qatori. <code>&lt;module&gt;</code> — faylning hech bir funksiyaga kirmaydigan qismi. Shu qatorda <code>qaytim()</code> chaqirilgan.</li>
+<li>Ikkinchi <code>File</code> qatori: <code>line 2, in qaytim</code> — <code>qaytim</code> funksiyasining ichi, faylning 2-qatori. Dastur aynan shu yerda to&#39;xtagan.</li>
+<li>Oxirgi qator — xatoning o&#39;zi: <code>unsupported operand type(s) for -: &#39;str&#39; and &#39;int&#39;</code> — «<code>str</code> dan <code>int</code> ni <code>-</code> amali bilan ayirib bo&#39;lmaydi».</li>
+</ul>
+<p>Xabarni 2-darsdagidek pastdan yuqoriga qarab o&#39;qing: avval — xato nima, keyin — u qayerda chiqdi, keyin — u yerga qayerdan kelindi. Xabarning birinchi qatoridagi <code>Traceback (most recent call last)</code> ham shuni aytadi: «chaqiruvlar izi (eng oxirgisi — pastda)».</p>
+<p>Funksiyaning 2-qatori to&#39;g&#39;ri yozilgan. Ayb — chaqiruvda: <code>input()</code> har doim satr qaytaradi, demak <code>pul</code> — <code>&quot;50000&quot;</code> satri. Xato chiqqan joy bilan xatoning sababi har doim ham bir joyda bo&#39;lavermaydi, shuning uchun ikkala <code>File</code> qatoriga ham qarang. Davosi tanish: <code>pul = int(input(&quot;Necha so&#39;m berdingiz? &quot;))</code>.</p>
+<p><strong>5. <code>return</code> unutilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_return.py</code></p><pre><code class="language-python">def kvadrat(son):
+    natija = son * son
+
+print(kvadrat(5))
+print(kvadrat(3) + kvadrat(4))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_return.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>None
+Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_return.py&quot;, line 5, in &lt;module&gt;
+    print(kvadrat(3) + kvadrat(4))
+          ~~~~~~~~~~~^~~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: &#39;NoneType&#39; and &#39;NoneType&#39;
+</samp></pre></div>
+<p>Funksiya hisobladi, lekin natijani qaytarmadi: mahalliy <code>natija</code> funksiya bilan birga yo&#39;qoldi. <code>return</code> yozilmagan funksiya <code>None</code> ni qaytaradi — birinchi <code>print()</code> shuni chiqardi. Keyingi qatorda dastur to&#39;xtadi: <code>unsupported operand type(s) for +: &#39;NoneType&#39; and &#39;NoneType&#39;</code> — «<code>None</code> ga <code>None</code> ni qo&#39;shib bo&#39;lmaydi».</p>
+<p>Xato xabarida <code>NoneType</code> so&#39;zini ko&#39;rsangiz, qaysi funksiya yoki metod hech narsa qaytarmayotganini qidiring: 7-darsdagi <code>.sort()</code> va 8-darsdagi kalit topilmagan <code>.get()</code> ham <code>None</code> beradi. O&#39;zingiz yozgan funksiyada uch xil sabab bo&#39;lishi mumkin:</p>
+<ul>
+<li><code>return</code> umuman yozilmagan — yuqoridagi kabi;</li>
+<li><code>return</code> o&#39;rniga <code>print()</code> yozilgan;</li>
+<li><code>return</code> faqat <code>if</code> ning ichida turibdi: shart bajarilmasa, funksiya blokning oxiriga yetadi va <code>None</code> qaytaradi.</li>
+</ul>
+<p><strong>6. Funksiyaning o&#39;zgaruvchisi tashqarida ishlatilgan — yoki aksincha.</strong> Birinchisini yuqorida ko&#39;rdik: <code>NameError: name &#39;ichki&#39; is not defined</code>. Mahalliy o&#39;zgaruvchi funksiyadan tashqarida yo&#39;q. Uning qiymati kerak bo&#39;lsa, uni <code>return</code> bilan qaytaring va nomga yozib oling: <code>natija = kvadrat(5)</code>.</p>
+<p>Buning teskarisi ham ko&#39;p uchraydi: tashqaridagi sanagichni funksiyaning ichida oshirishga urinish.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_sanagich.py</code></p><pre><code class="language-python">soni = 0
+
+def oshir():
+    soni = soni + 1
+
+oshir()
+print(soni)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_sanagich.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_sanagich.py&quot;, line 6, in &lt;module&gt;
+    oshir()
+    ~~~~~^^
+  File &quot;/home/ali/darslar/xato_sanagich.py&quot;, line 4, in oshir
+    soni = soni + 1
+           ^^^^
+UnboundLocalError: cannot access local variable &#39;soni&#39; where it is not associated with a value
+</samp></pre></div>
+<p><code>UnboundLocalError</code> — mahalliy o&#39;zgaruvchining qiymati yo&#39;qligi haqidagi xato. <code>cannot access local variable &#39;soni&#39; where it is not associated with a value</code> — «<code>soni</code> mahalliy o&#39;zgaruvchisini o&#39;qib bo&#39;lmaydi: unga hali qiymat berilmagan». (Eskiroq versiyalarda bu xabar boshqacha yoziladi: <code>local variable &#39;soni&#39; referenced before assignment</code>. Ma&#39;nosi o&#39;sha.)</p>
+<p>Blok ichida <code>soni = ...</code> deb yozilgani uchun Python <code>soni</code> ni shu funksiyaning mahalliy o&#39;zgaruvchisi deb biladi. <code>=</code> ning o&#39;ng tomonidagi <code>soni + 1</code> ni hisoblash uchun esa aynan shu mahalliy <code>soni</code> ning qiymati kerak — u hali yo&#39;q. Tashqaridagi <code>soni</code> ga Python bu yerda qaramaydi. <code>soni += 1</code> deb yozilsa ham shu xato chiqadi: bu — o&#39;sha <code>soni = soni + 1</code>.</p>
+<p>Davosi — o&#39;sha qoida: qiymat funksiyaga parametr orqali kiradi, <code>return</code> orqali chiqadi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>sanagich_return.py</code></p><pre><code class="language-python">def oshir(soni):
+    return soni + 1
+
+soni = 0
+soni = oshir(soni)
+soni = oshir(soni)
+print(soni)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python sanagich_return.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>2
+</samp></pre></div>
+<p><code>soni = oshir(soni)</code> — 3-darsdagi <code>ism = ism.upper()</code> ning o&#39;zi: funksiya yangi qiymat qaytaradi, biz uni o&#39;sha nomga qayta yozamiz.</p>
+<p><strong>7. O&#39;zgaruvchiga funksiyaning nomi berilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_sum.py</code></p><pre><code class="language-python">ali = [4, 5, 3, 5, 5]
+malika = [5, 5, 4, 5, 5]
+sum = sum(ali)
+print(sum)
+sum = sum(malika)
+print(sum)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_sum.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>22
+Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_sum.py&quot;, line 5, in &lt;module&gt;
+    sum = sum(malika)
+TypeError: &#39;int&#39; object is not callable
+</samp></pre></div>
+<p><code>&#39;int&#39; object is not callable</code> — «<code>int</code> ni chaqirib bo&#39;lmaydi». Uchinchi qator ishladi: <code>sum(ali)</code> 22 ni qaytardi, biz esa uni <code>sum</code> degan nomga yozdik. Shu bilan <code>sum</code> nomi endi funksiyani emas, 22 sonini bildiradi. Beshinchi qatordagi <code>sum(malika)</code> — aslida <code>22(malika)</code>: sonni chaqirib bo&#39;lmaydi.</p>
+<p>Funksiyaning nomi — oddiy nom: 1-banddagi qavssiz <code>salomlash</code> ni eslang. Bu nomga boshqa qiymat yozilsa, funksiya «yo&#39;qoladi». 2-, 5- va 7-darslarda tayyor funksiyaning nomini o&#39;zgaruvchiga bermaslikni maslahat bergan edik: shunday qilinsa nima bo&#39;lishini endi xato xabarining o&#39;zida ko&#39;rdingiz. <code>print</code>, <code>len</code>, <code>input</code>, <code>list</code>, <code>max</code> bilan ham shunday bo&#39;ladi.</p>
+<p>O&#39;zingiz yozgan funksiya ham bundan mustasno emas: <code>ortacha = ortacha(ali)</code> dan keyin ikkinchi marta <code>ortacha(malika)</code> deb yozsangiz, <code>TypeError: &#39;float&#39; object is not callable</code> chiqadi. Natijaga funksiyaning nomidan boshqa nom bering: <code>jami = sum(ali)</code>, <code>ali_ortacha = ortacha(ali)</code>.</p>
+<p>Funksiyaning ichida <code>sum = sum(sonlar)</code> deb yozilsa, xato boshqacha ko&#39;rinadi — 6-banddagi <code>UnboundLocalError</code>: Python <code>sum</code> ni shu funksiyaning mahalliy o&#39;zgaruvchisi deb biladi. Davosi o&#39;sha: boshqa nom.</p>
+<h2 id="yangi-so-39-zlar">Yangi so&#39;zlar</h2>
+<ul>
+<li><strong>Funksiya</strong> (function) — nom berilgan kod bo&#39;lagi; nomi bilan chaqirilganda ishlaydi.</li>
+<li><strong>Chaqirish</strong> (call) — funksiyani ishga solish: <code>faktorial(6)</code>. Shu yozuvning o&#39;zi — chaqiruv.</li>
+<li><strong>Parametr</strong> (parameter) — <code>def</code> qatorida qavs ichida yozilgan nom; chaqiruv paytida unga qiymat yoziladi.</li>
+<li><strong>Argument</strong> (argument) — chaqiruvda funksiyaga beriladigan qiymat.</li>
+<li><strong>Qaytarish</strong> (return) — funksiyaning chaqiruv turgan joyga qiymat berishi: <code>return natija</code>.</li>
+<li><strong>Standart qiymat</strong> (default value) — argument berilmaganda parametrga yoziladigan qiymat: <code>foiz=10</code>.</li>
+<li><strong>Mahalliy o&#39;zgaruvchi</strong> (local variable) — funksiya ichida yaratilgan o&#39;zgaruvchi; funksiyadan tashqarida u yo&#39;q.</li>
+</ul>
+<h2 id="xulosa">Xulosa</h2>
+<ul>
+<li><code>def nom(parametrlar):</code> funksiyani yaratadi, <code>nom(argumentlar)</code> uni chaqiradi. <code>def</code> ning o&#39;zi blokni ishga tushirmaydi. Funksiya chaqirilishidan oldin yaratilgan bo&#39;lishi kerak.</li>
+<li>Argumentlar parametrlarga tartib bilan yoziladi. Standart qiymatli parametrga argument bermasa ham bo&#39;ladi: <code>def yangi_narx(narx, foiz=10):</code>.</li>
+<li><code>return</code> qiymatni chaqiruv turgan joyga qaytaradi va funksiyani tugatadi; chaqiruv shu qiymatga aylanadi. <code>print()</code> esa faqat ekranga chiqaradi. <code>return</code> yozilmagan funksiya <code>None</code> ni qaytaradi.</li>
+<li>Parametrlar va funksiya ichida yaratilgan o&#39;zgaruvchilar — mahalliy: funksiyadan tashqarida ular yo&#39;q. Qiymat funksiyaga parametr orqali kiradi, <code>return</code> orqali chiqadi.</li>
+<li>n! ni 1-darsda qo&#39;lda, 5-darsda sikl bilan hisobladik; endi u — funksiya: <code>faktorial(6)</code> — 720.</li>
+</ul>
+<h2 id="vazifalar">Vazifalar</h2>
+<p>Avval o&#39;zingiz yechib ko&#39;ring. Qiynalsangiz, maslahatni oching. Yechimni esa eng oxirida, o&#39;z javobingiz bilan solishtirish uchun oching.</p>
+<h3 id="1-vazifa-juftmi">1-vazifa. Juftmi?</h3>
+<p><code>juftmi(n)</code> funksiyasini yozing: <code>n</code> juft son bo&#39;lsa — <code>True</code> ni, toq bo&#39;lsa — <code>False</code> ni qaytarsin. Funksiyaning o&#39;zi ekranga hech narsa chiqarmasin. Uni fayl oxiriga shu qatorlarni yozib sinang:</p>
+<pre><code class="language-python">print(juftmi(10))
+print(juftmi(7))
+for son in range(1, 7):
+    if juftmi(son):
+        print(son, &quot;juft&quot;)
+</code></pre>
+<p>Natija shunday bo&#39;lishi kerak:</p>
+<pre><code class="language-text">True
+False
+2 juft
+4 juft
+6 juft
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Son juft ekanini 4-darsdagi shart aytadi: <code>n % 2 == 0</code>. Shu shartni <code>if</code> bilan tekshirib, bir yo&#39;lda <code>return True</code>, ikkinchisida <code>return False</code> deb yozing. Yoki esga oling: taqqoslashning natijasi — tayyor <code>True</code> yoki <code>False</code>, uni to&#39;g&#39;ridan-to&#39;g&#39;ri qaytarsa ham bo&#39;ladi.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>juftmi.py</code></p><pre><code class="language-python">def juftmi(n):
+    return n % 2 == 0
+
+print(juftmi(10))
+print(juftmi(7))
+for son in range(1, 7):
+    if juftmi(son):
+        print(son, &quot;juft&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python juftmi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>True
+False
+2 juft
+4 juft
+6 juft
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> <code>n % 2 == 0</code> — taqqoslash. 4-darsda ko&#39;rganimizdek, uning natijasi — oddiy qiymat: <code>True</code> yoki <code>False</code>. <code>return</code> shu qiymatni qaytaradi. <code>juftmi(10)</code> da <code>10 % 2</code> — <code>0</code>, <code>0 == 0</code> esa — <code>True</code>. <code>juftmi(7)</code> da qoldiq — <code>1</code>, <code>1 == 0</code> — <code>False</code>. <code>if juftmi(son):</code> qatorida chaqiruv shartning o&#39;rnida turibdi: funksiya <code>True</code> qaytarsa, blok ishlaydi. <code>== True</code> deb yozish kerak emas — 4-darsdagi <code>javob.isdigit()</code> kabi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Shartni <code>if</code> bilan tekshirib, bir yo&#39;lda <code>return True</code>, ikkinchisida <code>return False</code> deb yozish. Bu ham to&#39;g&#39;ri va xuddi shunday ishlaydi; birinchi yechim shu to&#39;rt qatorning ishini bitta qatorda qiladi.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>return</code> o&#39;rniga <code>print(n % 2 == 0)</code> deb yozish. Ekranda <code>True</code> va <code>False</code> ko&#39;rinadi, lekin funksiya <code>None</code> ni qaytaradi. Shart o&#39;rnida turgan <code>None</code> esa «yolg&#39;on» deb qabul qilinadi, shuning uchun <code>if juftmi(son):</code> ning bloki biror marta ham ishlamaydi — xato xabarisiz. Yana bir xato — javobni qo&#39;shtirnoq ichida qaytarish: <code>return &quot;False&quot;</code>. Bu — mantiqiy qiymat emas, satr; 4-darsda ko&#39;rganimizdek, bo&#39;sh bo&#39;lmagan satr shart o&#39;rnida doim «rost». Natijada hamma son «juft» bo&#39;lib chiqadi.</p>
+</details><h3 id="2-vazifa-eng-katta-son">2-vazifa. Eng katta son</h3>
+<p>Ro&#39;yxatdagi eng katta sonni qaytaradigan <code>eng_katta(sonlar)</code> funksiyasini yozing — tayyor <code>max()</code> ni ishlatmasdan. Uni ikki ro&#39;yxat bilan sinang: 7-darsdagi ballar — 72, 95, 58, 88, 64 — va qishki haroratlar: -5, -2, -9.</p>
+<pre><code class="language-text">95
+-2
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>7-darsda gapdagi eng uzun so&#39;zni qanday topganimizni eslang. «Hozircha ko&#39;rilgan eng katta son» ni o&#39;zgaruvchida saqlang va ro&#39;yxatni sikl bilan aylanib chiqing: navbatdagi son undan katta bo&#39;lsa, o&#39;zgaruvchiga shu sonni yozing. Boshlang&#39;ich qiymat qilib <code>0</code> ni emas, ro&#39;yxatning birinchi elementini oling: nima uchunligini ikkinchi ro&#39;yxat ko&#39;rsatadi.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>eng_katta.py</code></p><pre><code class="language-python">def eng_katta(sonlar):
+    eng = sonlar[0]
+    for son in sonlar:
+        if son &gt; eng:
+            eng = son
+    return eng
+
+ballar = [72, 95, 58, 88, 64]
+print(eng_katta(ballar))
+print(eng_katta([-5, -2, -9]))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python eng_katta.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>95
+-2
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> <code>eng</code> — «hozircha ko&#39;rilgan eng katta son». Avval u ro&#39;yxatning birinchi elementi: <code>72</code>. Sikl sonlarni birma-bir ko&#39;radi:</p>
+<ol>
+<li><code>72</code> — <code>eng</code> dan katta emas (bu — o&#39;zi). Hech narsa o&#39;zgarmaydi.</li>
+<li><code>95</code> — 72 dan katta: <code>eng</code> endi <code>95</code>.</li>
+<li><code>58</code>, <code>88</code>, <code>64</code> — 95 dan katta emas.</li>
+</ol>
+<p>Sikl tugagach, <code>eng</code> da butun ro&#39;yxatdagi eng katta son turadi va <code>return</code> uni qaytaradi. <code>return eng</code> sikldan keyin, <code>for</code> bilan bir ustunda yozilgan: javob hamma sonlar ko&#39;rib chiqilgandan keyingina tayyor bo&#39;ladi. Shu usulni «Algoritmlar asoslari» kursining <a href="/lessons/algorithms/what-is-algorithm/">1-darsi</a> qadamma-qadam ko&#39;rsatadi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Ro&#39;yxatni saralab, oxirgi elementini olish: <code>return sorted(sonlar)[-1]</code>. Qisqa, lekin bitta son uchun butun ro&#39;yxat saralanadi — ortiqcha ish. Amalda esa, albatta, <code>max(sonlar)</code> yoziladi; bu vazifa uning ichida taxminan nima borligini ko&#39;rsatadi.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> Boshlang&#39;ich qiymat qilib <code>0</code> ni olish: <code>eng = 0</code>. Ballar uchun javob to&#39;g&#39;ri chiqadi, haroratlar uchun esa — <code>0</code>: ro&#39;yxatda umuman yo&#39;q son. Manfiy sonlarning birortasi ham noldan katta emas, shuning uchun <code>eng</code> o&#39;zgarmay qoladi. Birinchi elementdan boshlansa, javob har doim ro&#39;yxatning o&#39;zidan chiqadi. Yana bir xato — <code>return eng</code> ni siklning ichiga yozib qo&#39;yish: funksiya birinchi takrorlanishdayoq tugaydi va birinchi elementni qaytaradi. Bo&#39;sh ro&#39;yxatda esa <code>sonlar[0]</code> — <code>IndexError</code> (7-dars): bo&#39;sh ro&#39;yxatda eng katta son yo&#39;q.</p>
+</details><h3 id="3-vazifa-tub-son">3-vazifa. Tub son</h3>
+<p>Tub son — 1 dan katta bo&#39;lib, faqat 1 ga va o&#39;ziga qoldiqsiz bo&#39;linadigan butun son: 2, 3, 5, 7, 11, 13 va hokazo. 9 tub emas: u 3 ga bo&#39;linadi. <code>tub_sonmi(n)</code> funksiyasini yozing: <code>n</code> tub bo&#39;lsa — <code>True</code> ni, bo&#39;lmasa — <code>False</code> ni qaytarsin. Uni 7, 9 va 1 bilan sinang, keyin shu funksiya yordamida 1 dan 30 gacha bo&#39;lgan tub sonlarni ro&#39;yxatga yig&#39;ib chiqaring:</p>
+<pre><code class="language-text">True
+False
+False
+[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+</code></pre>
+<details>
+<summary>Maslahat</summary><p><code>n</code> ni 2 dan <code>n - 1</code> gacha bo&#39;lgan har bir songa bo&#39;lib ko&#39;ring: <code>range(2, n)</code>. Birortasiga qoldiqsiz bo&#39;linsa (<code>n % i == 0</code>), javob tayyor: <code>return False</code>. 6-darsdagi <code>break</code> siklni to&#39;xtatgan edi; <code>return</code> esa butun funksiyani, demak siklni ham shu zahoti tugatadi. «Tub» degan javobni esa faqat sikl oxirigacha aylanib bo&#39;lgach berish mumkin. 2 dan kichik sonlar tub emas: buni eng boshida tekshiring.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>tub_sonmi.py</code></p><pre><code class="language-python">def tub_sonmi(n):
+    if n &lt; 2:
+        return False
+    for i in range(2, n):
+        if n % i == 0:
+            return False
+    return True
+
+print(tub_sonmi(7))
+print(tub_sonmi(9))
+print(tub_sonmi(1))
+
+tublar = []
+for son in range(1, 31):
+    if tub_sonmi(son):
+        tublar.append(son)
+print(tublar)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python tub_sonmi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>True
+False
+False
+[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> Funksiyada uchta <code>return</code> bor, har biri — bitta xulosa:</p>
+<ol>
+<li><code>n &lt; 2</code> bo&#39;lsa — <code>return False</code>: 0, 1 va manfiy sonlar tub emas. Funksiya shu yerda tugaydi, siklga yetib bormaydi.</li>
+<li>Sikl <code>n</code> ni 2 dan <code>n - 1</code> gacha bo&#39;lgan sonlarga bo&#39;lib ko&#39;radi. <code>tub_sonmi(9)</code> da: <code>9 % 2</code> — <code>1</code>, davom etamiz; <code>9 % 3</code> — <code>0</code>, demak 9 ning 1 va o&#39;zidan boshqa bo&#39;luvchisi bor: <code>return False</code>. Funksiya shu zahoti tugaydi — 4 dan 8 gacha bo&#39;lgan sonlar tekshirilmaydi ham.</li>
+<li><code>tub_sonmi(7)</code> da 7 soni 2, 3, 4, 5 va 6 ning birortasiga ham bo&#39;linmaydi. Sikl oxirigacha aylanadi va Python undan keyingi qatorga o&#39;tadi: <code>return True</code>.</li>
+</ol>
+<p><code>tub_sonmi(2)</code> da <code>range(2, 2)</code> bo&#39;sh (5-dars): sikl bir marta ham aylanmaydi va funksiya <code>True</code> ni qaytaradi. To&#39;g&#39;ri: 2 — tub son.</p>
+<p>Dasturning ikkinchi qismida sikl funksiyani o&#39;ttiz marta chaqiradi. <code>if tub_sonmi(son):</code> qatori gapdek o&#39;qiladi: «agar son tub bo&#39;lsa». Tekshirish qanday bajarilishi funksiyaning ichida qoldi; bu yerda faqat uning nomi turibdi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Bo&#39;luvchilarni sanash: tub sonning roppa-rosa ikkita bo&#39;luvchisi bor — 1 va o&#39;zi. 5-darsdagi sanagich bilan <code>range(1, n + 1)</code> dagi sonlardan <code>n</code> nechtasiga qoldiqsiz bo&#39;linishini sanaymiz va oxirida <code>return soni == 2</code> deb yozamiz; 1 ga alohida shart ham kerak bo&#39;lmaydi. Lekin bu yo&#39;l siklni har doim oxirigacha aylantiradi. Birinchi yechim esa birinchi bo&#39;luvchini topishi bilan to&#39;xtaydi: <code>return</code> ning funksiyani tugatishi shu yerda qo&#39;l keladi.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>return True</code> ni <code>else</code> bilan siklning ichiga yozish:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>tub_xato.py</code></p><pre><code class="language-python">def tub_sonmi(n):
+    for i in range(2, n):
+        if n % i == 0:
+            return False
+        else:
+            return True
+
+print(tub_sonmi(9))
+print(tub_sonmi(15))
+print(tub_sonmi(2))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python tub_xato.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>True
+True
+None
+</samp></pre></div>
+<p>9 ham, 15 ham «tub» bo&#39;lib chiqdi. Bu funksiya faqat bitta bo&#39;luvchini — 2 ni — tekshiradi: son 2 ga bo&#39;linmasa, birinchi takrorlanishdayoq <code>return True</code> ishlaydi va funksiya tugaydi. «Bo&#39;linmadi» degan xulosani bitta sondan keyin emas, hamma sonlar tekshirib bo&#39;lingach chiqarish kerak: <code>return True</code> ning joyi — sikldan keyin. 2 uchun esa <code>None</code> chiqdi: sikl bir marta ham aylanmadi va funksiya birorta <code>return</code> ga yetmay tugadi.</p>
+</details><h2 id="qo-39-shimcha-manbalar">Qo&#39;shimcha manbalar</h2>
+<ul>
+<li><a href="/lessons/python/dictionaries/">8-dars: Lug&#39;atlar</a> (UZ) — <code>kontaktlar.get(&quot;Laylo&quot;)</code> nega <code>None</code> qaytargan edi? Bugun bildik: bu — <code>.get()</code> ning ikkinchi parametrining standart qiymati. Funksiyaga ko&#39;chgan sikl — <a href="/lessons/python/for-loop/">5-dars: Sikl: for</a> dagi <code>faktorial.py</code> (UZ); o&#39;rtacha baho va «ikki nom, bitta ro&#39;yxat» — <a href="/lessons/python/lists/">7-dars: Ro&#39;yxatlar</a> da (UZ).</li>
+<li><a href="https://docs.python.org/3/tutorial/controlflow.html#tut-functions" target="_blank" rel="noopener">The Python Tutorial: «Defining Functions»</a> (EN; <a href="https://docs.python.org/ru/3/tutorial/controlflow.html#tut-functions" target="_blank" rel="noopener">ruscha tarjimasi</a> — RU) — Python mualliflarining o&#39;z qo&#39;llanmasi: <code>def</code>, mahalliy o&#39;zgaruvchilar, <code>return</code> yozilmagan funksiya <code>None</code> qaytarishi va qavssiz yozilgan funksiya nomi (<code>&lt;function fib at …&gt;</code>). Standart qiymat haqida — undan keyingi <a href="https://docs.python.org/3/tutorial/controlflow.html#tut-defaultargs" target="_blank" rel="noopener">«Default Argument Values»</a> bo&#39;limida (EN; <a href="https://docs.python.org/ru/3/tutorial/controlflow.html#tut-defaultargs" target="_blank" rel="noopener">ruscha tarjimasi</a> — RU). Misollarida funksiyaning birinchi qatorida uch qo&#39;shtirnoq ichida yozilgan satr uchraydi: u funksiya nima qilishini tushuntiradi (<em>docstring</em>). Bu darsda uni o&#39;tmadik.</li>
+<li><a href="https://pythontutor.com/python-compiler.html" target="_blank" rel="noopener">Python Tutor</a> (EN) — kodni qadamma-qadam bajarib, o&#39;zgaruvchilarni va funksiya chaqiruvlarini rasmda ko&#39;rsatadigan sayt. <code>kvadrat.py</code> ni u yerga yozib, «Visualize Execution» tugmasini bosing, keyin «Next &gt;» bilan qadamma-qadam yuring: argument funksiyaga qanday kirishini va natija qanday qaytishini kuzating.</li>
+<li><a href="https://python.sariq.dev/function/19-function" target="_blank" rel="noopener">python.sariq.dev: «Funksiya»</a> va <a href="https://python.sariq.dev/function/20-qiymat-qaytarish" target="_blank" rel="noopener">«Qiymat qaytaruvchi funksiya»</a> (UZ) — shu mavzu boshqa muallif bayonida, qo&#39;shimcha mashqlar bilan: Anvar Narzullaevning «Dasturlash asoslari» ochiq kursidan. U yerda ham «parametr», «argument» va «standart qiymat» deyiladi; misollarida 3-darsda ehtiyot bo&#39;lishni maslahat berganimiz <code>.title()</code> ishlatilgan.</li>
+</ul>
+<p>Havolalar 2026-12-22 da tekshirilgan.</p>
+<p><strong>Keyingi dars:</strong> Fayllar bilan ishlash — dastur tugagandan keyin ham ma&#39;lumot saqlanib qoladi: uni faylga yozamiz va fayldan o&#39;qiymiz.</p>
+</div><p class="v3-muted v3-checked">Bu sahifadagi kod Python 3.15 bilan tekshirilgan: natijalar shu versiyadan olingan. Boshqa versiyada xato xabarlari biroz boshqacha yozilishi mumkin.</p>
+    <nav class="v3-pn" aria-label="Kursdagi darslar">
+      <a class="v3-pn-prev" href="/lessons/python/dictionaries/" rel="prev"><small>← Oldingi</small><b>Lug&#39;atlar</b></a>
+      <a class="v3-pn-next" href="/lessons/python/files/" rel="next"><small>Keyingi →</small><b>Fayllar bilan ishlash</b></a>
+    </nav>
+  </div>
+  <aside class="v3-side" aria-labelledby="v3-syl-h">
+    <h2 class="label" id="v3-syl-h"><a href="/lessons/python/">Python asoslari</a> · 12 ta dars</h2>
+    <ol class="v3-syl">
+    <li><a class="v3-syl-row" href="/lessons/python/first-program/"><span class="v3-syl-n">1-dars</span><span class="v3-syl-t">Birinchi dastur</span><span class="v3-syl-d">1:04</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/variables-and-types/"><span class="v3-syl-n">2-dars</span><span class="v3-syl-t">O&#39;zgaruvchilar va ma&#39;lumot turlari</span><span class="v3-syl-d">1:10</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/strings/"><span class="v3-syl-n">3-dars</span><span class="v3-syl-t">Satrlar: matn bilan ishlash</span><span class="v3-syl-d">1:12</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/conditions/"><span class="v3-syl-n">4-dars</span><span class="v3-syl-t">Shartlar: if, elif, else</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/for-loop/"><span class="v3-syl-n">5-dars</span><span class="v3-syl-t">Sikl: for</span><span class="v3-syl-d">1:20</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/while-loop/"><span class="v3-syl-n">6-dars</span><span class="v3-syl-t">Sikl: while</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/lists/"><span class="v3-syl-n">7-dars</span><span class="v3-syl-t">Ro&#39;yxatlar</span><span class="v3-syl-d">1:13</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/dictionaries/"><span class="v3-syl-n">8-dars</span><span class="v3-syl-t">Lug&#39;atlar</span><span class="v3-syl-d">1:17</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><span class="v3-syl-row" aria-current="page"><span class="v3-syl-n">9-dars</span><span class="v3-syl-t">Funksiyalar</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"></span></span></li><li><a class="v3-syl-row" href="/lessons/python/files/"><span class="v3-syl-n">10-dars</span><span class="v3-syl-t">Fayllar bilan ishlash</span><span class="v3-syl-d">1:08</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/modules-and-pip/"><span class="v3-syl-n">11-dars</span><span class="v3-syl-t">Modullar va pip: tayyor kodni ulaymiz</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/word-count-project/"><span class="v3-syl-n">12-dars</span><span class="v3-syl-t">Kichik loyiha: matndagi so&#39;zlarni sanaymiz</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+  </ol>
+  </aside>
+</div>
+<div class="v3-band"><section class="frame v3-band-in" aria-label="Yangi darslar va yangiliklarni kuzatib boring.">
+  <p>Yangi darslar va yangiliklarni kuzatib boring.</p>
+  <div class="v3-band-btns"><a class="btn btn-blue" href="https://t.me/nfactorialuz" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg> Telegram kanal</a></div>
+</section></div>
+</main>
+<footer class="frame v3-foot" data-tma-hide>
+  <div class="v3-foot-brand">
+    <span class="lockup"><svg class="nf-logo lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/><circle cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span>
+    <span class="v3-foot-tag">Ilm bilan o&#39;s!</span>
+    <ul class="v3-social" aria-label="Ijtimoiy tarmoqlar"><li><a href="https://t.me/nfactorialuz" target="_blank" rel="me noopener" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg></a></li></ul>
+  </div>
+  <nav class="v3-foot-col" aria-label="Kompaniya"><span class="label">Kompaniya</span><a href="/projects/">Loyihalar</a><a href="/about/">Biz haqimizda</a><a href="/contact/">Aloqa</a></nav>
+  <nav class="v3-foot-col" aria-label="Bilim"><span class="label">Bilim</span><a href="/lessons/">Darslar</a><a href="/blog/">Blog</a><a href="/podcast/">Podkast</a><a href="/news/">Yangiliklar</a></nav>
+  <div class="v3-foot-col" data-lang-switch><span class="label">Til</span><a href="/lessons/python/functions/" hreflang="uz" lang="uz" data-lang="uz" aria-current="true">O&#39;zbekcha</a></div>
+  <div class="v3-foot-bottom mono"><span>© 2026 nFactorial</span><a href="#top">Tepaga qaytish ↑</a></div>
+</footer>
+</body>
+</html>

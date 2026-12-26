@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lug&#39;atlar — Python asoslari — nFactorial</title>
+<meta name="description" content="Python&#39;da lug&#39;atlar: kalit va qiymat, juftlik qo&#39;shish, o&#39;zgartirish va o&#39;chirish, in va get(), items() bilan sikl, lug&#39;at bilan sanash, lug&#39;atlar ro&#39;yxati — misollar, vazifalar va yechimlari bilan.">
+<link rel="canonical" href="https://nfactorial.uz/lessons/python/dictionaries/">
+<link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/python/dictionaries/">
+<link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/python/dictionaries/">
+<meta property="og:site_name" content="nFactorial">
+<meta property="og:title" content="Lug&#39;atlar — Python asoslari — nFactorial">
+<meta property="og:description" content="Python&#39;da lug&#39;atlar: kalit va qiymat, juftlik qo&#39;shish, o&#39;zgartirish va o&#39;chirish, in va get(), items() bilan sikl, lug&#39;at bilan sanash, lug&#39;atlar ro&#39;yxati — misollar, vazifalar va yechimlari bilan.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://nfactorial.uz/lessons/python/dictionaries/">
+<meta property="og:image" content="https://nfactorial.uz/assets/content/courses/python/lessons/08-dictionaries/python-8-dars-lugatlar.jpg">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBF9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121311">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Blog" href="/rss/blog.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Yangiliklar" href="/rss/news.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Podkast" href="/rss/podcast.xml">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('nf_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark')}catch(e){}})()</script>
+<link rel="preload" href="/assets/figtree-latin-wght-normal-D_ZTVpCC.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/main-225cqIb2.css">
+<script type="module" src="/assets/main-DpGkkwwa.js"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Lug'atlar","description":"Python'da lug'atlar: kalit va qiymat, juftlik qo'shish, o'zgartirish va o'chirish, in va get(), items() bilan sikl, lug'at bilan sanash, lug'atlar ro'yxati — misollar, vazifalar va yechimlari bilan.","thumbnailUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/08-dictionaries/python-8-dars-lugatlar.jpg","contentUrl":"https://nfactorial.uz/assets/content/courses/python/lessons/08-dictionaries/python-8-dars-lugatlar.mp4","encodingFormat":"video/mp4","uploadDate":"2026-12-23","duration":"PT1M17S","url":"https://nfactorial.uz/lessons/python/dictionaries/","publisher":{"@type":"Organization","name":"nFactorial","url":"https://nfactorial.uz","logo":{"@type":"ImageObject","url":"https://nfactorial.uz/favicon.svg"}},"isAccessibleForFree":true,"inLanguage":"uz"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bosh sahifa","item":"https://nfactorial.uz/"},{"@type":"ListItem","position":2,"name":"Darslar","item":"https://nfactorial.uz/lessons/"},{"@type":"ListItem","position":3,"name":"Boshlang'ich","item":"https://nfactorial.uz/lessons/beginner/"},{"@type":"ListItem","position":4,"name":"Python asoslari","item":"https://nfactorial.uz/lessons/python/"},{"@type":"ListItem","position":5,"name":"Lug'atlar","item":"https://nfactorial.uz/lessons/python/dictionaries/"}]}</script>
+
+</head>
+<body class="v3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="v3glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="v3barg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AB0FF" stop-opacity=".95"/><stop offset="1" stop-color="#1976D2" stop-opacity=".35"/></linearGradient><linearGradient id="v3wave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BD65E"/><stop offset="1" stop-color="#2E9E4F"/></linearGradient></defs></svg>
+<a class="v3-skip" href="#content">Asosiy kontentga o&#39;tish</a>
+<div class="v3-top"><header class="frame v3-head">
+  <a class="v3-logo" href="/" aria-label="nFactorial — Bosh sahifa"><span class="lockup"><svg class="nf-logo nf-logo--anim lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><mask id="nf-m-head" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="60"><path class="nf-logo-mask" d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3V12L44.6 15.5V33.3" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#nf-m-head)"><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/></g><circle class="nf-logo-dot" cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span></a>
+  <nav id="site-nav" class="v3-nav hidden" aria-label="Menyu">
+    <a class="v3-nav-link" href="/projects/">Loyihalar</a><a class="v3-nav-link" href="/lessons/" aria-current="page">Darslar</a><a class="v3-nav-link" href="/blog/">Blog</a><a class="v3-nav-link" href="/podcast/">Podkast</a><a class="v3-nav-link" href="/about/">Biz haqimizda</a>
+    <div class="v3-nav-extra">
+      <a class="btn" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="v3-langs mono" data-lang-switch><a href="/lessons/python/dictionaries/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    </div>
+  </nav>
+  <div class="v3-tools">
+    <button type="button" class="v3-icon-btn" data-theme-toggle aria-label="Tungi/kunduzgi rejim"><span class="v3-ico-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg></span><span class="v3-ico-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span></button>
+    <div class="v3-langs v3-langs--head mono" data-lang-switch><a href="/lessons/python/dictionaries/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    <a class="btn v3-head-cta" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button type="button" class="v3-icon-btn v3-menu-btn" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menyu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header></div>
+<div id="lang-banner" class="v3-banner" hidden>
+  <span>Bu sahifa siz tanlagan tilda ham mavjud.</span>
+  <a href="#" data-banner-link class="u">O&#39;tish</a>
+  <button type="button" data-banner-dismiss class="v3-banner-x" aria-label="Yopish">✕</button>
+</div>
+<main id="content">
+<div class="v3-paper"><header class="frame v3-ph">
+  <div class="v3-ph-text">
+    <nav class="v3-crumbs" aria-label="Sahifa yo&#39;li"><ol><li><a href="/">Bosh sahifa</a></li><li><a href="/lessons/">Darslar</a></li><li><a href="/lessons/beginner/">Boshlang&#39;ich</a></li><li><a href="/lessons/python/">Python asoslari</a></li><li aria-current="page">Lug&#39;atlar</li></ol></nav>
+    <p class="label v3-ph-label"><span>8-dars · 1:17</span><span class="v3-lvl v3-lv1"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" class="v3-bars"><rect x="0.5" y="8" width="3" height="3.5" rx=".6" fill="currentColor" fill-opacity="1"/><rect x="4.5" y="4.5" width="3" height="7" rx=".6" fill="currentColor" fill-opacity="0.25"/><rect x="8.5" y="1" width="3" height="10.5" rx=".6" fill="currentColor" fill-opacity="0.25"/></svg>Boshlang&#39;ich</span></p>
+    <h1 class="v3-ph-h1">Lug&#39;atlar</h1>
+    
+    
+  </div>
+  
+</header></div>
+<div class="frame v3-article">
+  <div class="v3-main">
+    <figure class="v3-player">
+  <video controls preload="none" playsinline width="1920" height="1080" poster="/assets/content/courses/python/lessons/08-dictionaries/python-8-dars-lugatlar.jpg" aria-label="Lug&#39;atlar">
+    <source src="/assets/content/courses/python/lessons/08-dictionaries/python-8-dars-lugatlar.mp4" type="video/mp4">
+    <a href="/assets/content/courses/python/lessons/08-dictionaries/python-8-dars-lugatlar.mp4">Videoni ochish</a>
+  </video>
+</figure>
+    <div class="v3-prose"><p>O&#39;tgan darsda ro&#39;yxat bilan tanishdik: unda ko&#39;p qiymat bitta nom ostida, tartib bilan turadi va har biri indeksi, ya&#39;ni tartib raqami bilan topiladi. Lekin hayotda biz narsalarni ko&#39;pincha raqami bilan emas, nomi bilan qidiramiz: «nok necha pul?», «Alining telefon raqami qanday?». Bu darsda qiymatni nomi ostida saqlaydigan <strong>lug&#39;at</strong> (<code>dict</code>) bilan tanishamiz: undan qiymatni o&#39;qiymiz, unga yangisini qo&#39;shamiz, uni sikl bilan aylanib chiqamiz. Dars oxirida dasturingiz so&#39;zdagi har bir harf va gapdagi har bir so&#39;z necha marta uchrashini sanab bera oladi.</p>
+<p>Atrofimizda «nom va uning qiymati» degan juftliklar juda ko&#39;p. Telefondagi kontaktlar — ism va raqam. Bozordagi narxlar — meva va uning narxi. Sinf jurnali — o&#39;quvchi va uning bahosi. O&#39;zbekcha-inglizcha lug&#39;at kitobi — so&#39;z va uning tarjimasi. Hammasida bir narsa bo&#39;yicha ikkinchisi topiladi. Dasturlarda ham shunday: Python&#39;da lug&#39;at ro&#39;yxat kabi ko&#39;p ishlatiladi.</p>
+<p>Odatdagidek, har bir misol — alohida fayl. Uni o&#39;zingiz yozib, ishga tushirib ko&#39;ring. Python&#39;ni o&#39;rnatish va faylni ishga tushirish tartibi kurs sahifasidagi <a href="/lessons/python/#boshlashdan-oldin">«Boshlashdan oldin»</a> bo&#39;limida yozilgan.</p>
+<h2 id="kalit-va-qiymat-narxlar-lug-39-ati">Kalit va qiymat: narxlar lug&#39;ati</h2>
+<p>Bozorda ikkita mevaning narxini bilib oldik: olma — 12 000, nok — 15 000 so&#39;m. Ularni dasturda saqlamoqchimiz. O&#39;tgan darsdan ro&#39;yxatni bilamiz. Lekin narxlar ro&#39;yxatining o&#39;zi yetmaydi: qaysi narx qaysi mevaniki ekanini ham saqlash kerak. Demak, ro&#39;yxat ikkita bo&#39;ladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>ikki_royxat.py</code></p><pre><code class="language-python">mevalar = [&quot;olma&quot;, &quot;nok&quot;]
+narxlar = [12000, 15000]
+print(mevalar[1], narxlar[1])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python ikki_royxat.py</code></p><p class="v3-ex-note">Linux va macOS&#39;da: <code>python3 ikki_royxat.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>nok 15000
+</samp></pre></div>
+<p>Dastur ishlaydi, lekin ikki ro&#39;yxatni faqat indeks bog&#39;lab turibdi. <code>mevalar[1]</code> bilan <code>narxlar[1]</code> bitta mevaga tegishli ekanini biz bilamiz, Python esa bilmaydi. Bundan ikkita noqulaylik kelib chiqadi:</p>
+<ul>
+<li>Nokning narxini bilish uchun avval nok nechanchi o&#39;rinda turganini bilish kerak. Mevalar yuzta bo&#39;lsa, buni eslab qolib bo&#39;lmaydi.</li>
+<li>Bir ro&#39;yxatdan mevani o&#39;chirib, ikkinchisidan narxini o&#39;chirishni unutsak, narxlar boshqa mevalarga «ko&#39;chib» qoladi. Xato xabari ham chiqmaydi.</li>
+</ul>
+<p>Bizga boshqacha saqlash usuli kerak: narx tartib raqami bilan emas, mevaning nomi bilan topilsin. Python&#39;da buni <strong>lug&#39;at</strong> qiladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>narxlar.py</code></p><pre><code class="language-python">narxlar = {
+    &quot;olma&quot;: 12000,
+    &quot;nok&quot;: 15000,
+}
+print(narxlar[&quot;nok&quot;])
+print(narxlar[&quot;olma&quot;])
+print(narxlar)
+print(len(narxlar))
+print(type(narxlar))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python narxlar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>15000
+12000
+{&#39;olma&#39;: 12000, &#39;nok&#39;: 15000}
+2
+&lt;class &#39;dict&#39;&gt;
+</samp></pre></div>
+<ul>
+<li>Lug&#39;at <strong>jingalak qavs</strong> ichida yoziladi: <code>{</code> va <code>}</code>. 3-darsda bu qavslar f-satr ichida qiymatning joyini bildirgan edi; bu yerda ular — lug&#39;atning boshi va oxiri.</li>
+<li>Qavs ichida <strong>juftliklar</strong> turibdi: <code>&quot;olma&quot;: 12000</code>. Ikki nuqtadan oldingisi — <strong>kalit</strong> (key), keyingisi — <strong>qiymat</strong> (value). Juftliklar bir-biridan vergul bilan ajratiladi.</li>
+<li>Har bir juftlikni alohida qatorga yozdik: shunday o&#39;qish oson. 7-darsda ko&#39;rganimizdek, qavs yopilmaguncha Python bularning hammasini bitta buyruq deb o&#39;qiydi. Qisqa lug&#39;at bir qatorga ham sig&#39;adi: <code>{&quot;olma&quot;: 12000}</code>.</li>
+<li>Oxirgi juftlikdan keyingi vergul shart emas, lekin qulay: lug&#39;atga keyin yana bir qator qo&#39;shsangiz, oldingi qatorga vergul qo&#39;yishni unutmaysiz.</li>
+<li><code>narxlar[&quot;nok&quot;]</code> — «<code>narxlar</code> lug&#39;atidagi <code>&quot;nok&quot;</code> kalitining qiymatini ber». Yozuv indeksga o&#39;xshaydi: o&#39;sha kvadrat qavs. Lekin ichida tartib raqami emas, kalit turibdi. <code>narxlar[0]</code> deb yozsangiz, Python <code>0</code> degan kalitni qidiradi va uni topa olmay, xato bilan to&#39;xtaydi: lug&#39;atdan «birinchi juftlik» so&#39;ralmaydi, faqat kalit so&#39;raladi.</li>
+<li><code>print(narxlar)</code> lug&#39;atni jingalak qavslari bilan chiqaradi. Satrlar ro&#39;yxatdagi kabi apostrof ichida ko&#39;rinadi: <code>&#39;olma&#39;</code> — bu o&#39;sha <code>&quot;olma&quot;</code>.</li>
+<li><code>len()</code> lug&#39;atda nechta juftlik borligini aytadi. Lug&#39;atning turi — <code>dict</code>: inglizcha <em>dictionary</em>, ya&#39;ni «lug&#39;at» so&#39;zining qisqartmasi.</li>
+</ul>
+<p>Bu nom bejiz tanlanmagan. O&#39;zbekcha-inglizcha lug&#39;at kitobini eslang: so&#39;zni topasiz — yonida tarjimasi turadi. So&#39;z — kalit, tarjima — qiymat. Python lug&#39;ati ham shunday ishlaydi: kalitni aytasiz — qiymatni olasiz.</p>
+<p>Ro&#39;yxat bilan lug&#39;atni yonma-yon qo&#39;yamiz:</p>
+<pre><code class="language-text">ro&#39;yxat            lug&#39;at
+indeks  element    kalit    qiymat
+  0     12000      &quot;olma&quot;   12000
+  1     15000      &quot;nok&quot;    15000
+</code></pre>
+<p>Ro&#39;yxatda indeksni Python o&#39;zi beradi: 0, 1, 2 va hokazo. Lug&#39;atda kalitni o&#39;zimiz tanlaymiz va u qiymat nimani bildirishini aytib turadi.</p>
+<h2 id="o-39-zgartirish-qo-39-shish-o-39-chirish">O&#39;zgartirish, qo&#39;shish, o&#39;chirish</h2>
+<p>Lug&#39;at ham ro&#39;yxat kabi o&#39;zgaradi. Bozorda olma qimmatladi, rastaga esa anor keldi. Buni bitta juftlikli kichik lug&#39;atda ko&#39;ramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>narx_yangilash.py</code></p><pre><code class="language-python">narxlar = {&quot;olma&quot;: 12000}
+narxlar[&quot;olma&quot;] = 13000
+narxlar[&quot;anor&quot;] = 25000
+print(narxlar)
+print(len(narxlar))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python narx_yangilash.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>{&#39;olma&#39;: 13000, &#39;anor&#39;: 25000}
+2
+</samp></pre></div>
+<ul>
+<li>Ikkinchi qator: <code>&quot;olma&quot;</code> kaliti lug&#39;atda bor. Uning qiymati almashtirildi, eski narx — 12 000 — unutildi.</li>
+<li>Uchinchi qator: <code>&quot;anor&quot;</code> kaliti lug&#39;atda yo&#39;q edi. Lug&#39;atga yangi juftlik qo&#39;shildi.</li>
+<li>Ikkala qator bir xil yozilgan: <code>lugat[kalit] = qiymat</code>. Qaysi ishni qilishni Python o&#39;zi hal qiladi: kalit bor bo&#39;lsa — qiymatini almashtiradi, yo&#39;q bo&#39;lsa — yangi juftlik qo&#39;shadi.</li>
+<li>Ro&#39;yxatda bunday emas edi: yo&#39;q indeksga qiymat berib bo&#39;lmasdi, yangi element <code>.append()</code> bilan qo&#39;shilardi. Lug&#39;atda <code>.append()</code> yo&#39;q — u kerak ham emas.</li>
+<li>Yangi juftlik lug&#39;atning oxiriga qo&#39;shildi, qiymati almashgan juftlik esa o&#39;z joyida qoldi. Lug&#39;at juftliklarni qo&#39;shilgan tartibida saqlaydi.</li>
+</ul>
+<p>Ko&#39;pincha yangi qiymat eskisidan hisoblab topiladi. Do&#39;kon omborida har bir mevadan necha kilo qolganini lug&#39;atda saqlaymiz. Besh kilo olma sotildi, anor esa tugadi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>ombor.py</code></p><pre><code class="language-python">ombor = {
+    &quot;olma&quot;: 40,
+    &quot;nok&quot;: 25,
+    &quot;anor&quot;: 10,
+}
+ombor[&quot;olma&quot;] = ombor[&quot;olma&quot;] - 5
+print(ombor[&quot;olma&quot;])
+
+del ombor[&quot;anor&quot;]
+print(ombor)
+print(len(ombor))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python ombor.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>35
+{&#39;olma&#39;: 35, &#39;nok&#39;: 25}
+2
+</samp></pre></div>
+<ul>
+<li><code>ombor[&quot;olma&quot;] = ombor[&quot;olma&quot;] - 5</code> — 2-darsdagi <code>yosh = yosh + 1</code> ning o&#39;zi. Python avval <code>=</code> ning o&#39;ng tomonini hisoblaydi: <code>40 - 5</code>. Keyin natijani o&#39;sha kalitga qayta yozadi. Bu yozuvni eslab qoling: lug&#39;at bilan sanashda aynan shu kerak bo&#39;ladi.</li>
+<li><code>del ombor[&quot;anor&quot;]</code> juftlikni butunlay o&#39;chiradi: kalit ham, qiymat ham yo&#39;qoladi. <code>del</code> — funksiya emas, buyruq: undan keyin qavs kerak emas. (<code>del</code> — inglizcha <em>delete</em>, «o&#39;chirish» so&#39;zidan.)</li>
+<li>O&#39;chirilgan qiymat hali kerak bo&#39;lsa, ro&#39;yxatdagi kabi <code>.pop()</code> bor: <code>ombor.pop(&quot;anor&quot;)</code> juftlikni o&#39;chiradi va uning qiymatini qaytaradi. Faqat lug&#39;atda qavs ichida kalit yozilishi shart: qavs bo&#39;sh qolsa, Python <code>TypeError</code> bilan to&#39;xtaydi.</li>
+<li>Lug&#39;atda yo&#39;q kalitni o&#39;chirib bo&#39;lmaydi: <code>del ombor[&quot;behi&quot;]</code> dasturni xato bilan to&#39;xtatadi. Bu xato bilan keyingi bo&#39;limda tanishamiz.</li>
+</ul>
+<p>Yana ikki narsani bilib qo&#39;ying:</p>
+<ul>
+<li><code>{}</code> — <strong>bo&#39;sh lug&#39;at</strong>: ichida bitta ham juftlik yo&#39;q, uzunligi <code>0</code>. Bo&#39;sh ro&#39;yxat (<code>[]</code>) kabi, u ham kerakli narsa: ko&#39;p dasturlar bo&#39;sh lug&#39;atdan boshlab, uni asta-sekin to&#39;ldirib boradi.</li>
+<li>7-darsdagi «ikki nom, bitta ro&#39;yxat» qoidasi lug&#39;atga ham tegishli. <code>b = a</code> nusxa olmaydi, o&#39;sha lug&#39;atga ikkinchi nom beradi. Haqiqiy nusxani <code>.copy()</code> yasaydi.</li>
+</ul>
+<h2 id="kalit-bormi-in-va-get">Kalit bormi: in va get()</h2>
+<p>Lug&#39;atda yo&#39;q kalitni so&#39;rasak nima bo&#39;ladi?</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>yoq_kalit.py</code></p><pre><code class="language-python">narxlar = {
+    &quot;olma&quot;: 12000,
+    &quot;anor&quot;: 25000,
+}
+print(narxlar[&quot;olma&quot;])
+print(narxlar[&quot;nok&quot;])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python yoq_kalit.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>12000
+Traceback (most recent call last):
+  File &quot;/home/ali/darslar/yoq_kalit.py&quot;, line 6, in &lt;module&gt;
+    print(narxlar[&quot;nok&quot;])
+          ~~~~~~~^^^^^^^
+KeyError: &#39;nok&#39;
+</samp></pre></div>
+<p><code>KeyError</code> — kalit xatosi: lug&#39;atda bunday kalit yo&#39;q. Xabarning oxirida topilmagan kalitning o&#39;zi yozilgan: <code>&#39;nok&#39;</code>. Birinchi <code>print()</code> ishladi, ikkinchisida esa dastur to&#39;xtadi.</p>
+<p>Ro&#39;yxatda ham shunga o&#39;xshash edi: yo&#39;q indeks — <code>IndexError</code>. Lekin ro&#39;yxatda qaysi indekslar borligini bilish oson: 0 dan <code>len() - 1</code> gacha. Lug&#39;atda esa kalit bor-yo&#39;qligini oldindan bilmasligimiz mumkin — ayniqsa, uni foydalanuvchi yozsa. Buning ikkita davosi bor: <code>in</code> amali va <code>.get()</code> metodi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>kontaktlar.py</code></p><pre><code class="language-python">kontaktlar = {
+    &quot;Ali&quot;: &quot;+998 00 123 45 67&quot;,
+    &quot;Malika&quot;: &quot;+998 00 765 43 21&quot;,
+}
+print(&quot;Ali&quot; in kontaktlar)
+print(&quot;Laylo&quot; in kontaktlar)
+print(&quot;Laylo&quot; not in kontaktlar)
+print(kontaktlar.get(&quot;Ali&quot;))
+print(kontaktlar.get(&quot;Laylo&quot;))
+print(kontaktlar.get(&quot;Laylo&quot;, &quot;yo&#39;q&quot;))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kontaktlar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>True
+False
+True
++998 00 123 45 67
+None
+yo&#39;q
+</samp></pre></div>
+<ul>
+<li>Bu lug&#39;atda qiymatlar — satr. Telefon raqami raqamlardan iborat bo&#39;lsa ham, uni satr qilib saqlaymiz: u <code>+</code> bilan boshlanadi, ichida bo&#39;sh joylar bor va u bilan hech kim hisob-kitob qilmaydi. (Misoldagi raqamlar o&#39;ylab topilgan.)</li>
+<li><code>in</code> — 3- va 7-darslardan tanish amal. Lug&#39;atda u <strong>kalitlar</strong> ichidan qidiradi: <code>&quot;Ali&quot; in kontaktlar</code> — «<code>kontaktlar</code> da <code>&quot;Ali&quot;</code> degan kalit bormi?». Qiymatlarga u qaramaydi.</li>
+<li><code>not in</code> — teskari savol: «bunday kalit yo&#39;qmi?».</li>
+<li><code>.get(&quot;Ali&quot;)</code> — kalit bor bo&#39;lsa, <code>kontaktlar[&quot;Ali&quot;]</code> bilan bir xil: qiymatni beradi.</li>
+<li><code>.get(&quot;Laylo&quot;)</code> — kalit yo&#39;q, lekin xato ham yo&#39;q: metod <code>None</code> ni qaytaradi. 7-darsda ko&#39;rganimizdek, <code>None</code> — «hech narsa yo&#39;q» degan maxsus qiymat.</li>
+<li><code>.get(&quot;Laylo&quot;, &quot;yo&#39;q&quot;)</code> — metodga ikkinchi qiymat ham berdik: «kalit topilmasa, mana shuni qaytar». Kalit topilsa, ikkinchi qiymatga navbat kelmaydi.</li>
+<li><code>.get()</code> lug&#39;atni o&#39;zgartirmaydi: u faqat so&#39;raydi, yangi juftlik qo&#39;shmaydi.</li>
+</ul>
+<p>Endi <code>in</code> ni 4-darsdagi <code>if</code> bilan birga ishlatamiz. Foydalanuvchi ism yozadi, dastur raqamni topib beradi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>kontakt_qidirish.py</code></p><pre><code class="language-python">kontaktlar = {
+    &quot;Ali&quot;: &quot;+998 00 123 45 67&quot;,
+    &quot;Malika&quot;: &quot;+998 00 765 43 21&quot;,
+}
+ism = input(&quot;Kimni qidiramiz? &quot;)
+ism = ism.strip().capitalize()
+if ism in kontaktlar:
+    print(kontaktlar[ism])
+else:
+    print(&quot;Bunday kontakt yo&#39;q.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kontakt_qidirish.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Kimni qidiramiz? <kbd>  ali</kbd>
++998 00 123 45 67
+</samp></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kontakt_qidirish.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Kimni qidiramiz? <kbd>Laylo</kbd>
+Bunday kontakt yo&#39;q.
+</samp></pre></div>
+<ul>
+<li><code>kontaktlar[ism]</code> — kalit o&#39;rnida o&#39;zgaruvchi turibdi, shuning uchun qo&#39;shtirnoq yo&#39;q. Python avval <code>ism</code> ning qiymatini oladi (<code>&quot;Ali&quot;</code>), keyin shu kalitni qidiradi.</li>
+<li><code>kontaktlar[ism]</code> faqat <code>if</code> blokining ichida turibdi: Python unga kalit bor bo&#39;lgandagina yetib boradi. Demak, <code>KeyError</code> chiqmaydi.</li>
+<li>Kalit harfma-harf mos kelishi kerak: <code>&quot;ali&quot;</code> va <code>&quot;Ali&quot;</code> — ikki xil kalit. Shuning uchun javobni 3-darsdagi <code>.strip()</code> va <code>.capitalize()</code> bilan kalitlar yozilgan ko&#39;rinishga keltirdik.</li>
+</ul>
+<p>Qaysi birini tanlash kerak?</p>
+<ul>
+<li>Kalit aniq bor bo&#39;lsa — kvadrat qavs: <code>narxlar[&quot;olma&quot;]</code>.</li>
+<li>Kalit bor yoki yo&#39;qligiga qarab har xil ish qilinsa — <code>in</code> va <code>if</code>.</li>
+<li>Kalit yo&#39;q bo&#39;lganda tayyor javob yetarli bo&#39;lsa — <code>.get()</code>: <code>narxlar.get(&quot;nok&quot;, 0)</code>.</li>
+</ul>
+<h2 id="lug-39-at-bo-39-ylab-sikl">Lug&#39;at bo&#39;ylab sikl</h2>
+<p>5-darsda <code>for</code> sikli satrning simvollarini, 7-darsda ro&#39;yxatning elementlarini bittalab bergan edi. Lug&#39;at bo&#39;ylab yurganda u <strong>kalitlarni</strong> beradi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>narx_sikli.py</code></p><pre><code class="language-python">narxlar = {
+    &quot;olma&quot;: 12000,
+    &quot;nok&quot;: 15000,
+    &quot;anor&quot;: 25000,
+}
+for meva in narxlar:
+    print(meva)
+
+for meva in narxlar:
+    print(meva, narxlar[meva])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python narx_sikli.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>olma
+nok
+anor
+olma 12000
+nok 15000
+anor 25000
+</samp></pre></div>
+<ul>
+<li><code>for meva in narxlar:</code> — «<code>narxlar</code> dagi har bir kalit uchun». Sikl o&#39;zgaruvchisi <code>meva</code> navbat bilan <code>&quot;olma&quot;</code>, <code>&quot;nok&quot;</code> va <code>&quot;anor&quot;</code> ga teng bo&#39;ladi.</li>
+<li>Kalitlar lug&#39;atga qo&#39;shilgan tartibida keladi.</li>
+<li>Qiymat kerak bo&#39;lsa, uni kalit orqali olamiz: <code>narxlar[meva]</code>. Bu yerda ham qo&#39;shtirnoq yo&#39;q: <code>meva</code> — o&#39;zgaruvchi. <code>narxlar[&quot;meva&quot;]</code> deb yozsak, Python <code>&quot;meva&quot;</code> degan kalitni qidirib, <code>KeyError</code> bilan to&#39;xtar edi.</li>
+</ul>
+<p>Kalit ham, qiymat ham kerak bo&#39;lsa, qulayroq yo&#39;l bor — <code>.items()</code> metodi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>narxnoma.py</code></p><pre><code class="language-python">narxlar = {
+    &quot;olma&quot;: 12000,
+    &quot;nok&quot;: 15000,
+    &quot;anor&quot;: 25000,
+}
+for meva, narx in narxlar.items():
+    print(f&quot;{meva}: {narx} so&#39;m&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python narxnoma.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>olma: 12000 so&#39;m
+nok: 15000 so&#39;m
+anor: 25000 so&#39;m
+</samp></pre></div>
+<ul>
+<li><code>.items()</code> har bir takrorlanishda bitta juftlikni beradi.</li>
+<li><code>for</code> dan keyin bu safar <strong>ikkita</strong> nom turibdi, ular vergul bilan ajratilgan: <code>meva, narx</code>. Python juftlikning kalitini birinchi nomga, qiymatini ikkinchisiga yozadi.</li>
+<li>Nomlarni o&#39;zimiz tanlaymiz, tartibi esa o&#39;zgarmaydi: avval kalit, keyin qiymat.</li>
+<li>Qiymatlar tayyor o&#39;zgaruvchilarda turgani uchun f-satr ham sodda chiqdi. 3-darsdagi qoidani eslang: f-satrning jingalak qavsi ichida qo&#39;shtirnoq yozmaymiz. Shuning uchun <code>{narxlar[&quot;nok&quot;]}</code> deb yozmang — qiymatni avval o&#39;zgaruvchiga oling.</li>
+</ul>
+<p>Faqat qiymatlar kerak bo&#39;lsa, <code>.values()</code> metodi bor. 7-darsdagi <code>sum()</code>, <code>min()</code> va <code>max()</code> u bilan ham ishlaydi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>narx_hisobi.py</code></p><pre><code class="language-python">narxlar = {
+    &quot;olma&quot;: 12000,
+    &quot;nok&quot;: 15000,
+    &quot;anor&quot;: 25000,
+}
+print(sum(narxlar.values()))
+print(max(narxlar.values()))
+print(25000 in narxlar.values())
+print(sorted(narxlar))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python narx_hisobi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>52000
+25000
+True
+[&#39;anor&#39;, &#39;nok&#39;, &#39;olma&#39;]
+</samp></pre></div>
+<ul>
+<li><code>narxlar.values()</code> — lug&#39;atdagi hamma qiymatlar: <code>sum()</code> ularni qo&#39;shdi, <code>max()</code> eng kattasini topdi.</li>
+<li><code>in</code> kalitlar ichidan qidiradi. Qiymatlar ichidan qidirish uchun <code>.values()</code> ni yozamiz: <code>25000 in narxlar.values()</code> — «25 000 so&#39;mlik meva bormi?».</li>
+<li><code>sorted(narxlar)</code> kalitlarning saralangan ro&#39;yxatini beradi. Lug&#39;atni alifbo tartibida chiqarish kerak bo&#39;lsa, sikl shu ro&#39;yxat bo&#39;ylab yuradi: <code>for meva in sorted(narxlar):</code>.</li>
+</ul>
+<p><code>max()</code> eng katta narxni topdi, lekin u qaysi mevaniki ekanini aytmadi. Buni sikl bilan topamiz — 7-darsda eng uzun so&#39;zni topganimiz kabi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>eng_qimmat.py</code></p><pre><code class="language-python">narxlar = {
+    &quot;olma&quot;: 12000,
+    &quot;nok&quot;: 15000,
+    &quot;anor&quot;: 25000,
+}
+eng_meva = &quot;&quot;
+eng_narx = 0
+for meva, narx in narxlar.items():
+    if narx &gt; eng_narx:
+        eng_meva = meva
+        eng_narx = narx
+print(eng_meva, eng_narx)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python eng_qimmat.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>anor 25000
+</samp></pre></div>
+<p><code>eng_narx</code> — «hozircha ko&#39;rilgan eng katta narx», <code>eng_meva</code> — o&#39;sha narxning egasi. Sikl juftliklarni birma-bir ko&#39;radi. Navbatdagi narx kattaroq bo&#39;lsa, ikkala o&#39;zgaruvchi ham yangilanadi: avval olma (12 000 &gt; 0), keyin nok (15 000 &gt; 12 000), oxirida anor (25 000 &gt; 15 000).</p>
+<h2 id="lug-39-at-bilan-sanaymiz">Lug&#39;at bilan sanaymiz</h2>
+<p>3-darsda <code>.count()</code> metodi bitta harfni sanab bergan edi. Masalan, <code>&quot;samarqand&quot;.count(&quot;a&quot;)</code> — <code>3</code>. So&#39;zdagi <strong>har bir</strong> harf necha marta uchrashini bilmoqchi bo&#39;lsak-chi? Qaysi harflar uchrashini oldindan bilmaymiz, demak har biriga alohida o&#39;zgaruvchi yarata olmaymiz.</p>
+<p>Bu ishni lug&#39;at qiladi: kalit — harf, qiymat — shu harf hozirgacha necha marta uchragani. 5-darsda bitta <strong>sanagich</strong> bilan ishlagan edik: <code>soni = soni + 1</code>. Lug&#39;at esa ko&#39;p sanagichni birdaniga saqlaydi: har bir harfning o&#39;z sanagichi bor.</p>
+<p>Qoida sodda. Harf lug&#39;atda bor bo&#39;lsa, uning sanagichiga bir qo&#39;shamiz. Yo&#39;q bo&#39;lsa, uni lug&#39;atga <code>1</code> qiymati bilan qo&#39;shamiz. Avval qisqa so&#39;zda sinab ko&#39;ramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>harf_shart.py</code></p><pre><code class="language-python">soz = &quot;lola&quot;
+sanoq = {}
+for h in soz:
+    if h in sanoq:
+        sanoq[h] = sanoq[h] + 1
+    else:
+        sanoq[h] = 1
+print(sanoq)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python harf_shart.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>{&#39;l&#39;: 2, &#39;o&#39;: 1, &#39;a&#39;: 1}
+</samp></pre></div>
+<p><code>sanoq</code> avval bo&#39;sh. Sikl so&#39;zning harflarini bittalab beradi (<code>h</code> — «harf»):</p>
+<ol>
+<li><code>l</code> — lug&#39;atda yo&#39;q. Qo&#39;shiladi: <code>{&#39;l&#39;: 1}</code>.</li>
+<li><code>o</code> — yo&#39;q. Qo&#39;shiladi: <code>{&#39;l&#39;: 1, &#39;o&#39;: 1}</code>.</li>
+<li><code>l</code> — endi bor. Qiymati bittaga oshadi: <code>{&#39;l&#39;: 2, &#39;o&#39;: 1}</code>.</li>
+<li><code>a</code> — yo&#39;q. Qo&#39;shiladi: <code>{&#39;l&#39;: 2, &#39;o&#39;: 1, &#39;a&#39;: 1}</code>.</li>
+</ol>
+<p>Bu yerda <code>if</code> siz bo&#39;lmaydi: lug&#39;atda hali yo&#39;q harf uchun <code>sanoq[h] + 1</code> deb yozsak, Python <code>sanoq[h]</code> ni o&#39;qiy olmay, <code>KeyError</code> bilan to&#39;xtaydi.</p>
+<p>Shu ishni <code>.get()</code> qisqaroq qiladi. U kalit topilmaganda biz aytgan qiymatni qaytarishini ko&#39;rdik. Sanashda bu qiymat — <code>0</code>:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>harf_get.py</code></p><pre><code class="language-python">sanoq = {}
+for h in &quot;lola&quot;:
+    n = sanoq.get(h, 0)
+    sanoq[h] = n + 1
+print(sanoq)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python harf_get.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>{&#39;l&#39;: 2, &#39;o&#39;: 1, &#39;a&#39;: 1}
+</samp></pre></div>
+<ul>
+<li><code>sanoq.get(h, 0)</code> — «<code>h</code> harfi hozirgacha necha marta uchradi? Hali uchramagan bo&#39;lsa — nol marta». Javobni <code>n</code> ga yozib oldik.</li>
+<li><code>sanoq[h] = n + 1</code> — endi u bittaga ko&#39;p uchragan bo&#39;ladi. Harf lug&#39;atda yo&#39;q bo&#39;lsa, bu qator uni qo&#39;shadi; bor bo&#39;lsa, qiymatini almashtiradi.</li>
+<li><code>if</code> va <code>else</code> kerak bo&#39;lmay qoldi: yangi harf ham, tanish harf ham bitta yo&#39;ldan o&#39;tadi.</li>
+</ul>
+<p>Bu ikki qator odatda bittaga birlashtiriladi. Endi uzunroq so&#39;zni sanaymiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>harf_sanash.py</code></p><pre><code class="language-python">soz = &quot;samarqand&quot;
+sanoq = {}
+for h in soz:
+    sanoq[h] = sanoq.get(h, 0) + 1
+print(sanoq)
+
+for h, n in sanoq.items():
+    if n &gt; 1:
+        print(h, n)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python harf_sanash.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>{&#39;s&#39;: 1, &#39;a&#39;: 3, &#39;m&#39;: 1, &#39;r&#39;: 1, &#39;q&#39;: 1, &#39;n&#39;: 1, &#39;d&#39;: 1}
+a 3
+</samp></pre></div>
+<ul>
+<li><code>sanoq[h] = sanoq.get(h, 0) + 1</code> — odatdagidek, avval <code>=</code> ning o&#39;ng tomoni hisoblanadi: «<code>h</code> necha marta uchragan edi (uchramagan bo&#39;lsa — 0), unga bir qo&#39;sh». Keyin natija shu kalitga yoziladi.</li>
+<li>Harflar lug&#39;atda birinchi uchragan tartibida turibdi: <code>s</code>, <code>a</code>, <code>m</code> va hokazo. <code>a</code> uch marta uchradi, lekin lug&#39;atda u — bitta kalit va o&#39;z joyidan siljimagan.</li>
+<li>Ikkinchi sikl lug&#39;atni <code>.items()</code> bilan aylanib chiqib, bir martadan ko&#39;p uchragan harflarni chiqaradi.</li>
+</ul>
+<p><strong>Bu qatorni eslab qoling:</strong> <code>sanoq[h] = sanoq.get(h, 0) + 1</code>. U faqat harflarni emas, istalgan narsani sanaydi: so&#39;zlarni, baholarni, sotilgan mevalarni. Sanaladigan narsa kalit bo&#39;ladi, xolos.</p>
+<h3 id="so-39-zlarni-sanaymiz">So&#39;zlarni sanaymiz</h3>
+<p>Harflar o&#39;rniga so&#39;zlarni sanash uchun satrni 3-darsdagi <code>.split()</code> bilan so&#39;zlarga ajratamiz. Mashhur tez aytishning boshini qisqartirib olamiz: «Bir tup tut, bir tup turp».</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>soz_sanash.py</code></p><pre><code class="language-python">gap = &quot;Bir tup tut, bir tup turp&quot;
+gap = gap.lower().replace(&quot;,&quot;, &quot;&quot;)
+sanoq = {}
+for soz in gap.split():
+    sanoq[soz] = sanoq.get(soz, 0) + 1
+print(sanoq)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python soz_sanash.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>{&#39;bir&#39;: 2, &#39;tup&#39;: 2, &#39;tut&#39;: 1, &#39;turp&#39;: 1}
+</samp></pre></div>
+<ul>
+<li><code>.lower()</code> «Bir» va «bir» bitta so&#39;z bo&#39;lib sanalishi uchun kerak. Python uchun bular — ikki xil satr, demak ikki xil kalit.</li>
+<li><code>.replace(&quot;,&quot;, &quot;&quot;)</code> vergulni olib tashlaydi. Usiz <code>.split()</code> bergan bo&#39;laklardan biri <code>&quot;tut,&quot;</code> bo&#39;lardi — vergul so&#39;zga yopishib qoladi.</li>
+<li><code>gap.split()</code> so&#39;zlar ro&#39;yxatini beradi, sikl esa har bir so&#39;zni o&#39;sha tanish qator bilan sanaydi.</li>
+</ul>
+<p>Yo&#39;limizga bir qarang: 3-darsda gapni so&#39;zlarga ajratdik, 7-darsda so&#39;zlarni ro&#39;yxatda saqladik, bugun ularni sanadik. Kurs oxiridagi loyihada shu dastur butun bir matnni fayldan o&#39;qib sanaydi va eng ko&#39;p uchragan o&#39;nta so&#39;zni chiqaradi. Haqiqiy matnda vergul, nuqta va qo&#39;shtirnoqlar ko&#39;p bo&#39;ladi; so&#39;zlarni ulardan qanday tozalashni ham o&#39;sha yerda ko&#39;ramiz.</p>
+<h2 id="lug-39-atlar-ro-39-yxati-jadval">Lug&#39;atlar ro&#39;yxati: jadval</h2>
+<p>Shu paytgacha lug&#39;atda bir xil narsalar turdi: hamma kalit — meva, hamma qiymat — narx. Lug&#39;at boshqacha ham ishlatiladi: u <strong>bitta narsa haqidagi har xil ma&#39;lumotni</strong> bir joyga yig&#39;adi. 2-darsda bir o&#39;quvchi haqida uchta alohida o&#39;zgaruvchi yaratgan edik: <code>ism</code>, <code>yosh</code>, <code>shahar</code>. Endi ularni bitta nom ostiga olamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>oquvchi.py</code></p><pre><code class="language-python">oquvchi = {
+    &quot;ism&quot;: &quot;Malika&quot;,
+    &quot;yosh&quot;: 16,
+    &quot;shahar&quot;: &quot;Samarqand&quot;,
+}
+print(oquvchi[&quot;ism&quot;])
+oquvchi[&quot;yosh&quot;] = oquvchi[&quot;yosh&quot;] + 1
+print(oquvchi)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python oquvchi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Malika
+{&#39;ism&#39;: &#39;Malika&#39;, &#39;yosh&#39;: 17, &#39;shahar&#39;: &#39;Samarqand&#39;}
+</samp></pre></div>
+<ul>
+<li>Kalitlar — ma&#39;lumotning nomlari: <code>&quot;ism&quot;</code>, <code>&quot;yosh&quot;</code>, <code>&quot;shahar&quot;</code>. Qiymatlar har xil turda: ikkitasi — satr, bittasi — butun son. Lug&#39;at uchun buning farqi yo&#39;q.</li>
+<li><code>oquvchi[&quot;yosh&quot;]</code> — son, u bilan hisoblash mumkin: tug&#39;ilgan kundan keyin yoshni bittaga oshirdik.</li>
+</ul>
+<p>O&#39;quvchi bitta emas, butun sinf bo&#39;lsa-chi? Har bir o&#39;quvchi — bitta lug&#39;at, hammasi birga — lug&#39;atlar ro&#39;yxati:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>oquvchilar.py</code></p><pre><code class="language-python">oquvchilar = [
+    {&quot;ism&quot;: &quot;Ali&quot;, &quot;baho&quot;: 5},
+    {&quot;ism&quot;: &quot;Malika&quot;, &quot;baho&quot;: 4},
+    {&quot;ism&quot;: &quot;Sardor&quot;, &quot;baho&quot;: 5},
+]
+print(len(oquvchilar))
+print(oquvchilar[1])
+print(oquvchilar[1][&quot;ism&quot;])
+
+for bola in oquvchilar:
+    print(bola[&quot;ism&quot;], bola[&quot;baho&quot;])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python oquvchilar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>3
+{&#39;ism&#39;: &#39;Malika&#39;, &#39;baho&#39;: 4}
+Malika
+Ali 5
+Malika 4
+Sardor 5
+</samp></pre></div>
+<p>Bu — jadval. Ro&#39;yxatning har bir elementi — jadvalning bir qatori, lug&#39;atlarning kalitlari — ustunlarning nomlari:</p>
+<pre><code class="language-text">indeks   ism      baho
+  0      Ali       5
+  1      Malika    4
+  2      Sardor    5
+</code></pre>
+<ul>
+<li>Tashqarida kvadrat qavs: bu — ro&#39;yxat. Uning har bir elementi jingalak qavs ichida: bu — lug&#39;at. Hamma lug&#39;atda kalitlar bir xil.</li>
+<li><code>len(oquvchilar)</code> — ro&#39;yxatning uzunligi: uchta o&#39;quvchi.</li>
+<li><code>oquvchilar[1]</code> — ro&#39;yxatning ikkinchi elementi, ya&#39;ni butun bir lug&#39;at.</li>
+<li><code>oquvchilar[1][&quot;ism&quot;]</code> chapdan o&#39;ngga o&#39;qiladi: avval <code>oquvchilar[1]</code> — Malikaning lug&#39;ati, keyin undagi <code>&quot;ism&quot;</code> kalitining qiymati. Birinchi kvadrat qavsda — indeks, ikkinchisida — kalit.</li>
+<li>Siklda <code>bola</code> navbat bilan har bir lug&#39;atga teng bo&#39;ladi. Undan kerakli qiymatlarni kalit bilan olamiz.</li>
+</ul>
+<p>Bunday jadvalda ro&#39;yxat va lug&#39;at haqida bilganlarimizning hammasi ishlaydi:</p>
+<ul>
+<li>Jadvalga qator qo&#39;shish — ro&#39;yxatga element qo&#39;shish: <code>oquvchilar.append(yangi)</code>. Bu yerda <code>yangi</code> — yana bitta lug&#39;at, masalan <code>{&quot;ism&quot;: &quot;Laylo&quot;, &quot;baho&quot;: 5}</code>.</li>
+<li>Bitta katakni o&#39;zgartirish — <code>oquvchilar[1][&quot;baho&quot;] = 5</code>: ikkinchi lug&#39;atdagi <code>&quot;baho&quot;</code> kalitining qiymati almashadi.</li>
+<li>Sikl ichiga <code>if</code> qo&#39;yib, kerakli qatorlarni tanlab olish mumkin: <code>if bola[&quot;baho&quot;] == 5:</code>.</li>
+</ul>
+<p>Dasturlar ma&#39;lumotni ko&#39;pincha aynan shu ko&#39;rinishda saqlaydi: internet-do&#39;kondagi mahsulotlar, kutubxonadagi kitoblar, telefondagi kontaktlar. Har bir narsa — lug&#39;at, hammasi birga — ro&#39;yxat.</p>
+<h2 id="kalit-nima-bo-39-la-oladi">Kalit nima bo&#39;la oladi</h2>
+<p>Shu paytgacha hamma kalitimiz satr edi. Kalit son ham bo&#39;lishi mumkin:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>baho_sozi.py</code></p><pre><code class="language-python">baho_nomi = {
+    5: &quot;a&#39;lo&quot;,
+    4: &quot;yaxshi&quot;,
+    3: &quot;qoniqarli&quot;,
+    2: &quot;qoniqarsiz&quot;,
+}
+print(baho_nomi[5])
+print(5 in baho_nomi)
+print(&quot;5&quot; in baho_nomi)
+print(1 in baho_nomi)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python baho_sozi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>a&#39;lo
+True
+False
+False
+</samp></pre></div>
+<ul>
+<li><code>baho_nomi[5]</code> ro&#39;yxatning indeksiga juda o&#39;xshaydi, lekin bu — kalit: «<code>5</code> kalitining qiymati», «oltinchi element» emas. Lug&#39;atda <code>0</code> yoki <code>1</code> degan kalit yo&#39;q, shuning uchun <code>baho_nomi[1]</code> — <code>KeyError</code>.</li>
+<li><code>5</code> va <code>&quot;5&quot;</code> — ikki xil kalit: biri son, ikkinchisi satr. 4-darsda ko&#39;rganimizdek, <code>&quot;5&quot; == 5</code> — <code>False</code>. <code>input()</code> har doim satr qaytarishini eslang: bu nimaga olib kelishini xatolar bo&#39;limida ko&#39;ramiz.</li>
+</ul>
+<p>Kalit va qiymat haqidagi qoidalar:</p>
+<ul>
+<li><strong>Kalit — satr yoki son.</strong> Ko&#39;pincha satr. Kalit sifatida faqat o&#39;zgarmaydigan qiymat yaraydi, shuning uchun ro&#39;yxat kalit bo&#39;la olmaydi. Buni xatolar bo&#39;limida ko&#39;ramiz, sababini esa — «Amalda qayerda ishlatiladi» bo&#39;limida.</li>
+<li><strong>Qiymat — istalgan narsa:</strong> son, satr, mantiqiy qiymat, ro&#39;yxat, hatto boshqa lug&#39;at.</li>
+<li><strong>Kalit lug&#39;atda faqat bir marta uchraydi.</strong> Bor kalitga yana qiymat yozsak, yangi juftlik paydo bo&#39;lmaydi: eski qiymat almashadi. Buni dars boshida olma narxi bilan ko&#39;rdik.</li>
+<li><strong>Qiymatlar takrorlanishi mumkin:</strong> Ali ham, Sardor ham «5» olgan bo&#39;lishi mumkin.</li>
+</ul>
+<p>Oxirgi ikki qoidadan amaliy xulosa chiqadi: kalit qilib takrorlanmaydigan narsani tanlang. Sinfda ikkita Ali bo&#39;lsa, ism kalitlikka yaramaydi: ikkinchi Alining bahosi birinchisinikining ustiga yozilib ketadi. Bunday holda kalit qilib boshqa narsa olinadi: jurnaldagi tartib raqami yoki telefon raqami.</p>
+<h2 id="amalda-qayerda-ishlatiladi">Amalda qayerda ishlatiladi</h2>
+<p><strong>JSON: dasturlar almashadigan ma&#39;lumot.</strong> Dasturlar bir-biriga ma&#39;lumotni ko&#39;pincha JSON degan formatda yuboradi. Masalan, O&#39;zbekiston Markaziy banki valyuta kurslarini <a href="https://cbu.uz/uz/arkhiv-kursov-valyut/veb-masteram/" target="_blank" rel="noopener">shu ko&#39;rinishda ham e&#39;lon qiladi</a>. Qisqartirib ko&#39;rsatsak, bankning javobi shunday matn:</p>
+<pre><code class="language-text">[{&quot;Ccy&quot;:&quot;USD&quot;,&quot;Rate&quot;:&quot;12071.14&quot;},
+ {&quot;Ccy&quot;:&quot;EUR&quot;,&quot;Rate&quot;:&quot;12923.36&quot;}]
+</code></pre>
+<p>U Python kodiga juda o&#39;xshaydi: kvadrat qavs, jingalak qavs, kalit, ikki nuqta, qiymat. Python JSON matnini o&#39;qiganda undagi jingalak qavsli qism lug&#39;atga, kvadrat qavsli qism ro&#39;yxatga aylanadi (<a href="https://docs.python.org/3/library/json.html#json-to-py-table" target="_blank" rel="noopener">Python hujjatlaridagi jadval</a>). Ya&#39;ni bank kurslari dasturga lug&#39;atlar ro&#39;yxati bo&#39;lib keladi — biz hozirgina o&#39;rgangan jadval. Markaziy bankning 2026-yil 22-dekabrdagi ikkita kursini qo&#39;lda yozib, 100 dollar necha so&#39;m bo&#39;lishini hisoblaymiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>valyuta_kursi.py</code></p><pre><code class="language-python">kurslar = [
+    {&quot;Ccy&quot;: &quot;USD&quot;,
+     &quot;Rate&quot;: &quot;12071.14&quot;},
+    {&quot;Ccy&quot;: &quot;EUR&quot;,
+     &quot;Rate&quot;: &quot;12923.36&quot;},
+]
+for kurs in kurslar:
+    if kurs[&quot;Ccy&quot;] == &quot;USD&quot;:
+        narx = float(kurs[&quot;Rate&quot;])
+        print(round(100 * narx))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python valyuta_kursi.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>1207114
+</samp></pre></div>
+<p>Bankning javobida har bir valyuta uchun o&#39;n bitta kalit bor; biz ikkitasini oldik: <code>&quot;Ccy&quot;</code> — valyutaning kodi, <code>&quot;Rate&quot;</code> — kursi. E&#39;tibor bering: kurs qo&#39;shtirnoq ichida, ya&#39;ni u — satr. Shuning uchun hisoblashdan oldin uni 2-darsdagi <code>float()</code> bilan songa aylantirdik. <code>round()</code> esa, 2-darsdagi kabi, natijadagi <code>.0</code> ni olib tashlaydi. JSON&#39;ni internetdan olish va o&#39;qishni «Python amaliyoti» kursida o&#39;rganamiz.</p>
+<p><strong>Dastur sozlamalari.</strong> Sozlamalarni lug&#39;atda saqlash qulay: har birining nomi bor. Python&#39;da sayt yasash uchun ishlatiladigan Django vositasida ma&#39;lumotlar bazasi sozlamasi — <a href="https://docs.djangoproject.com/en/stable/ref/settings/#databases" target="_blank" rel="noopener"><code>DATABASES</code></a> — lug&#39;at ichidagi lug&#39;at: baza qaysi turda, nomi nima, paroli qanday.</p>
+<p><strong>So&#39;zlarni sanash.</strong> Buni yuqorida ko&#39;rdik: <code>sanoq[soz] = sanoq.get(soz, 0) + 1</code> qatori — kurs oxiridagi loyihaning o&#39;zagi.</p>
+<p><strong>Ichkarida: xesh-jadval.</strong> Python kalitni lug&#39;atdan qanday topadi? <a href="https://docs.python.org/3/faq/design.html#how-are-dictionaries-implemented-in-cpython" target="_blank" rel="noopener">Python hujjatlariga ko&#39;ra</a>, python.org&#39;dan o&#39;rnatiladigan Python&#39;da (u CPython deb ataladi) lug&#39;at — <strong>xesh-jadval</strong> (hash table). Python har bir kalitdan <code>hash()</code> funksiyasi yordamida bitta butun son hisoblaydi; bu son kalitning <em>xeshi</em> deyiladi. Qiymat jadvalning qaysi joyida turishini Python shu songa qarab hisoblab topadi.</p>
+<p>Satrning xeshi dastur har ishga tushganda boshqacha chiqadi, lekin dastur ishlab turgan paytda bir xil kalit doim bir xil son beradi.</p>
+<p>Bundan ikki narsa kelib chiqadi:</p>
+<ul>
+<li><strong>Qiymat kalit bo&#39;yicha bir zumda topiladi.</strong> Python juftliklarni boshidan birma-bir ko&#39;rib chiqmaydi: xeshni hisoblaydi va to&#39;g&#39;ridan-to&#39;g&#39;ri kerakli joyga boradi. Lug&#39;atda o&#39;nta juftlik bo&#39;lsa ham, million juftlik bo&#39;lsa ham, <code>narxlar[&quot;nok&quot;]</code> va <code>&quot;nok&quot; in narxlar</code> odatda bir xil tez ishlaydi. Ro&#39;yxatda esa <code>in</code> qancha vaqt olishi <a href="https://docs.python.org/3/builtins/time-complexity.html" target="_blank" rel="noopener">ro&#39;yxatning uzunligiga bog&#39;liq</a>: ro&#39;yxat qancha uzun bo&#39;lsa, qidiruv shuncha uzoq davom etadi.</li>
+<li><strong>Kalit o&#39;zgarmaydigan qiymat bo&#39;lishi kerak.</strong> Kalit o&#39;zgarsa, uning xeshi ham o&#39;zgarar va Python qiymatni jadvaldagi eski joyidan topa olmay qolar edi. Satr va son o&#39;zgarmaydi, ro&#39;yxat esa o&#39;zgaradi (7-dars). Shuning uchun ro&#39;yxat kalit bo&#39;la olmaydi.</li>
+</ul>
+<p>Xesh-jadval ichkarida qanday tuzilganini «Algoritmlar asoslari» kursining 7-darsi ochib beradi.</p>
+<h2 id="ko-39-p-uchraydigan-xatolar">Ko&#39;p uchraydigan xatolar</h2>
+<p><strong>1. Kalit lug&#39;atdagidan boshqacha yozilgan.</strong> <code>KeyError</code> ni yuqorida ko&#39;rdik: lug&#39;atda bunday kalit yo&#39;q. Ko&#39;pincha kalit bor, lekin u biroz boshqacha yozilgan bo&#39;ladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_kalit.py</code></p><pre><code class="language-python">narxlar = {&quot;olma&quot;: 12000}
+meva = &quot;Olma&quot;
+print(narxlar[meva])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_kalit.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_kalit.py&quot;, line 3, in &lt;module&gt;
+    print(narxlar[meva])
+          ~~~~~~~^^^^^^
+KeyError: &#39;Olma&#39;
+</samp></pre></div>
+<p>Xabarning oxiriga qarang: Python aynan qaysi kalitni qidirganini ko&#39;rsatyapti — <code>&#39;Olma&#39;</code>, katta harf bilan. Lug&#39;atda esa <code>&quot;olma&quot;</code> turibdi. Kalit harfma-harf mos kelishi kerak: bitta katta harf yoki ortiqcha bo&#39;sh joy bo&#39;lsa, bu endi boshqa kalit. Kalit foydalanuvchidan kelayotgan bo&#39;lsa, uni kalitlar yozilgan ko&#39;rinishga keltiring (bu yerda — <code>.strip()</code> va <code>.lower()</code> bilan), o&#39;qishdan oldin esa <code>in</code> bilan tekshiring yoki <code>.get()</code> ishlating.</p>
+<p>O&#39;zgaruvchi nomini qo&#39;shtirnoq ichiga olib qo&#39;yganda ham shu xato chiqadi: <code>narxlar[&quot;meva&quot;]</code> — bu <code>meva</code> o&#39;zgaruvchisidagi kalit emas, <code>&quot;meva&quot;</code> degan so&#39;zning o&#39;zi.</p>
+<p><strong>2. Ro&#39;yxat kalit qilib olingan.</strong> Olma bilan nokni birga olganga alohida narx qo&#39;ymoqchimiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_royxat_kalit.py</code></p><pre><code class="language-python">narxlar = {}
+narxlar[[&quot;olma&quot;, &quot;nok&quot;]] = 25000
+print(narxlar)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_royxat_kalit.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_royxat_kalit.py&quot;, line 2, in &lt;module&gt;
+    narxlar[[&quot;olma&quot;, &quot;nok&quot;]] = 25000
+    ~~~~~~~^^^^^^^^^^^^^^^^^
+TypeError: cannot use &#39;list&#39; as a dict key (unhashable type: &#39;list&#39;)
+</samp></pre></div>
+<p><code>cannot use &#39;list&#39; as a dict key (unhashable type: &#39;list&#39;)</code> — «<code>list</code> ni lug&#39;at kaliti qilib bo&#39;lmaydi (bu turning xeshini hisoblab bo&#39;lmaydi)». Ro&#39;yxat o&#39;zgaradi, kalit esa o&#39;zgarmasligi kerak — sababini «Amalda qayerda ishlatiladi» bo&#39;limida ko&#39;rdik. Kalit qilib satr oling: <code>narxlar[&quot;olma va nok&quot;] = 25000</code>.</p>
+<p>Bu xabar Python 3.15 niki. Eskiroq versiyalarda u qisqaroq yoziladi: <code>TypeError: unhashable type: &#39;list&#39;</code>. Ma&#39;nosi o&#39;sha. Boshqa lug&#39;atni kalit qilganda ham shu xato chiqadi, faqat <code>&#39;list&#39;</code> o&#39;rnida <code>&#39;dict&#39;</code> yoziladi.</p>
+<p><strong>3. Bitta kalit ikki marta yozilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_ikki_kalit.py</code></p><pre><code class="language-python">narxlar = {
+    &quot;olma&quot;: 12000,
+    &quot;nok&quot;: 15000,
+    &quot;olma&quot;: 13000,
+}
+print(narxlar)
+print(len(narxlar))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_ikki_kalit.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>{&#39;olma&#39;: 13000, &#39;nok&#39;: 15000}
+2
+</samp></pre></div>
+<p>Xato xabari yo&#39;q, lekin lug&#39;atda uchta emas, ikkita juftlik bor. Kalit lug&#39;atda bir marta uchraydi: Python ikkinchi <code>&quot;olma&quot;</code> ni ko&#39;rib, yangi juftlik qo&#39;shmadi, birinchisining qiymatini almashtirdi. Birinchi narx — 12 000 — izsiz yo&#39;qoldi. Uzun lug&#39;atda bunday takrorni ko&#39;z bilan topish qiyin; natija kutilganidan kam chiqsa, <code>len()</code> bilan juftliklarni sanab ko&#39;ring.</p>
+<p><strong>4. Siklda ikkita nom bor, <code>.items()</code> esa unutilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_items.py</code></p><pre><code class="language-python">narxlar = {
+    &quot;olma&quot;: 12000,
+    &quot;nok&quot;: 15000,
+}
+for meva, narx in narxlar:
+    print(meva, narx)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_items.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_items.py&quot;, line 5, in &lt;module&gt;
+    for meva, narx in narxlar:
+        ^^^^^^^^^^
+ValueError: too many values to unpack (expected 2)
+</samp></pre></div>
+<p><code>ValueError</code> — 2-darsdan tanish qiymat xatosi. <code>too many values to unpack (expected 2)</code> — «taqsimlash uchun qiymatlar juda ko&#39;p (2 ta kutilgan edi)». Lug&#39;at bo&#39;ylab sikl faqat kalitlarni beradi. Birinchi kalit — <code>&quot;olma&quot;</code>. Python uni ikki nomga taqsimlamoqchi bo&#39;ldi: satrning simvollarini bittadan. Simvollar to&#39;rtta, nomlar esa ikkita — sig&#39;madi.</p>
+<p>Davosi: <code>for meva, narx in narxlar.items():</code>. Kalit roppa-rosa ikki simvoldan iborat bo&#39;lsa, xato xabari ham chiqmaydi: nomlarga shu ikki simvol yoziladi va dastur bema&#39;ni natija beradi. Kalitlar son bo&#39;lsa, xatoning nomi ham, matni ham boshqacha: <code>TypeError: cannot unpack non-iterable int object</code> — «butun sonni taqsimlab bo&#39;lmaydi». Davosi o&#39;sha: <code>.items()</code>.</p>
+<p><strong>5. Kalit son, so&#39;ralgani esa satr.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_kalit_turi.py</code></p><pre><code class="language-python">baho_nomi = {
+    5: &quot;a&#39;lo&quot;,
+    4: &quot;yaxshi&quot;,
+}
+baho = input(&quot;Baho: &quot;)
+print(baho_nomi[baho])
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_kalit_turi.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi; ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Baho: <kbd>5</kbd>
+Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_kalit_turi.py&quot;, line 6, in &lt;module&gt;
+    print(baho_nomi[baho])
+          ~~~~~~~~~^^^^^^
+KeyError: &#39;5&#39;
+</samp></pre></div>
+<p>Lug&#39;atda <code>5</code> kaliti bor, foydalanuvchi ham <code>5</code> deb yozdi — xato esa chiqdi. Xabardagi apostroflarga qarang: <code>KeyError: &#39;5&#39;</code>. Python <code>5</code> sonini emas, <code>&#39;5&#39;</code> satrini qidirgan: <code>input()</code> har doim satr qaytaradi. Javobni songa aylantiring: <code>baho = int(input(&quot;Baho: &quot;))</code>.</p>
+<p><strong>6. Juftliklar orasidagi vergul unutilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_lugat_vergul.py</code></p><pre><code class="language-python">narxlar = {
+    &quot;olma&quot;: 12000
+    &quot;nok&quot;: 15000,
+}
+print(narxlar)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_lugat_vergul.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>  File &quot;/home/ali/darslar/xato_lugat_vergul.py&quot;, line 2
+    &quot;olma&quot;: 12000
+            ^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+</samp></pre></div>
+<p>Python bu safar o&#39;zi maslahat beryapti: <code>Perhaps you forgot a comma?</code> — «Balki vergulni unutgandirsiz?». <code>^</code> lar vergul qaysi qiymatdan keyin tushib qolganini ko&#39;rsatadi. Qiymat son emas, satr bo&#39;lsa (masalan, telefon raqami), maslahat chiqmaydi: xabar shunchaki <code>SyntaxError: invalid syntax</code> deydi va <code>^</code> <strong>keyingi</strong> qatorni ko&#39;rsatadi. Unda bir qator yuqoriga qarang: vergul o&#39;sha yerda tushib qolgan.</p>
+<p>Lug&#39;atni qatorlarga bo&#39;lib yozganda bu xato tez-tez uchraydi; har bir juftlikdan keyin, oxirgisidan keyin ham, vergul qo&#39;yishga odatlansangiz, bu xato kamayadi. Bu — <code>SyntaxError</code>, demak, 3-darsda ko&#39;rganimizdek, dasturning birorta ham qatori bajarilmaydi.</p>
+<h2 id="yangi-so-39-zlar">Yangi so&#39;zlar</h2>
+<ul>
+<li><strong>Lug&#39;at</strong> (dictionary, <code>dict</code>) — kalitlar ostida saqlanadigan qiymatlar: <code>{&quot;olma&quot;: 12000}</code>.</li>
+<li><strong>Kalit</strong> (key) — lug&#39;atda qiymat qaysi nom ostida saqlansa, o&#39;sha nom: <code>&quot;olma&quot;</code>.</li>
+<li><strong>Juftlik</strong> (key–value pair) — kalit va uning qiymati: <code>&quot;olma&quot;: 12000</code>.</li>
+<li><strong>Bo&#39;sh lug&#39;at</strong> (empty dictionary) — ichida bitta ham juftlik yo&#39;q lug&#39;at: <code>{}</code>.</li>
+<li><strong>Xesh-jadval</strong> (hash table) — qiymatni kalit bo&#39;yicha tez topadigan tuzilma; Python lug&#39;ati ichkarida shunday tuzilgan. Python kalitdan <code>hash()</code> bilan hisoblaydigan son — kalitning xeshi.</li>
+</ul>
+<h2 id="xulosa">Xulosa</h2>
+<ul>
+<li>Lug&#39;at qiymatlarni kalitlar ostida saqlaydi: <code>narxlar = {&quot;olma&quot;: 12000}</code>. Qiymat indeks bilan emas, kalit bilan olinadi: <code>narxlar[&quot;olma&quot;]</code>.</li>
+<li><code>lugat[kalit] = qiymat</code> kalit bor bo&#39;lsa — qiymatni almashtiradi, yo&#39;q bo&#39;lsa — yangi juftlik qo&#39;shadi. <code>del lugat[kalit]</code> juftlikni o&#39;chiradi. Kalit lug&#39;atda faqat bir marta uchraydi.</li>
+<li>Yo&#39;q kalitni o&#39;qish — <code>KeyError</code>. Undan <code>in</code> (kalit bormi?) va <code>.get(kalit, qiymat)</code> (bo&#39;lmasa, mana shuni ber) asraydi.</li>
+<li><code>for kalit in lugat:</code> kalitlarni, <code>for kalit, qiymat in lugat.items():</code> juftliklarni beradi — qo&#39;shilgan tartibida.</li>
+<li><code>sanoq[x] = sanoq.get(x, 0) + 1</code> — lug&#39;at bilan sanash. Lug&#39;atlar ro&#39;yxati — jadval: har bir lug&#39;at — bir qator.</li>
+</ul>
+<h2 id="vazifalar">Vazifalar</h2>
+<p>Avval o&#39;zingiz yechib ko&#39;ring. Qiynalsangiz, maslahatni oching. Yechimni esa eng oxirida, o&#39;z javobingiz bilan solishtirish uchun oching.</p>
+<h3 id="1-vazifa-poytaxtlar">1-vazifa. Poytaxtlar</h3>
+<p>To&#39;rtta davlat va ularning poytaxtlaridan lug&#39;at tuzing: O&#39;zbekiston — Toshkent, Tojikiston — Dushanbe, Turkiya — Anqara, Yaponiya — Tokio. Dastur foydalanuvchidan davlatni so&#39;rasin va poytaxtini aytsin. Davlat nomi kichik harflar bilan yozilsa ham, dastur uni tanisin:</p>
+<pre><code class="language-text">Davlat: yaponiya
+Poytaxti: Tokio
+</code></pre>
+<p>Lug&#39;atda yo&#39;q davlat so&#39;ralsa, dastur xato bilan to&#39;xtamasin:</p>
+<pre><code class="language-text">Davlat: Braziliya
+Bunisini bilmayman.
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Kalit — davlat, qiymat — poytaxt. Javobni <code>.strip()</code> va <code>.capitalize()</code> bilan kalitlar yozilgan ko&#39;rinishga keltiring. Kalit bor-yo&#39;qligini <code>in</code> bilan tekshiring: bor bo&#39;lsa — qiymatni chiqaring, yo&#39;q bo&#39;lsa — <code>else</code>.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>poytaxtlar.py</code></p><pre><code class="language-python">poytaxtlar = {
+    &quot;O&#39;zbekiston&quot;: &quot;Toshkent&quot;,
+    &quot;Tojikiston&quot;: &quot;Dushanbe&quot;,
+    &quot;Turkiya&quot;: &quot;Anqara&quot;,
+    &quot;Yaponiya&quot;: &quot;Tokio&quot;,
+}
+davlat = input(&quot;Davlat: &quot;).strip()
+davlat = davlat.capitalize()
+if davlat in poytaxtlar:
+    shahar = poytaxtlar[davlat]
+    print(&quot;Poytaxti:&quot;, shahar)
+else:
+    print(&quot;Bunisini bilmayman.&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python poytaxtlar.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Davlat: <kbd>yaponiya</kbd>
+Poytaxti: Tokio
+</samp></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python poytaxtlar.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(ajratilgani klaviaturadan yozilgan)</span>:</p><pre class="v3-ex-out"><samp>Davlat: <kbd>Braziliya</kbd>
+Bunisini bilmayman.
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> <code>.strip()</code> javobdagi ortiqcha bo&#39;sh joylarni olib tashlaydi, <code>.capitalize()</code> birinchi harfni katta, qolganlarini kichik qiladi: <code>&quot;yaponiya&quot;</code> dan <code>&quot;Yaponiya&quot;</code> chiqadi — lug&#39;atdagi kalitning o&#39;zi. <code>davlat in poytaxtlar</code> shunday kalit bor-yo&#39;qligini so&#39;raydi. <code>poytaxtlar[davlat]</code> faqat <code>if</code> bloki ichida turibdi, shuning uchun unga yo&#39;q kalit bilan yetib borilmaydi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> <code>if</code> o&#39;rniga <code>.get()</code>: <code>shahar = poytaxtlar.get(davlat, &quot;noma&#39;lum&quot;)</code>, keyin <code>print(&quot;Poytaxti:&quot;, shahar)</code>. Dastur qisqaradi, lekin yo&#39;q davlat uchun javob boshqacha chiqadi: <code>Poytaxti: noma&#39;lum</code>.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> Javobni tozalamaslik: <code>yaponiya</code> uchun «bilmayman» chiqadi, chunki <code>&quot;yaponiya&quot;</code> va <code>&quot;Yaponiya&quot;</code> — ikki xil kalit. Tekshirmasdan <code>poytaxtlar[davlat]</code> deb yozish: yo&#39;q davlat so&#39;ralganda dastur <code>KeyError</code> bilan to&#39;xtaydi. Yana bir tuzoq — apostrof. Telefon klaviaturasi <code>O&#39;zbekiston</code> so&#39;zidagi apostrof o&#39;rniga ko&#39;pincha unga o&#39;xshash boshqa simvolni qo&#39;yadi (3-dars), bunday javob esa lug&#39;atdagi kalitga teng emas.</p>
+</details><h3 id="2-vazifa-baholarni-sanaymiz">2-vazifa. Baholarni sanaymiz</h3>
+<p>Nazorat ishidan sinf shunday baholar oldi: 4, 5, 3, 4, 4, 5, 2, 4, 3, 5, 4. Har bir baho necha marta uchrashini sanang va natijani baholarning o&#39;sish tartibida chiqaring:</p>
+<pre><code class="language-text">2 baho: 1 ta
+3 baho: 2 ta
+4 baho: 5 ta
+5 baho: 3 ta
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Baholarni ro&#39;yxatga yozing. Bo&#39;sh lug&#39;at yarating va ro&#39;yxatni sikl bilan aylanib chiqing: kalit — baho, qiymat — u necha marta uchragani. <code>sanoq.get(b, 0) + 1</code> yozuvi kerak bo&#39;ladi. Kalitlarni tartib bilan chiqarish uchun sikl <code>sorted(sanoq)</code> bo&#39;ylab yursin.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>baho_sanash.py</code></p><pre><code class="language-python">baholar = [4, 5, 3, 4, 4, 5,
+           2, 4, 3, 5, 4]
+sanoq = {}
+for b in baholar:
+    sanoq[b] = sanoq.get(b, 0) + 1
+
+for b in sorted(sanoq):
+    n = sanoq[b]
+    print(f&quot;{b} baho: {n} ta&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python baho_sanash.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>2 baho: 1 ta
+3 baho: 2 ta
+4 baho: 5 ta
+5 baho: 3 ta
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> Birinchi sikl baholarni bittalab oladi. <code>sanoq.get(b, 0)</code> bu baho hozirgacha necha marta uchraganini aytadi (hali uchramagan bo&#39;lsa — 0), biz unga bir qo&#39;shib, shu kalitga qayta yozamiz. Sikl tugaganda lug&#39;at shunday bo&#39;ladi: <code>{4: 5, 5: 3, 3: 2, 2: 1}</code> — kalitlar birinchi uchragan tartibida. <code>sorted(sanoq)</code> kalitlarning saralangan ro&#39;yxatini beradi: <code>[2, 3, 4, 5]</code>. Ikkinchi sikl shu ro&#39;yxat bo&#39;ylab yurib, har bir kalitning qiymatini lug&#39;atdan oladi va f-satr bilan chiqaradi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> 7-darsdagi <code>.count()</code> bilan lug&#39;atsiz ham bo&#39;ladi: <code>for b in range(2, 6):</code>, blokda esa <code>n = baholar.count(b)</code> va o&#39;sha <code>print()</code>. Farqi ikkita. Bu usul ro&#39;yxatni to&#39;rt marta boshidan oxirigacha ko&#39;rib chiqadi, lug&#39;at esa — bir marta. Bundan tashqari, u qaysi baholar bo&#39;lishi mumkinligini oldindan bilishni talab qiladi; lug&#39;at kalitlarni o&#39;zi topadi. So&#39;zlarni sanashda bu juda muhim: matnda qaysi so&#39;zlar uchrashini oldindan bilmaymiz.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>sanoq[b] = sanoq[b] + 1</code> deb yozish: birinchi bahodayoq <code>KeyError: 4</code> chiqadi, chunki bo&#39;sh lug&#39;atda hali hech qanday kalit yo&#39;q. Yana bir xato — <code>sanoq = {}</code> ni sikl ichiga yozish: lug&#39;at har bir takrorlanishda qaytadan bo&#39;shaydi va oxirida unda bitta juftlik qoladi.</p>
+</details><h3 id="3-vazifa-savat">3-vazifa. Savat</h3>
+<p>Ikkita lug&#39;at bor. Birinchisida — bozordagi narxlar: olma — 12 000, nok — 15 000, anor — 25 000, uzum — 18 000 so&#39;m. Ikkinchisida — savat: nima va necha kilo olingani: olma — 2, anor — 3, behi — 1. Har bir meva uchun to&#39;lanadigan summani va jami summani chiqaring. Savatdagi behining narxi lug&#39;atda yo&#39;q: dastur buni aytsin va hisobni davom ettirsin.</p>
+<pre><code class="language-text">olma 24000 so&#39;m
+anor 75000 so&#39;m
+behi narxi yo&#39;q
+Jami: 99000 so&#39;m
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Sikl savat bo&#39;ylab yursin: <code>for meva, kg in savat.items():</code>. Har bir meva uchun avval <code>in</code> bilan uning narxi bor-yo&#39;qligini tekshiring. Bor bo&#39;lsa — narxni kiloga ko&#39;paytiring va natijani <code>jami</code> ga qo&#39;shing. <code>jami</code> sikldan oldin <code>0</code> ga teng bo&#39;lsin.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>savat_jami.py</code></p><pre><code class="language-python">narxlar = {
+    &quot;olma&quot;: 12000,
+    &quot;nok&quot;: 15000,
+    &quot;anor&quot;: 25000,
+    &quot;uzum&quot;: 18000,
+}
+savat = {
+    &quot;olma&quot;: 2,
+    &quot;anor&quot;: 3,
+    &quot;behi&quot;: 1,
+}
+jami = 0
+for meva, kg in savat.items():
+    if meva in narxlar:
+        summa = narxlar[meva] * kg
+        jami = jami + summa
+        print(meva, summa, &quot;so&#39;m&quot;)
+    else:
+        print(meva, &quot;narxi yo&#39;q&quot;)
+print(f&quot;Jami: {jami} so&#39;m&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python savat_jami.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>olma 24000 so&#39;m
+anor 75000 so&#39;m
+behi narxi yo&#39;q
+Jami: 99000 so&#39;m
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> Ikki lug&#39;atni bitta narsa bog&#39;lab turibdi: kalit. <code>savat.items()</code> har bir takrorlanishda mevaning nomini va kilosini beradi. Shu nom <code>narxlar</code> lug&#39;atida ham kalit: <code>narxlar[meva]</code> — o&#39;sha mevaning narxi. Ko&#39;paytma <code>jami</code> ga qo&#39;shiladi — 5-darsdagi yig&#39;indi. Behi <code>narxlar</code> da yo&#39;q, shuning uchun unga <code>else</code> bloki ishlaydi va <code>jami</code> o&#39;zgarmaydi. Nok va uzum savatda yo&#39;q: sikl ularga qaramaydi ham.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Narxni <code>.get()</code> bilan olish: <code>narx = narxlar.get(meva, 0)</code>. Unda <code>if</code> kerak bo&#39;lmaydi, lekin behi <code>0 so&#39;m</code> bo&#39;lib chiqadi — go&#39;yo u uchun pul olinmagandek. Narxi yo&#39;q mahsulotni xaridorga aytish kerak, shuning uchun bu yerda <code>in</code> to&#39;g&#39;riroq.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> Narxni tekshirmasdan olish: <code>narxlar[meva]</code> behiga yetganda dasturni <code>KeyError: &#39;behi&#39;</code> bilan to&#39;xtatadi — olma va anor chiqib bo&#39;lgandan keyin. Yana bir xato — siklni <code>narxlar</code> bo&#39;ylab yurgizish: unda <code>savat[meva]</code> nokka yetganda <code>KeyError</code> beradi, chunki nok savatda yo&#39;q. Sikl qaysi lug&#39;at bo&#39;ylab yursa, ikkinchisidan o&#39;qishdan oldin kalitni tekshiring.</p>
+</details><h2 id="qo-39-shimcha-manbalar">Qo&#39;shimcha manbalar</h2>
+<ul>
+<li><a href="/lessons/python/lists/">7-dars: Ro&#39;yxatlar</a> (UZ) — kvadrat qavs, <code>in</code>, <code>.pop()</code>, sikl va «ikki nom, bitta ro&#39;yxat»: bularning har birining lug&#39;atda o&#39;xshashi bor. Sanagich va yig&#39;indi — <a href="/lessons/python/for-loop/">5-dars: Sikl: for</a> da (UZ).</li>
+<li><a href="https://docs.python.org/3/tutorial/datastructures.html#tut-dictionaries" target="_blank" rel="noopener">The Python Tutorial: «Dictionaries»</a> (EN; <a href="https://docs.python.org/ru/3/tutorial/datastructures.html#tut-dictionaries" target="_blank" rel="noopener">ruscha tarjimasi</a> — RU) — Python mualliflarining o&#39;z qo&#39;llanmasi: lug&#39;at, <code>del</code>, <code>in</code> va <code>.get()</code> bitta qisqa misolda. <code>.items()</code> bilan sikl — undan keyingi <a href="https://docs.python.org/3/tutorial/datastructures.html#tut-loopidioms" target="_blank" rel="noopener">«Looping Techniques»</a> bo&#39;limida (EN; <a href="https://docs.python.org/ru/3/tutorial/datastructures.html#tut-loopidioms" target="_blank" rel="noopener">ruscha tarjimasi</a> — RU).</li>
+<li><a href="https://docs.python.org/3/builtins/stdtypes.html#typesmapping" target="_blank" rel="noopener">Python hujjatlari: «Mapping types — dict, frozendict»</a> (EN) — lug&#39;atning hamma metodlari; juftliklar qo&#39;shilgan tartibida saqlanishi ham shu yerda yozilgan.</li>
+<li><a href="https://python.sariq.dev/dictionary/14-dictionary" target="_blank" rel="noopener">python.sariq.dev: «Lug&#39;at bilan tanishuv»</a> (UZ) — shu mavzu boshqa muallif bayonida, qo&#39;shimcha mashqlar bilan: Anvar Narzullaevning «Dasturlash asoslari» ochiq kursidan. <code>.items()</code>, <code>.keys()</code> va <code>.values()</code> — <a href="https://python.sariq.dev/dictionary/15-dictionary-sets" target="_blank" rel="noopener">keyingi darsida</a>. U yerda kalit «kalit so&#39;z» deb ataladi.</li>
+</ul>
+<p>«Amalda qayerda ishlatiladi» bo&#39;limidagi misollarning manbalari o&#39;sha bo&#39;limning o&#39;zida berilgan: Markaziy bankning «Dasturchilarga» sahifasi (UZ), Python&#39;ning <code>json</code> moduli hujjati (EN), Django hujjatlari (EN), Python hujjatlaridagi «How are dictionaries implemented in CPython?» savoli (EN; kalit nega o&#39;zgarmasligi kerakligi — undan keyingi savolda) va «Time complexity of operations on built-in types» jadvallari (EN).</p>
+<p>Havolalar 2026-12-22 da tekshirilgan.</p>
+<p><strong>Keyingi dars:</strong> Funksiyalar — kod bo&#39;lagiga nom beramiz va uni qayta-qayta ishlatamiz.</p>
+</div><p class="v3-muted v3-checked">Bu sahifadagi kod Python 3.15 bilan tekshirilgan: natijalar shu versiyadan olingan. Boshqa versiyada xato xabarlari biroz boshqacha yozilishi mumkin.</p>
+    <nav class="v3-pn" aria-label="Kursdagi darslar">
+      <a class="v3-pn-prev" href="/lessons/python/lists/" rel="prev"><small>← Oldingi</small><b>Ro&#39;yxatlar</b></a>
+      <a class="v3-pn-next" href="/lessons/python/functions/" rel="next"><small>Keyingi →</small><b>Funksiyalar</b></a>
+    </nav>
+  </div>
+  <aside class="v3-side" aria-labelledby="v3-syl-h">
+    <h2 class="label" id="v3-syl-h"><a href="/lessons/python/">Python asoslari</a> · 12 ta dars</h2>
+    <ol class="v3-syl">
+    <li><a class="v3-syl-row" href="/lessons/python/first-program/"><span class="v3-syl-n">1-dars</span><span class="v3-syl-t">Birinchi dastur</span><span class="v3-syl-d">1:04</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/variables-and-types/"><span class="v3-syl-n">2-dars</span><span class="v3-syl-t">O&#39;zgaruvchilar va ma&#39;lumot turlari</span><span class="v3-syl-d">1:10</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/strings/"><span class="v3-syl-n">3-dars</span><span class="v3-syl-t">Satrlar: matn bilan ishlash</span><span class="v3-syl-d">1:12</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/conditions/"><span class="v3-syl-n">4-dars</span><span class="v3-syl-t">Shartlar: if, elif, else</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/for-loop/"><span class="v3-syl-n">5-dars</span><span class="v3-syl-t">Sikl: for</span><span class="v3-syl-d">1:20</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/while-loop/"><span class="v3-syl-n">6-dars</span><span class="v3-syl-t">Sikl: while</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/lists/"><span class="v3-syl-n">7-dars</span><span class="v3-syl-t">Ro&#39;yxatlar</span><span class="v3-syl-d">1:13</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><span class="v3-syl-row" aria-current="page"><span class="v3-syl-n">8-dars</span><span class="v3-syl-t">Lug&#39;atlar</span><span class="v3-syl-d">1:17</span><span class="v3-syl-x"></span></span></li><li><a class="v3-syl-row" href="/lessons/python/functions/"><span class="v3-syl-n">9-dars</span><span class="v3-syl-t">Funksiyalar</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/files/"><span class="v3-syl-n">10-dars</span><span class="v3-syl-t">Fayllar bilan ishlash</span><span class="v3-syl-d">1:08</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/modules-and-pip/"><span class="v3-syl-n">11-dars</span><span class="v3-syl-t">Modullar va pip: tayyor kodni ulaymiz</span><span class="v3-syl-d">1:19</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="v3-syl-row" href="/lessons/python/word-count-project/"><span class="v3-syl-n">12-dars</span><span class="v3-syl-t">Kichik loyiha: matndagi so&#39;zlarni sanaymiz</span><span class="v3-syl-d">1:15</span><span class="v3-syl-x"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+  </ol>
+  </aside>
+</div>
+<div class="v3-band"><section class="frame v3-band-in" aria-label="Yangi darslar va yangiliklarni kuzatib boring.">
+  <p>Yangi darslar va yangiliklarni kuzatib boring.</p>
+  <div class="v3-band-btns"><a class="btn btn-blue" href="https://t.me/nfactorialuz" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg> Telegram kanal</a></div>
+</section></div>
+</main>
+<footer class="frame v3-foot" data-tma-hide>
+  <div class="v3-foot-brand">
+    <span class="lockup"><svg class="nf-logo lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/><circle cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span>
+    <span class="v3-foot-tag">Ilm bilan o&#39;s!</span>
+    <ul class="v3-social" aria-label="Ijtimoiy tarmoqlar"><li><a href="https://t.me/nfactorialuz" target="_blank" rel="me noopener" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg></a></li></ul>
+  </div>
+  <nav class="v3-foot-col" aria-label="Kompaniya"><span class="label">Kompaniya</span><a href="/projects/">Loyihalar</a><a href="/about/">Biz haqimizda</a><a href="/contact/">Aloqa</a></nav>
+  <nav class="v3-foot-col" aria-label="Bilim"><span class="label">Bilim</span><a href="/lessons/">Darslar</a><a href="/blog/">Blog</a><a href="/podcast/">Podkast</a><a href="/news/">Yangiliklar</a></nav>
+  <div class="v3-foot-col" data-lang-switch><span class="label">Til</span><a href="/lessons/python/dictionaries/" hreflang="uz" lang="uz" data-lang="uz" aria-current="true">O&#39;zbekcha</a></div>
+  <div class="v3-foot-bottom mono"><span>© 2026 nFactorial</span><a href="#top">Tepaga qaytish ↑</a></div>
+</footer>
+</body>
+</html>
