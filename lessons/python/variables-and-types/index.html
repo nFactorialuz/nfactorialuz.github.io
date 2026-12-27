@@ -145,7 +145,7 @@ U Samarqand shahrida yashaydi.
 <ul>
 <li>Nomda lotin harflari, raqamlar va pastki chiziqcha (<code>_</code>) bo&#39;lishi mumkin: <code>ism</code>, <code>yosh2</code>, <code>ortacha_baho</code>.</li>
 <li>Nom raqam bilan boshlanmaydi: <code>2yosh</code> deb yozib bo&#39;lmaydi.</li>
-<li>Nomda bo&#39;sh joy bo&#39;lmaydi. Ikki so&#39;zli nomda so&#39;zlar pastki chiziqcha bilan ulanadi: <code>ortacha_baho</code>.</li>
+<li>Nomda bo&#39;sh joy bo&#39;lmaydi. Ikki so&#39;zli nomda so&#39;zlar pastki chiziqcha bilan birlashtiriladi: <code>ortacha_baho</code>.</li>
 <li>Nomda apostrof (<code>&#39;</code>) bo&#39;lmaydi. O&#39;zbekcha so&#39;zlardagi <code>o&#39;</code> va <code>g&#39;</code> nomda <code>o</code> va <code>g</code> deb yoziladi: <code>o&#39;quvchi</code> emas, <code>oquvchi</code>; <code>tug&#39;ilgan_yil</code> emas, <code>tugilgan_yil</code>.</li>
 <li>Katta va kichik harflar farq qiladi: <code>yosh</code>, <code>Yosh</code> va <code>YOSH</code> — uchta har xil nom.</li>
 <li>Python&#39;ning o&#39;z so&#39;zlarini — masalan, <code>if</code>, <code>for</code>, <code>while</code> — nom qilib bo&#39;lmaydi. Ular bilan keyingi darslarda tanishamiz.</li>
@@ -324,12 +324,12 @@ print(type(&quot;5&quot;))
 53
 &lt;class &#39;str&#39;&gt;
 </samp></pre></div>
-<p><code>+</code> sonlarni qo&#39;shadi, satrlarni — ya&#39;ni matnlarni — esa bir-biriga ulaydi. <code>&quot;5&quot;</code> va <code>&quot;3&quot;</code> qo&#39;shtirnoq ichida, demak ular son emas, satr: buni <code>type(&quot;5&quot;)</code> ham tasdiqlab turibdi. Shuning uchun ular shunchaki yonma-yon yozildi: <code>53</code>.</p>
-<p>Satrlarni ulash — foydali narsa. <code>*</code> amali ham satr bilan o&#39;zgacha ishlaydi:</p>
-<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>ulash.py</code></p><pre><code class="language-python">print(&quot;Sal&quot; + &quot;om&quot;)
+<p><code>+</code> sonlarni qo&#39;shadi, satrlarni — ya&#39;ni matnlarni — esa birlashtiradi. <code>&quot;5&quot;</code> va <code>&quot;3&quot;</code> qo&#39;shtirnoq ichida, demak ular son emas, satr: buni <code>type(&quot;5&quot;)</code> ham tasdiqlab turibdi. Shuning uchun ular shunchaki yonma-yon yozildi: <code>53</code>.</p>
+<p>Satrlarni birlashtirish — foydali narsa. <code>*</code> amali ham satr bilan o&#39;zgacha ishlaydi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>satr_amallari.py</code></p><pre><code class="language-python">print(&quot;Sal&quot; + &quot;om&quot;)
 print(&quot;ha&quot; * 3)
 </code></pre></div>
-<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python ulash.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Salom
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python satr_amallari.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Salom
 hahaha
 </samp></pre></div>
 <p>Satr butun songa ko&#39;paytirilsa, u shuncha marta takrorlanadi.</p>
@@ -345,11 +345,11 @@ TypeError: can only concatenate str (not &quot;int&quot;) to str
 </samp></pre></div>
 <p>Bu — <strong>xato xabari</strong>. Undan qo&#39;rqmang: Python nima xato ketganini aytib beryapti. Xabarni pastdan yuqoriga qarab o&#39;qing:</p>
 <ul>
-<li><strong>Oxirgi qator</strong> — xatoning nomi va sababi. <code>TypeError</code> — tur xatosi. <code>can only concatenate str (not &quot;int&quot;) to str</code> — «satrga faqat satrni ulash mumkin, <code>int</code> ni emas».</li>
+<li><strong>Oxirgi qator</strong> — xatoning nomi va sababi. <code>TypeError</code> — tur xatosi. <code>can only concatenate str (not &quot;int&quot;) to str</code> — «satrni faqat satr bilan birlashtirish mumkin, <code>int</code> bilan emas».</li>
 <li><strong>Undan yuqorida</strong> — xato chiqqan qatorning o&#39;zi. Ostidagi <code>~</code> va <code>^</code> xato qatorning aynan qaysi joyida ekanini ko&#39;rsatadi.</li>
 <li><strong><code>File &quot;...&quot;</code></strong> qatorida faylning yo&#39;li va qator raqami bor: <code>line 2</code> — ikkinchi qator. Yo&#39;l sizda boshqacha bo&#39;ladi: u faylni qaysi papkaga saqlaganingizga bog&#39;liq.</li>
 </ul>
-<p>Python <code>&quot;16&quot;</code> ni satr deb biladi va unga <code>1</code> sonini qanday qo&#39;shishni bilmaydi: ulasinmi, hisoblasinmi? Tanlovni bizga qoldiradi.</p>
+<p>Python <code>&quot;16&quot;</code> ni satr deb biladi va unga <code>1</code> sonini qanday qo&#39;shishni bilmaydi: birlashtirsinmi, hisoblasinmi? Tanlovni bizga qoldiradi.</p>
 <h2 id="turni-o-39-zgartirish-int-float-str">Turni o&#39;zgartirish: int(), float(), str()</h2>
 <p>Bir turdagi qiymatdan boshqa turdagisini yasash mumkin. Buning uchun turlarning nomi bilan ataladigan funksiyalar bor:</p>
 <div class="v3-ex"><p class="v3-ex-k">Fayl: <code>aylantirish.py</code></p><pre><code class="language-python">matn = &quot;16&quot;
@@ -372,7 +372,7 @@ print(round(7.9))
 <ul>
 <li><code>int(&quot;16&quot;)</code> satrdan butun son yasaydi. Endi unga <code>1</code> ni qo&#39;shsa bo&#39;ladi.</li>
 <li><code>float(&quot;3.5&quot;)</code> satrdan kasr son yasaydi.</li>
-<li><code>str(2026)</code> sondan satr yasaydi. Endi uni boshqa satrga ulash mumkin.</li>
+<li><code>str(2026)</code> sondan satr yasaydi. Endi uni boshqa satr bilan birlashtirish mumkin.</li>
 <li><code>int(30000.0)</code> kasr sondan butun son yasaydi: bozor misolidagi <code>.0</code> shunday yo&#39;qoladi. (Pul hisobida <code>round()</code> ishonchliroq: sababini 2-vazifaning yechimida ko&#39;ramiz.)</li>
 <li><strong>Diqqat:</strong> <code>int()</code> yaxlitlamaydi, kasr qismini shunchaki tashlab yuboradi: <code>int(7.9)</code> — <code>7</code>. Yaxlitlash uchun <code>round()</code> bor: <code>round(7.9)</code> — <code>8</code>.</li>
 </ul>

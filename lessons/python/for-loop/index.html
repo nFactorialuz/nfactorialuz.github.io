@@ -336,7 +336,7 @@ oxuB
 roxuB
 oroxuB
 </samp></pre></div>
-<p>Har bir takrorlanishda navbatdagi harf yig&#39;ilgan satrning <strong>oldiga</strong> ulanadi: <code>harf + teskari</code>. Shuning uchun so&#39;z teskarisiga aylandi. <code>teskari + harf</code> deb yozsak, so&#39;zning o&#39;zi qaytadan yig&#39;ilar edi. 3-darsdagi <code>soz[::-1]</code> shu natijani bitta yozuv bilan beradi; bu yerda o&#39;sha ishni o&#39;zimiz, qadamma-qadam bajardik.</p>
+<p>Har bir takrorlanishda navbatdagi harf yig&#39;ilgan satrning <strong>oldiga</strong> qo&#39;shiladi: <code>harf + teskari</code>. Shuning uchun so&#39;z teskarisiga aylandi. <code>teskari + harf</code> deb yozsak, so&#39;zning o&#39;zi qaytadan yig&#39;ilar edi. 3-darsdagi <code>soz[::-1]</code> shu natijani bitta yozuv bilan beradi; bu yerda o&#39;sha ishni o&#39;zimiz, qadamma-qadam bajardik.</p>
 <h2 id="sikl-ichida-if">Sikl ichida if</h2>
 <p>Blok ichida istalgan buyruq turishi mumkin — <code>if</code> ham. Shunda shart har bir takrorlanishda qaytadan tekshiriladi. 1 dan 10 gacha bo&#39;lgan sonlar ichidan faqat juftlarini chiqaramiz:</p>
 <div class="v3-ex"><p class="v3-ex-k">Fayl: <code>juftlar.py</code></p><pre><code class="language-python">for i in range(1, 11):
@@ -584,7 +584,7 @@ print(f&quot;Yig&#39;indi: {jami}&quot;)
 9 18 27 36 45 54 63 72 81
 </code></pre>
 <details>
-<summary>Maslahat</summary><p>Ikkita sikl kerak: tashqisi — qatorlar uchun, ichkisi — qatordagi sonlar uchun. <code>print()</code> har safar yangi qatordan boshlaydi, shuning uchun bitta qatorning sonlarini avval satrga yig&#39;ing — bo&#39;sh satrdan boshlab, <code>teskari_soz.py</code> dagi kabi. Ko&#39;paytma — son, satrga esa faqat satr ulanadi: uni f-satr ichiga yozing — <code>f&quot;{i * j} &quot;</code>. Qator tayyor bo&#39;lgach, uni bir marta chiqaring.</p>
+<summary>Maslahat</summary><p>Ikkita sikl kerak: tashqisi — qatorlar uchun, ichkisi — qatordagi sonlar uchun. <code>print()</code> har safar yangi qatordan boshlaydi, shuning uchun bitta qatorning sonlarini avval satrga yig&#39;ing — bo&#39;sh satrdan boshlab, <code>teskari_soz.py</code> dagi kabi. Ko&#39;paytma — son, satr bilan esa faqat satr birlashtiriladi: uni f-satr ichiga yozing — <code>f&quot;{i * j} &quot;</code>. Qator tayyor bo&#39;lgach, uni bir marta chiqaring.</p>
 </details><details>
 <summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>karra_jadvali.py</code></p><pre><code class="language-python">for i in range(1, 10):
     qator = &quot;&quot;
@@ -602,7 +602,7 @@ print(f&quot;Yig&#39;indi: {jami}&quot;)
 8 16 24 32 40 48 56 64 72
 9 18 27 36 45 54 63 72 81
 </samp></pre></div>
-<p><strong>Nega ishlaydi.</strong> Tashqi sikl jadvalning qatorlarini sanaydi: <code>i</code> — 1 dan 9 gacha. Har bir qator bo&#39;sh satrdan boshlanadi: <code>qator = &quot;&quot;</code>. Ichki sikl <code>j</code> ni 1 dan 9 gacha yurgizadi va har safar satrning oxiriga navbatdagi ko&#39;paytmani hamda bo&#39;sh joyni ulaydi. <code>qator += ...</code> — <code>qator = qator + ...</code> ning qisqa yozilishi. Ichki sikl tugagach, tayyor qator chiqariladi: <code>print(qator)</code> tashqi siklning blokida, shuning uchun u to&#39;qqiz marta ishlaydi. Har bir qatorning oxirida ham bitta bo&#39;sh joy qoladi — u ko&#39;rinmaydi; kerak bo&#39;lmasa, <code>print(qator.strip())</code> deb yozing.</p>
+<p><strong>Nega ishlaydi.</strong> Tashqi sikl jadvalning qatorlarini sanaydi: <code>i</code> — 1 dan 9 gacha. Har bir qator bo&#39;sh satrdan boshlanadi: <code>qator = &quot;&quot;</code>. Ichki sikl <code>j</code> ni 1 dan 9 gacha yurgizadi va har safar satrning oxiriga navbatdagi ko&#39;paytmani hamda bo&#39;sh joyni qo&#39;shadi. <code>qator += ...</code> — <code>qator = qator + ...</code> ning qisqa yozilishi. Ichki sikl tugagach, tayyor qator chiqariladi: <code>print(qator)</code> tashqi siklning blokida, shuning uchun u to&#39;qqiz marta ishlaydi. Har bir qatorning oxirida ham bitta bo&#39;sh joy qoladi — u ko&#39;rinmaydi; kerak bo&#39;lmasa, <code>print(qator.strip())</code> deb yozing.</p>
 <p><strong>Boshqa yo&#39;l.</strong> Jadvalda ustunlar tekis turishi uchun har bir songa bir xil joy ajratish mumkin. 3-darsda f-satrdagi ikki nuqtadan keyin ko&#39;rsatma yozgan edik: <code>:.2f</code>. <code>:3</code> — «kamida uch simvollik joy ajrat» degani: son qisqa bo&#39;lsa, oldiga bo&#39;sh joy qo&#39;yiladi.</p>
 <div class="v3-ex"><p class="v3-ex-k">Fayl: <code>karra_tekis.py</code></p><pre><code class="language-python">for i in range(1, 10):
     qator = &quot;&quot;
@@ -620,7 +620,7 @@ print(f&quot;Yig&#39;indi: {jami}&quot;)
   8 16 24 32 40 48 56 64 72
   9 18 27 36 45 54 63 72 81
 </samp></pre></div>
-<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>qator = &quot;&quot;</code> ni tashqi sikldan oldinga yozish: unda satr bir marta bo&#39;shatiladi va har bir yangi qator oldingilarining davomiga ulanib ketadi. Xatolar bo&#39;limidagi 3-band bilan solishtiring: u yerda boshlang&#39;ich qiymat siklning ichida turgani xato edi, bu yerda esa u tashqi siklning ichida turishi shart, chunki har bir qator yangidan boshlanadi. Yana bir xato — <code>print(qator)</code> ni sakkizta bo&#39;sh joy bilan yozish: u ichki siklga tushib qoladi va 9 emas, 81 qator chiqadi. Ko&#39;paytmani satrga to&#39;g&#39;ridan-to&#39;g&#39;ri ulashga urinish esa — <code>qator + i * j</code> — 2-darsdan tanish xato bilan tugaydi: <code>TypeError: can only concatenate str (not &quot;int&quot;) to str</code>.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>qator = &quot;&quot;</code> ni tashqi sikldan oldinga yozish: unda satr bir marta bo&#39;shatiladi va har bir yangi qator oldingilarining davomiga qo&#39;shilib ketadi. Xatolar bo&#39;limidagi 3-band bilan solishtiring: u yerda boshlang&#39;ich qiymat siklning ichida turgani xato edi, bu yerda esa u tashqi siklning ichida turishi shart, chunki har bir qator yangidan boshlanadi. Yana bir xato — <code>print(qator)</code> ni sakkizta bo&#39;sh joy bilan yozish: u ichki siklga tushib qoladi va 9 emas, 81 qator chiqadi. Ko&#39;paytmani satr bilan to&#39;g&#39;ridan-to&#39;g&#39;ri birlashtirishga urinish esa — <code>qator + i * j</code> — 2-darsdan tanish xato bilan tugaydi: <code>TypeError: can only concatenate str (not &quot;int&quot;) to str</code>.</p>
 </details><h2 id="qo-39-shimcha-manbalar">Qo&#39;shimcha manbalar</h2>
 <ul>
 <li><a href="/lessons/python/conditions/">4-dars: Shartlar: if, elif, else</a> (UZ) — blok, chekinish va «blok ichida blok»: sikl ichidagi <code>if</code> shularga tayanadi.</li>

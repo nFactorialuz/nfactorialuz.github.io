@@ -428,7 +428,7 @@ print(javob.split(&quot;,&quot;))
 <li><code>&quot;bog&#39;dan&quot;</code> qo&#39;shtirnoq ichida chiqdi, chunki uning ichida apostrof bor (3-dars). Bu ham oddiy satr.</li>
 <li><strong>Bo&#39;laklar — har doim satr:</strong> <code>&#39;1991&#39;</code>, <code>&#39;5&#39;</code>. <code>.split()</code> hech qachon son bermaydi. Bu juda ko&#39;p uchraydigan xatoning sababi; uni xatolar bo&#39;limida ko&#39;ramiz.</li>
 </ul>
-<p>Teskari ishni — ro&#39;yxatni bitta satrga ulashni — <code>.join()</code> metodi qiladi:</p>
+<p>Teskari ishni — ro&#39;yxatni bitta satrga birlashtirishni — <code>.join()</code> metodi qiladi:</p>
 <div class="v3-ex"><p class="v3-ex-k">Fayl: <code>birlashtirish.py</code></p><pre><code class="language-python">xaridlar = [&quot;non&quot;, &quot;sut&quot;, &quot;olma&quot;]
 print(&quot;, &quot;.join(xaridlar))
 print(&quot; &quot;.join(xaridlar))
@@ -439,8 +439,8 @@ non sut olma
 non-sut-olma
 </samp></pre></div>
 <p><code>.join()</code> — ro&#39;yxatning emas, satrning metodi: nuqtadan oldin ajratuvchi turadi, qavs ichida esa — ro&#39;yxat. <code>&quot;, &quot;.join(xaridlar)</code> — «elementlarni orasiga vergul va bo&#39;sh joy qo&#39;yib ula». Natija — oddiy satr. Ro&#39;yxatni ekranga qavssiz va apostrofsiz chiqarishning eng oson yo&#39;li shu.</p>
-<p><code>.join()</code> faqat satrlar ro&#39;yxatini ulay oladi. Ro&#39;yxatda son bo&#39;lsa, <code>TypeError</code> chiqadi: sonlarni avval <code>str()</code> bilan satrga aylantirish kerak.</p>
-<p><code>.split()</code> va <code>.join()</code> birga juda foydali. Satrni o&#39;zgartirib bo&#39;lmaydi, lekin uni ro&#39;yxatga ajratib, har bir bo&#39;lagi ustida ishlab, qayta ulash mumkin. 3-darsda <code>.title()</code> o&#39;zbekcha ism-familiyani buzishini ko&#39;rgan edik (<code>Ra&#39;No</code>). Endi buni to&#39;g&#39;ri qila olamiz:</p>
+<p><code>.join()</code> faqat satrlar ro&#39;yxatini birlashtira oladi. Ro&#39;yxatda son bo&#39;lsa, <code>TypeError</code> chiqadi: sonlarni avval <code>str()</code> bilan satrga aylantirish kerak.</p>
+<p><code>.split()</code> va <code>.join()</code> birga juda foydali. Satrni o&#39;zgartirib bo&#39;lmaydi, lekin uni ro&#39;yxatga ajratib, har bir bo&#39;lagi ustida ishlab, qayta birlashtirish mumkin. 3-darsda <code>.title()</code> o&#39;zbekcha ism-familiyani buzishini ko&#39;rgan edik (<code>Ra&#39;No</code>). Endi buni to&#39;g&#39;ri qila olamiz:</p>
 <div class="v3-ex"><p class="v3-ex-k">Fayl: <code>bosh_harf.py</code></p><pre><code class="language-python">ism = &quot;ra&#39;no karimova&quot;
 natija = []
 for soz in ism.split():
@@ -451,7 +451,7 @@ print(&quot; &quot;.join(natija))
 <div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python bosh_harf.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>[&quot;Ra&#39;no&quot;, &#39;Karimova&#39;]
 Ra&#39;no Karimova
 </samp></pre></div>
-<p><code>ism.split()</code> ikkita so&#39;z beradi. Sikl har birining birinchi harfini <code>.capitalize()</code> bilan katta qilib, yangi ro&#39;yxatga qo&#39;shadi. <code>&quot; &quot;.join(natija)</code> esa ularni yana bitta satrga ulaydi.</p>
+<p><code>ism.split()</code> ikkita so&#39;z beradi. Sikl har birining birinchi harfini <code>.capitalize()</code> bilan katta qilib, yangi ro&#39;yxatga qo&#39;shadi. <code>&quot; &quot;.join(natija)</code> esa ularni yana bitta satrga birlashtiradi.</p>
 <h3 id="eng-uzun-so-39-z">Eng uzun so&#39;z</h3>
 <p>Endi so&#39;zlar ro&#39;yxati bilan haqiqiy masala yechamiz: gapdagi eng uzun so&#39;zni topamiz.</p>
 <div class="v3-ex"><p class="v3-ex-k">Fayl: <code>eng_uzun_soz.py</code></p><pre><code class="language-python">gap = &quot;Laylo bog&#39;dan qizil olma terdi&quot;
@@ -630,7 +630,7 @@ print(baholar)
 <li>Satrdan farqli ravishda, ro&#39;yxat o&#39;zgaradi: <code>baholar[2] = 4</code> elementni almashtiradi, <code>.append()</code> va <code>.insert()</code> qo&#39;shadi, <code>.remove()</code> va <code>.pop()</code> o&#39;chiradi. Bu metodlar ro&#39;yxatning o&#39;zini o&#39;zgartiradi, natijasini nomga yozmang.</li>
 <li><code>for element in royxat:</code> har bir elementni navbat bilan beradi. Yangi ro&#39;yxat bo&#39;sh ro&#39;yxatdan boshlab, sikl ichida <code>.append()</code> bilan yig&#39;iladi.</li>
 <li><code>sum()</code>, <code>min()</code>, <code>max()</code> sonlar ro&#39;yxatini hisoblaydi. <code>sorted()</code> saralangan yangi ro&#39;yxat qaytaradi, <code>.sort()</code> esa shu ro&#39;yxatning o&#39;zini saralaydi.</li>
-<li><code>.split()</code> satrni ro&#39;yxatga ajratadi (bo&#39;laklar — doim satr), <code>.join()</code> ro&#39;yxatni satrga ulaydi. <code>b = a</code> nusxa olmaydi, ikkinchi nom beradi; nusxa — <code>a.copy()</code>.</li>
+<li><code>.split()</code> satrni ro&#39;yxatga ajratadi (bo&#39;laklar — doim satr), <code>.join()</code> ro&#39;yxatni satrga birlashtiradi. <code>b = a</code> nusxa olmaydi, ikkinchi nom beradi; nusxa — <code>a.copy()</code>.</li>
 </ul>
 <h2 id="vazifalar">Vazifalar</h2>
 <p>Avval o&#39;zingiz yechib ko&#39;ring. Qiynalsangiz, maslahatni oching. Yechimni esa eng oxirida, o&#39;z javobingiz bilan solishtirish uchun oching.</p>
