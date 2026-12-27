@@ -401,6 +401,7 @@ print(b.replace(&quot;‘&quot;, &quot;&#39;&quot;) == a)
 True
 </samp></pre></div>
 <p><code>==</code> ikki qiymat tengmi-yo&#39;qmi, shuni tekshiradi; u bilan keyingi darsda batafsil tanishamiz. Ko&#39;zga bir xil ko&#39;ringan ikki so&#39;z teng chiqmadi, chunki ulardagi apostroflar har xil. Internetdan olingan o&#39;zbekcha matnlarda bu ko&#39;p uchraydi. <code>.replace()</code> bilan hammasini bitta ko&#39;rinishga keltirish mumkin.</p>
+<p>Telefonda, «Boshlashdan oldin» bo&#39;limidagi Programiz sahifasida bu ikki misol boshqacha ishlaydi: sahifa egri qo&#39;shtirnoq va egri apostroflarni (<code>“</code>, <code>”</code>, <code>‘</code>, <code>’</code>) dasturni ishga tushirishdan oldin o&#39;zi to&#39;g&#39;ri qo&#39;shtirnoqqa (<code>&quot;</code>) aylantirib qo&#39;yadi. Shuning uchun u yerda <code>xato_qoshtirnoq.py</code> xato bermaydi va <code>Salom</code> deb chiqaradi, <code>apostroflar.py</code> esa <code>unterminated string literal</code> xatosi bilan to&#39;xtaydi: satr ichidagi <code>‘</code> qo&#39;shtirnoqqa aylanib, satrni o&#39;rtasidan uzib qo&#39;yadi. U yerda <code>o&#39;</code> va <code>g&#39;</code> dagi apostrofni faqat to&#39;g&#39;ri <code>&#39;</code> bilan yozing.</p>
 <p><strong>3. Indeks satr chegarasidan chiqib ketgan.</strong></p>
 <div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_indeks.py</code></p><pre><code class="language-python">shahar = &quot;Toshkent&quot;
 print(len(shahar))
