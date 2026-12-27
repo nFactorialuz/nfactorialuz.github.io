@@ -305,6 +305,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/computer-vision/image-pixels/"/>
   </url>
   <url>
+    <loc>https://nfactorial.uz/lessons/math/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/math/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/math/"/>
+  </url>
+  <url>
+    <loc>https://nfactorial.uz/lessons/math/factorial/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/math/factorial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/math/factorial/"/>
+  </url>
+  <url>
     <loc>https://nfactorial.uz/ru/</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="uz" href="https://nfactorial.uz/"/>

@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n! nima? — Matematika asoslari — nFactorial</title>
+<meta name="description" content="Faktorial: n! nimani sanaydi, nega u ko&#39;paytma bo&#39;lib chiqadi, Python&#39;da qanday hisoblanadi va qanchalik tez o&#39;sadi — misollar, vazifalar va yechimlari bilan.">
+<link rel="canonical" href="https://nfactorial.uz/lessons/math/factorial/">
+<link rel="alternate" hreflang="uz" href="https://nfactorial.uz/lessons/math/factorial/">
+<link rel="alternate" hreflang="x-default" href="https://nfactorial.uz/lessons/math/factorial/">
+<meta property="og:site_name" content="nFactorial">
+<meta property="og:title" content="n! nima? — Matematika asoslari — nFactorial">
+<meta property="og:description" content="Faktorial: n! nimani sanaydi, nega u ko&#39;paytma bo&#39;lib chiqadi, Python&#39;da qanday hisoblanadi va qanchalik tez o&#39;sadi — misollar, vazifalar va yechimlari bilan.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://nfactorial.uz/lessons/math/factorial/">
+<meta property="og:image" content="https://nfactorial.uz/assets/content/courses/math/lessons/01-factorial/matematika-1-dars-n-faktorial-nima.jpg">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBF9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121311">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Blog" href="/rss/blog.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Yangiliklar" href="/rss/news.xml">
+<link rel="alternate" type="application/rss+xml" title="nFactorial — Podkast" href="/rss/podcast.xml">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('nf_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark')}catch(e){}})()</script>
+<link rel="preload" href="/assets/figtree-latin-wght-normal-D_ZTVpCC.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/main-Bo0jI6Cc.css">
+<script type="module" src="/assets/main--fPawuM5.js"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"n! nima?","description":"Faktorial: n! nimani sanaydi, nega u ko'paytma bo'lib chiqadi, Python'da qanday hisoblanadi va qanchalik tez o'sadi — misollar, vazifalar va yechimlari bilan.","thumbnailUrl":"https://nfactorial.uz/assets/content/courses/math/lessons/01-factorial/matematika-1-dars-n-faktorial-nima.jpg","contentUrl":"https://nfactorial.uz/assets/content/courses/math/lessons/01-factorial/matematika-1-dars-n-faktorial-nima.mp4","encodingFormat":"video/mp4","uploadDate":"2026-12-27","duration":"PT1M17S","url":"https://nfactorial.uz/lessons/math/factorial/","publisher":{"@type":"Organization","name":"nFactorial","url":"https://nfactorial.uz","logo":{"@type":"ImageObject","url":"https://nfactorial.uz/favicon.svg"}},"isAccessibleForFree":true,"inLanguage":"uz"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bosh sahifa","item":"https://nfactorial.uz/"},{"@type":"ListItem","position":2,"name":"Darslar","item":"https://nfactorial.uz/lessons/"},{"@type":"ListItem","position":3,"name":"Boshlang'ich","item":"https://nfactorial.uz/lessons/beginner/"},{"@type":"ListItem","position":4,"name":"Matematika asoslari","item":"https://nfactorial.uz/lessons/math/"},{"@type":"ListItem","position":5,"name":"n! nima?","item":"https://nfactorial.uz/lessons/math/factorial/"}]}</script>
+
+</head>
+<body class="v3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="v3glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="v3barg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AB0FF" stop-opacity=".95"/><stop offset="1" stop-color="#1976D2" stop-opacity=".35"/></linearGradient><linearGradient id="v3wave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BD65E"/><stop offset="1" stop-color="#2E9E4F"/></linearGradient></defs></svg>
+<a class="v3-skip" href="#content">Asosiy kontentga o&#39;tish</a>
+<div class="v3-top"><header class="frame v3-head">
+  <a class="v3-logo" href="/" aria-label="nFactorial — Bosh sahifa"><span class="lockup"><svg class="nf-logo nf-logo--anim lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><mask id="nf-m-head" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="60"><path class="nf-logo-mask" d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3V12L44.6 15.5V33.3" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#nf-m-head)"><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/></g><circle class="nf-logo-dot" cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span></a>
+  <nav id="site-nav" class="v3-nav hidden" aria-label="Menyu">
+    <a class="v3-nav-link" href="/projects/">Loyihalar</a><a class="v3-nav-link" href="/lessons/" aria-current="page">Darslar</a><a class="v3-nav-link" href="/blog/">Blog</a><a class="v3-nav-link" href="/podcast/">Podkast</a><a class="v3-nav-link" href="/about/">Biz haqimizda</a>
+    <div class="v3-nav-extra">
+      <a class="btn" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="v3-langs mono" data-lang-switch><a href="/lessons/math/factorial/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    </div>
+  </nav>
+  <div class="v3-tools">
+    <button type="button" class="v3-icon-btn" data-theme-toggle aria-label="Tungi/kunduzgi rejim"><span class="v3-ico-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg></span><span class="v3-ico-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span></button>
+    <div class="v3-langs v3-langs--head mono" data-lang-switch><a href="/lessons/math/factorial/" hreflang="uz" lang="uz" data-lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a></div>
+    <a class="btn v3-head-cta" href="/contact/">Loyiha boshlash <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button type="button" class="v3-icon-btn v3-menu-btn" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menyu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header></div>
+<div id="lang-banner" class="v3-banner" hidden>
+  <span>Bu sahifa siz tanlagan tilda ham mavjud.</span>
+  <a href="#" data-banner-link class="u">O&#39;tish</a>
+  <button type="button" data-banner-dismiss class="v3-banner-x" aria-label="Yopish">✕</button>
+</div>
+<main id="content">
+<div class="v3-paper"><header class="frame v3-ph">
+  <div class="v3-ph-text">
+    <nav class="v3-crumbs" aria-label="Sahifa yo&#39;li"><ol><li><a href="/">Bosh sahifa</a></li><li><a href="/lessons/">Darslar</a></li><li><a href="/lessons/beginner/">Boshlang&#39;ich</a></li><li><a href="/lessons/math/">Matematika asoslari</a></li><li aria-current="page">n! nima?</li></ol></nav>
+    <p class="label v3-ph-label"><span>1-dars · 1:17</span><span class="v3-lvl v3-lv1"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" class="v3-bars"><rect x="0.5" y="8" width="3" height="3.5" rx=".6" fill="currentColor" fill-opacity="1"/><rect x="4.5" y="4.5" width="3" height="7" rx=".6" fill="currentColor" fill-opacity="0.25"/><rect x="8.5" y="1" width="3" height="10.5" rx=".6" fill="currentColor" fill-opacity="0.25"/></svg>Boshlang&#39;ich</span></p>
+    <h1 class="v3-ph-h1">n! nima?</h1>
+    
+    
+  </div>
+  
+</header></div>
+<div class="frame v3-article">
+  <div class="v3-main">
+    <figure class="v3-player">
+  <video controls preload="none" playsinline width="1920" height="1080" poster="/assets/content/courses/math/lessons/01-factorial/matematika-1-dars-n-faktorial-nima.jpg" aria-label="n! nima?">
+    <source src="/assets/content/courses/math/lessons/01-factorial/matematika-1-dars-n-faktorial-nima.mp4" type="video/mp4">
+    <a href="/assets/content/courses/math/lessons/01-factorial/matematika-1-dars-n-faktorial-nima.mp4">Videoni ochish</a>
+  </video>
+</figure>
+    <div class="v3-prose"><p>«Python asoslari» kursida 720 soni bilan to&#39;rt marta uchrashdik: 1-darsda oltita sonni qo&#39;lda ko&#39;paytirdik, 5-darsda bu ishni sikl bajardi, 9-darsda siklni <code>faktorial(n)</code> funksiyasiga ko&#39;chirdik, 11-darsda esa tayyor <code>math.factorial()</code> funksiyasini ishlatdik. O&#39;shanda bir gapni tushuntirmasdan aytib o&#39;tgan edik: n! — n ta narsani necha xil tartibda terish mumkinligini bildiradi. Bu darsda o&#39;sha gapning sababini ko&#39;ramiz: tartiblar soni nega aynan ko&#39;paytma bo&#39;lib chiqadi va bu son qanchalik tez o&#39;sadi. Dars oxirida dasturingiz uchta kitobning hamma tartibini ekranga chiqarib sanaydi, yigirmata narsaning hamma tartibini ko&#39;rib chiqishga kompyuterga necha yil kerakligini ham hisoblaydi.</p>
+<p>Dasturchi ko&#39;pincha shunday o&#39;ylaydi: «hamma tartibni birma-bir sinab ko&#39;raman va eng yaxshisini tanlayman». Kuryer o&#39;nta manzilni qaysi tartibda aylanib chiqsa, yo&#39;li eng qisqa bo&#39;ladi? Telefondagi qo&#39;shiqlarni necha xil tartibda eshitish mumkin? Bu usul ishlaydimi yoki yo&#39;qmi — n! ga bog&#39;liq. Bu son aldamchi: boshida kichkina (3! — atigi 6), keyin esa shunchalik tez o&#39;sadiki, eng tez kompyuter ham ulgurmay qoladi. Uni chamalay olgan dasturchi ishni boshlamasdan turib biladi: hammasini sinab ko&#39;rsa bo&#39;ladimi yoki boshqa yo&#39;l izlash kerakmi.</p>
+<p>«Python asoslari» kursidagidek, har bir misol — alohida fayl. Uni o&#39;zingiz yozib, ishga tushirib ko&#39;ring. Kursga nimalar kerakligi va fayllarni qayerda saqlash kurs sahifasidagi <a href="/lessons/math/#boshlashdan-oldin">«Boshlashdan oldin»</a> bo&#39;limida yozilgan.</p>
+<h2 id="uchta-kitob-oltita-tartib">Uchta kitob, oltita tartib</h2>
+<p>Javonda uchta darslik turibdi: «Algebra», «Fizika» va «Tarix». Qisqa bo&#39;lishi uchun ularni bosh harflari bilan yozamiz: A, F, T. Savol: bu uch kitobni javonga necha xil qilib terish mumkin?</p>
+<p>Hammasini yozib chiqamiz. Adashmaslik uchun avval chap chetda A turgan hollarni yozamiz, keyin F turganlarini, keyin T turganlarini:</p>
+<pre><code class="language-text">A F T
+A T F
+F A T
+F T A
+T A F
+T F A
+</code></pre>
+<p>Olti xil. Yettinchisi yo&#39;q: kitoblarni qanday termang, shu oltitadan biri chiqadi. O&#39;zingiz sinab ko&#39;ring.</p>
+<p>Kitoblarni javonga terishning har bir usuli <strong>tartib</strong> (order) deyiladi. <code>A F T</code> va <code>A T F</code> — ikki xil tartib: kitoblar o&#39;sha, o&#39;rinlari boshqa. Demak, uchta kitobning oltita tartibi bor.</p>
+<p>Bu sonni «Python asoslari» kursining 5-darsida tayyor holda aytgan edik: 3! = 6. Uchta kitobning tartiblarini qo&#39;lda yozib chiqish oson. Kitoblar o&#39;nta bo&#39;lsa-chi? Ularni yozib chiqishga sabr yetmaydi. Demak, tartiblarni yozib chiqmasdan sanash yo&#39;li kerak.</p>
+<h2 id="nega-aynan-oltita-3-2-1">Nega aynan oltita: 3 × 2 × 1</h2>
+<p>Javonda uchta o&#39;rin bor. Ularni chapdan o&#39;ngga birma-bir to&#39;ldiramiz va har safar so&#39;raymiz: bu o&#39;ringa nechta kitobdan birini qo&#39;yishimiz mumkin?</p>
+<ul>
+<li><strong>Birinchi o&#39;rin.</strong> Qo&#39;limizda uchala kitob ham bor, istalganini qo&#39;yamiz: 3 ta tanlov.</li>
+<li><strong>Ikkinchi o&#39;rin.</strong> Bitta kitob javonda turibdi, qo&#39;limizda ikkitasi qoldi: 2 ta tanlov.</li>
+<li><strong>Uchinchi o&#39;rin.</strong> Qo&#39;limizda bitta kitob qoldi: 1 ta tanlov.</li>
+</ul>
+<p>Buni shoxlangan rasm qilib chizsa bo&#39;ladi:</p>
+<pre><code class="language-text">1-o&#39;rin   2-o&#39;rin   3-o&#39;rin
+
+   A ------- F ------- T
+     \------ T ------- F
+   F ------- A ------- T
+     \------ T ------- A
+   T ------- A ------- F
+     \------ F ------- A
+</code></pre>
+<p>Rasmni chapdan o&#39;ngga o&#39;qing. Birinchi o&#39;rinda uch kitobdan biri turadi. Ularning har biridan ikkita shox chiqadi: ikkinchi o&#39;rin uchun ikki tanlov. Har bir shoxning oxirida qolgan yagona kitob turibdi. Rasmning har bir qatori — bitta tartib. <code>\</code> bilan boshlangan qatorlarda birinchi kitob yozilmagan: u bir qator yuqorida turibdi.</p>
+<p>Endi sanaymiz. Uch kitobning har biridan ikkitadan shox chiqadi: 3 × 2 = 6 ta shox. Uchinchi o&#39;rinda tanlov bitta, u sonni o&#39;zgartirmaydi: 3 × 2 × 1 = 6.</p>
+<p>Nega tanlovlar qo&#39;shilmaydi, ko&#39;paytiriladi? Chunki birinchi o&#39;rindagi <strong>har bir</strong> tanlovdan keyin ikkinchi o&#39;rin uchun yana <strong>ikkita</strong> tanlov qoladi: A dan keyin ham ikkita, F dan keyin ham, T dan keyin ham. Ikkitadan uch marta — bu 3 × 2. «Python asoslari» kursining 5-darsida sikl ichidagi sikl haqida ham shunday degan edik: takrorlanishlar soni qo&#39;shilmaydi, ko&#39;paytiriladi.</p>
+<p>Bu yerda 3 + 2 + 1 ham 6 ga teng, lekin bu — tasodif. To&#39;rtta kitobda 4 + 3 + 2 + 1 = 10 bo&#39;ladi, tartiblar esa, hozir ko&#39;ramiz, 24 ta.</p>
+<p>Uchta so&#39;zni eslab qoling:</p>
+<ul>
+<li>Ko&#39;paytirishning natijasi <strong>ko&#39;paytma</strong> (product) deyiladi: 3 × 2 × 1 ko&#39;paytmasi — 6.</li>
+<li>Ko&#39;paytirilayotgan sonlarning har biri — <strong>ko&#39;paytuvchi</strong> (factor). Bu yerda ular uchta: 3, 2 va 1.</li>
+<li>«Ketma-ket qilinadigan tanlovlarning soni bir-biriga ko&#39;paytiriladi» degan qoida <strong>ko&#39;paytirish qoidasi</strong> (multiplication rule) deyiladi. Hozir uni eng kichik misolda ko&#39;rdik; keyingi darsda u bilan to&#39;liq tanishamiz.</li>
+</ul>
+<h2 id="dastur-sanab-chiqadi">Dastur sanab chiqadi</h2>
+<p>Qo&#39;lda sanaganda ham, qoida bo&#39;yicha ham oltita chiqdi. Dasturchining yana bir yo&#39;li bor: u hamma holni sanab chiqishni kompyuterga topshira oladi. Bu kursda doim shunday qilamiz: avval qoidani tushunamiz, keyin uni dastur bilan tekshiramiz.</p>
+<p>Rasmdagi uch o&#39;rin dasturda uchta siklga aylanadi. Sikllar bir-birining ichida turadi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>tartiblar.py</code></p><pre><code class="language-python">kitoblar = [&quot;A&quot;, &quot;F&quot;, &quot;T&quot;]
+soni = 0
+for x in kitoblar:
+    ikkita = kitoblar.copy()
+    ikkita.remove(x)
+    for y in ikkita:
+        bitta = ikkita.copy()
+        bitta.remove(y)
+        for z in bitta:
+            print(x, y, z)
+            soni = soni + 1
+print(&quot;Jami:&quot;, soni)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python tartiblar.py</code></p><p class="v3-ex-note">Linux va macOS&#39;da: <code>python3 tartiblar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>A F T
+A T F
+F A T
+F T A
+T A F
+T F A
+Jami: 6
+</samp></pre></div>
+<ul>
+<li><code>kitoblar</code> — uchta kitob yozilgan ro&#39;yxat. <code>soni</code> — sanagich: nechta tartib chiqqanini sanaydi.</li>
+<li><code>x</code>, <code>y</code> va <code>z</code> — birinchi, ikkinchi va uchinchi o&#39;rinda turgan kitoblar.</li>
+<li><code>for x in kitoblar:</code> — birinchi o&#39;rin. <code>x</code> navbat bilan <code>&quot;A&quot;</code>, <code>&quot;F&quot;</code> va <code>&quot;T&quot;</code> ga teng bo&#39;ladi: 3 ta tanlov.</li>
+<li><code>ikkita = kitoblar.copy()</code> va <code>ikkita.remove(x)</code> — qo&#39;limizda qolgan ikki kitob. <code>.copy()</code> ro&#39;yxatdan nusxa oladi, <code>.remove(x)</code> esa nusxadan birinchi o&#39;ringa qo&#39;yilgan kitobni o&#39;chiradi. Ikkala metod ham «Python asoslari» kursining 7-darsidan. Nusxa olish shart: <code>kitoblar</code> ning o&#39;zidan o&#39;chirsak, tashqi sikl aylanib chiqayotgan ro&#39;yxat buziladi.</li>
+<li><code>for y in ikkita:</code> — ikkinchi o&#39;rin: 2 ta tanlov. Keyin xuddi shu yo&#39;l bilan <code>bitta</code> ro&#39;yxatini yasaymiz: unda uchinchi o&#39;rin uchun yagona kitob qoladi.</li>
+<li><code>for z in bitta:</code> — uchinchi o&#39;rin: 1 ta tanlov. Bu sikl bir martagina aylanadi. Uni ham sikl qilib yozdik, shunda dastur rasmdagi uch o&#39;rinni aynan takrorlaydi.</li>
+<li>Eng ichki blok tayyor tartibni chiqaradi va sanagichni bittaga oshiradi.</li>
+</ul>
+<p>Tashqi sikl 3 marta aylanadi, uning ichidagi sikl har safar 2 marta, eng ichkisi esa 1 marta. Demak, eng ichki blok 3 × 2 × 1 = 6 marta ishladi: <code>Jami: 6</code>. Ekrandagi olti qator — biz qo&#39;lda yozgan o&#39;sha oltita tartib.</p>
+<h2 id="to-39-rtinchi-kitob-4-6-24">To&#39;rtinchi kitob: 4 × 6 = 24</h2>
+<p>Javonga to&#39;rtinchi kitob qo&#39;shildi: «Biologiya» (B). Endi tartiblar nechta? Boshidan sanash shart emas: tayyor natijadan foydalanamiz.</p>
+<p>Uchta kitobning istalgan tartibini olamiz, masalan <code>A F T</code>. Unga B ni to&#39;rt joydan biriga qo&#39;yish mumkin: eng boshiga, A dan keyin, F dan keyin yoki eng oxiriga:</p>
+<pre><code class="language-text">B A F T
+A B F T
+A F B T
+A F T B
+</code></pre>
+<p>Qolgan besh tartib bilan ham shunday: har biridan to&#39;rttadan yangi tartib chiqadi. Oltita tartib, har biridan to&#39;rttadan: 4 × 6 = 24. Ularning orasida bir xili yo&#39;q. Istalgan ikkitasini oling: ular ikki xil eski tartibdan chiqqan bo&#39;lsa, ularda uch eski kitob har xil turibdi; bitta eski tartibdan chiqqan bo&#39;lsa, B har xil joyda turibdi. Tushib qolgani ham yo&#39;q: to&#39;rt kitobning istalgan tartibidan B ni olib qo&#39;ysangiz, uch kitobning oltita tartibidan biri qoladi.</p>
+<p>Ko&#39;paytirish qoidasi ham shu sonni beradi: birinchi o&#39;rin uchun 4 ta tanlov, keyin 3, 2 va 1 ta: 4 × 3 × 2 × 1 = 24. Dastur bilan tekshiramiz: <code>tartiblar.py</code> ga to&#39;rtinchi kitobni va to&#39;rtinchi siklni qo&#39;shamiz. 24 ta qatorni ekranga chiqarmaymiz, faqat sanaymiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>tort_kitob.py</code></p><pre><code class="language-python">kitoblar = [&quot;A&quot;, &quot;F&quot;, &quot;T&quot;, &quot;B&quot;]
+soni = 0
+for x in kitoblar:
+    uchta = kitoblar.copy()
+    uchta.remove(x)
+    for y in uchta:
+        ikkita = uchta.copy()
+        ikkita.remove(y)
+        for z in ikkita:
+            bitta = ikkita.copy()
+            bitta.remove(z)
+            for w in bitta:
+                soni = soni + 1
+print(&quot;Jami:&quot;, soni)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python tort_kitob.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Jami: 24
+</samp></pre></div>
+<p>Sikllar 4, 3, 2 va 1 martadan aylanadi: 4 × 3 × 2 × 1 = 24. Tartiblarning o&#39;zini ham ko&#39;rmoqchi bo&#39;lsangiz, <code>soni = soni + 1</code> qatorining ustiga, xuddi shunday chekinish bilan, <code>print(x, y, z, w)</code> deb yozing.</p>
+<p>Endi eng muhimi. 4 × 3 × 2 × 1 ning ichida 3 × 2 × 1 turibdi, ya&#39;ni 4! = 4 × 3!. Beshinchi kitob qo&#39;shilsa, u har bir tartibda besh joydan biriga tushadi: 5 × 24 = 120. Oltinchisi qo&#39;shilsa: 6 × 120 = 720 — tanish son. «Python asoslari» kursining 1-darsidagi vazifada ham shuni ko&#39;rgan edik: 7! = 7 × 720. Har safar bitta narsa qo&#39;shiladi, tartiblar soni esa narsalarning yangi soniga ko&#39;paytiriladi:</p>
+<pre><code class="language-text">n! = n × (n − 1)!
+</code></pre>
+<p>Bu yerda (n − 1)! — bitta kam narsaning faktoriali: n 4 ga teng bo&#39;lsa, bu 3!. So&#39;z bilan aytganda: n ta narsaning tartiblari bitta kam narsaning tartiblaridan n marta ko&#39;p. Har bir faktorial o&#39;zidan oldingisidan shunday hosil bo&#39;ladi:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>qadamma_qadam.py</code></p><pre><code class="language-python">oldingi = 1
+for n in range(2, 8):
+    yangi = n * oldingi
+    print(n, &quot;*&quot;, oldingi, &quot;=&quot;, yangi)
+    oldingi = yangi
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python qadamma_qadam.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>2 * 1 = 2
+3 * 2 = 6
+4 * 6 = 24
+5 * 24 = 120
+6 * 120 = 720
+7 * 720 = 5040
+</samp></pre></div>
+<ul>
+<li><code>oldingi</code> — oldingi faktorial. Sanoqni 1! dan boshlaymiz: bitta kitobning bitta tartibi bor, shuning uchun <code>oldingi = 1</code>.</li>
+<li><code>yangi = n * oldingi</code> — qoidaning o&#39;zi: n! = n × (n − 1)!.</li>
+<li><code>oldingi = yangi</code> — keyingi takrorlanish uchun: hozirgi faktorial keyingi qadamda «oldingi» bo&#39;ladi.</li>
+<li>Natijaga qarang: har bir qatorning javobi keyingi qatorda ikkinchi ko&#39;paytuvchi bo&#39;lib turibdi. Oxirgi ikki qatorda tanish sonlar: 6! = 720 va 7! = 5040.</li>
+</ul>
+<p>Bu — «Python asoslari» kursining 5-darsidagi sikl: u yerda <code>natija = natija * i</code> deb yozgan edik. O&#39;shanda bu shunchaki hisob edi. Endi har bir takrorlanishning ma&#39;nosi bor: yana bitta narsa qo&#39;shildi — tartiblar n marta ko&#39;paydi.</p>
+<h2 id="n-ning-ta-39-rifi-va-uch-xil-yozuvi">n! ning ta&#39;rifi va uch xil yozuvi</h2>
+<p>Endi hammasini bir joyga yig&#39;amiz.</p>
+<p><strong>So&#39;z bilan.</strong> n ta har xil narsaning tartiblari soni <strong>n faktorial</strong> (factorial) deyiladi. U 1 dan n gacha bo&#39;lgan butun sonlarning ko&#39;paytmasiga teng.</p>
+<p><strong>Matematikada</strong> u shunday yoziladi va «en faktorial» deb o&#39;qiladi:</p>
+<pre><code class="language-text">n! = 1 × 2 × 3 × … × n
+</code></pre>
+<p><strong>Python&#39;da:</strong> <code>math.factorial(n)</code>.</p>
+<p>Kitoblarni sanaganda ko&#39;paytmani kattadan kichikka qarab yozdik: 3 × 2 × 1. Ta&#39;rifda esa u kichikdan kattaga qarab yozilgan: 1 × 2 × 3. Farqi yo&#39;q: ko&#39;paytuvchilarning o&#39;rni almashsa, ko&#39;paytma o&#39;zgarmaydi.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>besh_faktorial.py</code></p><pre><code class="language-python">import math
+
+print(5 * 4 * 3 * 2 * 1)
+print(math.factorial(5))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python besh_faktorial.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>120
+120
+</samp></pre></div>
+<ul>
+<li>Birinchi <code>print()</code> da beshta sonni o&#39;zimiz yozib ko&#39;paytirdik, ikkinchisida tayyor funksiyani chaqirdik. Ikkalasi ham 120: beshta kitobni javonga 120 xil tartibda terish mumkin.</li>
+<li><code>import math</code> — «Python asoslari» kursining 11-darsidan: u <code>math</code> modulini ulaydi. <code>math.factorial(5)</code> — «<code>math</code> ichidagi <code>factorial</code> funksiyasini 5 argumenti bilan chaqir».</li>
+<li>Funksiyaning nomi inglizcha, <code>c</code> harfi bilan yoziladi: <code>factorial</code>.</li>
+</ul>
+<p>Birinchi o&#39;nta faktorialni bitta sikl bilan chiqaramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>faktoriallar.py</code></p><pre><code class="language-python">import math
+
+for n in range(1, 11):
+    natija = math.factorial(n)
+    print(f&quot;{n}! = {natija}&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python faktoriallar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>1! = 1
+2! = 2
+3! = 6
+4! = 24
+5! = 120
+6! = 720
+7! = 5040
+8! = 40320
+9! = 362880
+10! = 3628800
+</samp></pre></div>
+<p>Jadvalning boshi sizga tanish, oxiriga esa e&#39;tibor bering: 10! uch yarim milliondan oshdi. Bu songa hali qaytamiz.</p>
+<p>Uch narsani bilib qo&#39;ying:</p>
+<ul>
+<li><strong>Nomi.</strong> Inglizcha <em>factor</em> — «ko&#39;paytuvchi» degani. Faktorial — ko&#39;paytuvchilardan yig&#39;ilgan son.</li>
+<li><strong>Narsalar har xil bo&#39;lishi kerak.</strong> «ana» so&#39;zidagi uchta harfni 3! = 6 xil emas, faqat 3 xil tartibda yozish mumkin: ana, aan, naa. Ikkita <code>a</code> bir xil: ularning o&#39;rnini almashtirsak, yangi so&#39;z chiqmaydi. Keyingi darsda buni yana bir bor eslaymiz.</li>
+<li><strong><code>math.factorial</code> nomi.</strong> Python 3.15 da bu funksiya yangi <code>math.integer</code> moduliga ko&#39;chirilgan, <code>math.factorial</code> esa uning eski nomi bo&#39;lib qolgan. Hujjatlarda eski nom yonida «soft deprecated» deb yozilgan: yangi dasturda yangi nomni yozish tavsiya qilinadi, eski nom esa ogohlantirishsiz ishlayveradi va uni olib tashlash rejalashtirilmagan. Kursda eski nomni yozamiz, chunki 3.10 dan 3.14 gacha bo&#39;lgan versiyalarda <code>math.integer</code> yo&#39;q.</li>
+</ul>
+<h2 id="0-nega-1-ga-teng">0! nega 1 ga teng</h2>
+<p>«Python asoslari» kursining 5-darsida 0! = 1 ekanini ko&#39;rgan edik: sikl bir marta ham aylanmaydi va <code>natija</code> 1 ligicha qoladi. Endi buni ikki yo&#39;l bilan tushuntira olamiz.</p>
+<p><strong>Birinchi yo&#39;l — qoidadan.</strong> n! = n × (n − 1)! qoidasini teskarisiga o&#39;qiymiz: oldingi faktorialni topish uchun faktorialni n ga bo&#39;lish kerak. 4! ni 4 ga bo&#39;lsak, 3! chiqadi; 3! ni 3 ga bo&#39;lsak — 2!. Shu zinadan pastga tushamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>nol_faktorial.py</code></p><pre><code class="language-python">import math
+
+for n in range(4, 0, -1):
+    oldingi = math.factorial(n) // n
+    print(f&quot;{n}! / {n} = {oldingi}&quot;)
+print(math.factorial(0))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python nol_faktorial.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>4! / 4 = 6
+3! / 3 = 2
+2! / 2 = 1
+1! / 1 = 1
+1
+</samp></pre></div>
+<ul>
+<li><code>range(4, 0, -1)</code> — 4 dan 1 gacha orqaga sanaydi («Python asoslari», 5-dars).</li>
+<li>Birinchi qatordagi 6 — bu 3!, ikkinchisidagi 2 — bu 2!, uchinchisidagi 1 — bu 1!. To&#39;rtinchi qator yana bir pog&#39;ona pastga tushadi: 1! / 1 = 1. Bu — 0!.</li>
+<li><code>//</code> — butun bo&#39;lish: natija butun son bo&#39;lib chiqadi. Bu yerda nega <code>/</code> yozmaganimizni xatolar bo&#39;limida ko&#39;ramiz.</li>
+<li>Oxirgi qator — Python&#39;ning o&#39;z javobi: <code>math.factorial(0)</code> ham <code>1</code>.</li>
+</ul>
+<p>Zinadan yana bir pog&#39;ona pastga tushib bo&#39;lmaydi: (−1)! ni topish uchun 0! ni 0 ga bo&#39;lish kerak bo&#39;lardi, nolga esa bo&#39;lib bo&#39;lmaydi. (−2)! uchun esa (−1)! kerak bo&#39;lardi, va hokazo. Shuning uchun manfiy sonlarning faktoriali yo&#39;q.</p>
+<p><strong>Ikkinchi yo&#39;l — kitoblardan.</strong> Bo&#39;sh javonni necha xil tartibda «terish» mumkin? Faqat bir xil: javon bo&#39;sh turadi. Usul bitta, shuning uchun javob — 1. Nol esa «buning iloji yo&#39;q» degani bo&#39;lar edi, holbuki bo&#39;sh javon bo&#39;lishi mumkin.</p>
+<p>Butun bo&#39;lmagan sonda esa savolning o&#39;zi ma&#39;nosiz: javonda 2.5 ta kitob turmaydi. Faktorial narsalarni sanaydi, narsalar esa butun son bilan sanaladi: 0, 1, 2, 3 va hokazo. Shuning uchun tartiblar soni sifatida 2.5! yo&#39;q.</p>
+<p>Matematiklar n! ni butun sonlar orasiga ham «davom ettirgan»: saytimizning bosh sahifasidagi egri chiziq — o&#39;sha. Lekin u endi tartiblarni sanamaydi va bu kursga kirmaydi.</p>
+<h2 id="n-qanchalik-tez-o-39-sadi">n! qanchalik tez o&#39;sadi</h2>
+<p>Endi n ni beshtadan oshirib boramiz: 5, 10, 15 va 20.</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>osish.py</code></p><pre><code class="language-python">import math
+
+for n in [5, 10, 15, 20]:
+    print(n, math.factorial(n))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python osish.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>5 120
+10 3628800
+15 1307674368000
+20 2432902008176640000
+</samp></pre></div>
+<p>Har safar n ga atigi 5 ni qo&#39;shdik. Faktorial esa 3 xonali sondan 7 xonaliga, keyin 13 xonaliga, keyin 19 xonaliga aylandi. Oxirgi qatordagi son — «Python asoslari» kursidagi o&#39;sha 20!.</p>
+<p>Bunday katta sonlarni tasavvur qilish qiyin, shuning uchun ularni vaqtga aylantiramiz. Avval 10! ni:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>olti_hafta.py</code></p><pre><code class="language-python">import math
+
+soniyalar = 6 * 7 * 24 * 60 * 60
+print(soniyalar)
+print(math.factorial(10))
+print(soniyalar == math.factorial(10))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python olti_hafta.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>3628800
+3628800
+True
+</samp></pre></div>
+<p>Olti haftada 6 × 7 kun, har bir kunda 24 soat, har bir soatda 60 daqiqa, har bir daqiqada 60 soniya bor. Ularning ko&#39;paytmasi — 3 628 800 soniya. 10! ham shu songa teng: <code>==</code> <code>True</code> ni berdi. Demak, o&#39;nta kitobning har bir tartibini yozishga bir soniyadan sarflasangiz va uxlamasdan, dam olmasdan yozsangiz, roppa-rosa olti hafta kerak bo&#39;ladi.</p>
+<p>Bu tenglikning siri oddiy: 24 = 3 × 8, 60 × 60 esa 2 × 4 × 5 × 9 × 10 ga teng. Hamma ko&#39;paytuvchini yonma-yon yozsak, 2 dan 10 gacha bo&#39;lgan har bir son bir martadan uchraydi — bu esa 10! ning o&#39;zi.</p>
+<p>Odam sekin yozadi, kompyuter esa tez ishlaydi. Juda tez kompyuterni olaylik: u bir soniyada bir milliard tartibni tekshirsin. Shunday kompyuter n ta narsaning hamma tartibini qancha vaqtda ko&#39;rib chiqadi?</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>kutish.py</code></p><pre><code class="language-python">import math
+
+tezlik = 1_000_000_000
+kun = 24 * 60 * 60
+yil = 365.25 * kun
+
+s10 = math.factorial(10) / tezlik
+s15 = math.factorial(15) / tezlik
+s17 = math.factorial(17) / tezlik
+s20 = math.factorial(20) / tezlik
+s25 = math.factorial(25) / tezlik
+print(s10, &quot;soniya&quot;)
+print(round(s15 / 60, 1), &quot;daqiqa&quot;)
+print(round(s17 / kun, 1), &quot;kun&quot;)
+print(round(s20 / yil, 2), &quot;yil&quot;)
+print(round(s25 / yil), &quot;yil&quot;)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python kutish.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>0.0036288 soniya
+21.8 daqiqa
+4.1 kun
+77.09 yil
+491520586 yil
+</samp></pre></div>
+<ul>
+<li><code>tezlik</code> — bir soniyada tekshiriladigan tartiblar soni: bir milliard. Pastki chiziqcha sonni o&#39;qishni osonlashtiradi («Python asoslari», 2-dars).</li>
+<li><code>kun</code> — bir kundagi, <code>yil</code> — bir yildagi soniyalar soni. Yilni 365.25 kun deb oldik, chunki har to&#39;rtinchi yil bir kunga uzunroq.</li>
+<li><code>s10</code>, <code>s15</code>, <code>s17</code>, <code>s20</code> va <code>s25</code> — kerak bo&#39;ladigan soniyalar: tartiblar sonini tezlikka bo&#39;ldik. Bu yerda <code>/</code> yetadi: bizga taxminiy vaqt kerak.</li>
+<li>Oxirgi besh qator natijani chiqaradi: birinchisi soniyada, qolganlari qulayroq birlikda — daqiqa uchun 60 ga, kun uchun <code>kun</code> ga, yil uchun <code>yil</code> ga bo&#39;ladi. <code>round()</code> natijani yaxlitlaydi.</li>
+</ul>
+<p>Natijani o&#39;qiymiz:</p>
+<ul>
+<li><strong>10 ta narsa</strong> — 0.0036 soniya. Ko&#39;z ochib yumguncha.</li>
+<li><strong>15 ta narsa</strong> — 21.8 daqiqa. Choy ichib kelsa bo&#39;ladi.</li>
+<li><strong>17 ta narsa</strong> — 4.1 kun.</li>
+<li><strong>20 ta narsa</strong> — 77 yil. Bir odamning umri.</li>
+<li><strong>25 ta narsa</strong> — 491 million yildan ortiq.</li>
+</ul>
+<p>Kompyuterni ming marta tezlashtirsak ham ahvol o&#39;zgarmaydi: 25 ta narsa uchun baribir 491 ming yil kerak bo&#39;ladi.</p>
+<p>Demak, shunday tez kompyuter ham «hamma tartibni sinab ko&#39;rish» usuli bilan o&#39;n besh-o&#39;n oltita narsadan nariga o&#39;ta olmaydi: 15 ta narsa — 22 daqiqaga yaqin, 17 ta — to&#39;rt kun, 20 ta — 77 yil. 12 ta narsagacha esa unga bir soniya ham kerak emas: 12! hali bir milliarddan kichik. Buni 2-vazifada o&#39;zingiz tekshirasiz.</p>
+<p>Bir narsani unutmang: bunday kompyuter — xayoliy. Oddiy kompyuterdagi Python dasturi undan yuzlab marta sekin ishlaydi, shuning uchun unda bu usul o&#39;n-o&#39;n ikkita narsagacha yaraydi, xolos.</p>
+<h2 id="saytimiz-nomidagi-n">Saytimiz nomidagi n!</h2>
+<p>Saytimizning nomi — n!Factorial, logotipida ham shu yozuv turibdi: n!. «Python asoslari» kursining 1-darsida bu nom faktorialdan olinganini aytgan edik. Endi uning ortida nima borligini bilasiz: n! — n ta narsaning tartiblari soni. Har bir yangi narsa uni n marta ko&#39;paytiradi, shuning uchun u juda tez o&#39;sadi. Saytimizning shiori ham o&#39;sish haqida: «Ilm bilan o&#39;s!».</p>
+<h2 id="amalda-qayerda-ishlatiladi">Amalda qayerda ishlatiladi</h2>
+<p><strong>Hamma tartibni sinaydigan algoritm.</strong> Kuryer bir kunda 10 ta manzilga borishi kerak. Eng qisqa yo&#39;lni topishning eng sodda usuli — manzillarning hamma tartibini sinab ko&#39;rish. Tartiblar 10! = 3 628 800 ta: <code>kutish.py</code> dagi kompyuter buni ko&#39;z ochib yumguncha bajaradi. Manzillar 20 ta bo&#39;lsa, o&#39;sha kompyuterga 77 yil kerak. Bu masalaning o&#39;z nomi bor: «kommivoyajer masalasi» (travelling salesman problem). Dastur necha qadam bajarishini oldindan sanash va tezroq usul izlash — «Algoritmlar asoslari» kursining mavzusi.</p>
+<p><strong>Aralashtirish: <code>random.shuffle()</code>.</strong> Bu funksiya bilan «Python asoslari» kursining 11-darsida tanishgan edik: u ro&#39;yxatning elementlarini tasodifiy tartibda joylashtiradi, ya&#39;ni n! ta tartibdan birini tanlaydi. 12 ta qo&#39;shiqni aralashtiramiz; qo&#39;shiqlar o&#39;rniga ularning raqamlarini yozamiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>aralashtirish.py</code></p><pre><code class="language-python">import math
+import random
+
+qoshiqlar = []
+for i in range(1, 13):
+    qoshiqlar.append(i)
+random.shuffle(qoshiqlar)
+print(qoshiqlar)
+print(math.factorial(len(qoshiqlar)))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python aralashtirish.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(sizda boshqacha chiqadi)</span>:</p><pre class="v3-ex-out"><samp>[6, 2, 10, 12, 5, 4, 11, 7, 9, 3, 1, 8]
+479001600
+</samp></pre></div>
+<p><strong>Sizda birinchi qatordagi sonlar boshqa tartibda chiqadi</strong>, va dasturni har safar ishga tushirganingizda tartib yana o&#39;zgaradi. Ikkinchi qator esa hammada bir xil: 12 ta qo&#39;shiqning 479 001 600 ta tartibi bor. Ekranda ko&#39;rganingiz — shulardan bittasi.</p>
+<p>Python hujjatlarida <code>random.shuffle()</code> haqida qiziq bir eslatma bor. Uni tushunish uchun «Python asoslari» kursining 11-darsini eslaymiz: kompyuter tasodifiy sonlarni aslida formula bilan hisoblaydi. Bu formula tasodifiy sonlar generatori deyiladi. U ertami-kechmi o&#39;z sonlarini boshidan takrorlay boshlaydi; shungacha chiqadigan sonlarning soni generatorning davri deyiladi.</p>
+<p>Eslatma shunday: ro&#39;yxat uncha uzun bo&#39;lmasa ham, uning tartiblari soni generatorning davridan oshib ketishi mumkin. Unda uzun ro&#39;yxatning ko&#39;pchilik tartiblari hech qachon chiqmaydi: ularga navbat yetmaydi. Hujjatlarga ko&#39;ra, Python generatorining davri 2<sup>19937</sup> − 1 ga teng, hamma tartibi unga sig&#39;adigan eng uzun ro&#39;yxat esa 2080 ta elementli. 2<sup>19937</sup> — 19 937 ta ikkining ko&#39;paytmasi; Python&#39;da <code>2 ** 19937</code> deb yoziladi. Tekshirib ko&#39;ramiz:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>aralash_chegara.py</code></p><pre><code class="language-python">import math
+
+davr = 2 ** 19937 - 1
+print(math.factorial(2080) &lt; davr)
+print(math.factorial(2081) &lt; davr)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python aralash_chegara.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>True
+False
+</samp></pre></div>
+<p>2080! shu davrdan kichik, 2081! esa undan katta: hujjatlardagi son to&#39;g&#39;ri. Olti ming xonali sonlarni Python bir zumda hisoblab, taqqosladi.</p>
+<p><strong>Keyingi darslardagi formulalar.</strong> «Beshta yuguruvchidan uchtasi medal oladi: necha xil usul bor?», «Besh o&#39;quvchidan ikki navbatchini necha xil tanlash mumkin?» — bunday savollarning formulalari faktoriallardan tuziladi. Ularni keyingi darsda ko&#39;ramiz. 8-darsda esa ehtimollikni hisoblaymiz: aralashtirilgan beshta qo&#39;shiq aynan albomdagi tartibda chiqishi — 5! = 120 ta tartibdan bittasi.</p>
+<h2 id="ko-39-p-uchraydigan-xatolar">Ko&#39;p uchraydigan xatolar</h2>
+<p><strong>1. Python&#39;da <code>5!</code> deb yozilgan.</strong> Matematikada 5! deb yozamiz, Python&#39;da esa bunday yozuv yo&#39;q:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_undov.py</code></p><pre><code class="language-python">print(5!)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_undov.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>  File &quot;/home/ali/darslar/xato_undov.py&quot;, line 1
+    print(5!)
+           ^
+SyntaxError: invalid syntax
+</samp></pre></div>
+<p><code>SyntaxError</code> — sintaksis xatosi: kod Python&#39;ning yozilish qoidalariga to&#39;g&#39;ri kelmaydi. <code>invalid syntax</code> — «noto&#39;g&#39;ri sintaksis». <code>^</code> aynan <code>!</code> ni ko&#39;rsatyapti. Python&#39;da <code>!</code> degan amal yo&#39;q; bu simvol <code>!=</code> ning, ya&#39;ni «teng emas» ning bir qismi sifatida uchraydi («Python asoslari», 4-dars). Faktorial uchun <code>math.factorial(5)</code> deb yozing.</p>
+<p><strong>2. <code>import math</code> unutilgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_import_yoq.py</code></p><pre><code class="language-python">print(math.factorial(5))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_import_yoq.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_import_yoq.py&quot;, line 1, in &lt;module&gt;
+    print(math.factorial(5))
+          ^^^^
+NameError: name &#39;math&#39; is not defined. Did you forget to import &#39;math&#39;?
+</samp></pre></div>
+<p><code>NameError</code> — nom xatosi: <code>name &#39;math&#39; is not defined</code> — «<code>math</code> degan nom aniqlanmagan». Python sababini o&#39;zi taxmin qilyapti: <code>Did you forget to import &#39;math&#39;?</code> — «<code>math</code> ni ulashni unutdingizmi?». Faylning eng boshiga <code>import math</code> qatorini qo&#39;shing. (Bu savol Python 3.12 dan boshlab chiqadi; undan eski versiyalarda xabar <code>is not defined</code> bilan tugaydi.)</p>
+<p><strong>3. Manfiy sonning faktoriali so&#39;ralgan.</strong></p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_manfiy.py</code></p><pre><code class="language-python">import math
+
+print(math.factorial(-1))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_manfiy.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_manfiy.py&quot;, line 3, in &lt;module&gt;
+    print(math.factorial(-1))
+          ~~~~~~~~~~~~~~^^^^
+ValueError: factorial() not defined for negative values
+</samp></pre></div>
+<p><code>ValueError</code> — qiymat xatosi: <code>factorial() not defined for negative values</code> — «manfiy sonlar uchun faktorial aniqlanmagan». Sababini yuqorida ko&#39;rdik: zinadan 0! dan pastga tushib bo&#39;lmaydi. Dasturda manfiy son odatda ayirishdan chiqadi: masalan, <code>math.factorial(n - k)</code> deb yozilgan, <code>k</code> esa <code>n</code> dan katta bo&#39;lib qolgan. Faktorialni chaqirishdan oldin sonni tekshiring: <code>if n - k &gt;= 0:</code>.</p>
+<p><strong>4. Kasr son berilgan.</strong> O&#39;n kishilik guruh teng ikkiga bo&#39;lindi. Bir yarmi — besh kishi — navbatga turdi. Shu besh kishi necha xil tartibda turishi mumkin?</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_kasr.py</code></p><pre><code class="language-python">import math
+
+kishilar = 10
+yarmi = kishilar / 2
+print(yarmi)
+print(math.factorial(yarmi))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_kasr.py</code></p><p class="v3-ex-k">Natija <span class="v3-ex-n">(dastur xato bilan to&#39;xtaydi)</span>:</p><pre class="v3-ex-out v3-ex-err"><samp>5.0
+Traceback (most recent call last):
+  File &quot;/home/ali/darslar/xato_kasr.py&quot;, line 6, in &lt;module&gt;
+    print(math.factorial(yarmi))
+          ~~~~~~~~~~~~~~^^^^^^^
+TypeError: &#39;float&#39; object cannot be interpreted as an integer
+</samp></pre></div>
+<p><code>TypeError</code> — tur xatosi: <code>&#39;float&#39; object cannot be interpreted as an integer</code> — «<code>float</code> ni butun son deb qabul qilib bo&#39;lmaydi». Birinchi qatorga qarang: <code>yarmi</code> — <code>5</code> emas, <code>5.0</code>. «Python asoslari» kursining 2-darsida ko&#39;rganimizdek, <code>/</code> qoldiqsiz bo&#39;linganda ham har doim kasr son beradi. <code>math.factorial()</code> esa faqat butun sonni qabul qiladi. Butun bo&#39;lishni ishlating: <code>yarmi = kishilar // 2</code>. <code>math.factorial(2.5)</code> ham shu xabar bilan to&#39;xtaydi: 2.5 ta narsaning tartibi yo&#39;q.</p>
+<p><strong>5. Faktorial <code>/</code> bilan bo&#39;lingan.</strong> Keyingi darsda faktoriallarni bir-biriga bo&#39;lamiz, shuning uchun bu xatoni hozir ko&#39;rib qo&#39;yamiz. Xato xabari chiqmaydi — javob esa noto&#39;g&#39;ri:</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_bolish.py</code></p><pre><code class="language-python">import math
+
+f20 = math.factorial(20)
+f25 = math.factorial(25)
+print(f20 / 2)
+print(f20 // 2)
+print(f25 // 5)
+print(int(f25 / 5))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_bolish.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>1.21645100408832e+18
+1216451004088320000
+3102242008666197196800000
+3102242008666197318434816
+</samp></pre></div>
+<ul>
+<li>Birinchi qator: <code>/</code> kasr son berdi. Son juda katta bo&#39;lgani uchun Python uni qisqartirib yozdi: <code>e+18</code> — «nuqtani 18 xona o&#39;ngga suring» degani. Ko&#39;rinishi noqulay, lekin qiymati hali to&#39;g&#39;ri.</li>
+<li>Ikkinchi qator: <code>//</code> aniq butun sonni berdi.</li>
+<li>Uchinchi va to&#39;rtinchi qatorlar bitta sonni — 25! ning beshdan birini — ko&#39;rsatishi kerak edi. <code>//</code> bilan chiqqan son aniq. <code>/</code> bilan chiqqan sonning esa faqat boshidagi 16 ta raqami to&#39;g&#39;ri: <code>3102242008666197</code>; qolgan raqamlari boshqa. Kasr son juda uzun sonning hamma raqamini saqlay olmaydi va uni yaxlitlab qo&#39;yadi.</li>
+</ul>
+<p>Qoida: <strong>aniq javob kerak bo&#39;lsa, faktoriallarni <code>//</code> bilan bo&#39;ling.</strong> Python&#39;da butun son istalgancha uzun bo&#39;la oladi va doim aniq; kasr son esa taxminiy. <code>/</code> taxminiy son yetarli bo&#39;lgandagina yaraydi — <code>kutish.py</code> dagi kabi.</p>
+<p><strong>6. «Narsalar ikki marta ko&#39;p — tartiblar ham ikki marta ko&#39;p» deb o&#39;ylangan.</strong> Uchta kitobning 6 ta tartibi bor. Kitoblar ikki marta ko&#39;p, ya&#39;ni oltita bo&#39;lsa, tartiblar ham ikki marta ko&#39;p bo&#39;ladimi?</p>
+<div class="v3-ex"><p class="v3-ex-k">Fayl: <code>xato_qoshib.py</code></p><pre><code class="language-python">import math
+
+uch = math.factorial(3)
+print(uch + uch)
+print(2 * uch)
+print(math.factorial(6))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python xato_qoshib.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>12
+12
+720
+</samp></pre></div>
+<p>Yo&#39;q: 12 emas, 720. 6! — bu 3! + 3! ham emas, 2 × 3! ham emas. Faktorialni bo&#39;laklab hisoblab bo&#39;lmaydi: avval narsalarning umumiy sonini toping, keyin shu sonning faktorialini oling. Uchta kitobga yana uchta kitob qo&#39;shildimi — <code>math.factorial(3 + 3)</code> deb yozing.</p>
+<h2 id="yangi-so-39-zlar">Yangi so&#39;zlar</h2>
+<ul>
+<li><strong>Faktorial</strong> (factorial) — n ta har xil narsaning tartiblari soni; 1 dan n gacha bo&#39;lgan butun sonlarning ko&#39;paytmasi. n! deb yoziladi: 5! = 120.</li>
+<li><strong>Tartib</strong> (order) — narsalarni ketma-ket joylashtirishning bitta usuli: <code>A F T</code>.</li>
+<li><strong>Ko&#39;paytma</strong> (product) — ko&#39;paytirishning natijasi: 3 × 2 × 1 ko&#39;paytmasi — 6.</li>
+<li><strong>Ko&#39;paytuvchi</strong> (factor) — ko&#39;paytirilayotgan sonlarning har biri.</li>
+<li><strong>Ko&#39;paytirish qoidasi</strong> (multiplication rule) — ketma-ket qilinadigan tanlovlarning soni bir-biriga ko&#39;paytiriladi: 3 × 2 × 1.</li>
+</ul>
+<h2 id="xulosa">Xulosa</h2>
+<ul>
+<li>n! — n ta har xil narsani necha xil tartibda joylashtirish mumkinligi. Birinchi o&#39;rin uchun n ta tanlov bor, ikkinchisi uchun bitta kam va hokazo; tanlovlar soni ko&#39;paytiriladi: 3 × 2 × 1 = 6.</li>
+<li>Har bir faktorial oldingisidan hosil bo&#39;ladi: n! = n × (n − 1)!. Shu qoidadan 0! = 1 chiqadi. Tartiblar soni sifatida manfiy va butun bo&#39;lmagan sonlarning faktoriali yo&#39;q.</li>
+<li>Python&#39;da n! — <code>math.factorial(n)</code>. <code>5!</code> deb yozib bo&#39;lmaydi; faktoriallar <code>/</code> bilan emas, <code>//</code> bilan bo&#39;linadi.</li>
+<li>n! juda tez o&#39;sadi: 10! — olti haftadagi soniyalar soni, 20! esa 19 xonali son. Hamma tartibni sinab ko&#39;rish juda tez kompyuterda ham o&#39;n besh-o&#39;n oltita narsagacha yaraydi, oddiy Python dasturida esa o&#39;n-o&#39;n ikkita narsagacha.</li>
+<li>Qoidani dastur bilan tekshirsa bo&#39;ladi: sikllar hamma tartibni sanab chiqadi va o&#39;sha sonni beradi.</li>
+</ul>
+<h2 id="vazifalar">Vazifalar</h2>
+<p>Avval o&#39;zingiz yechib ko&#39;ring. Qiynalsangiz, maslahatni oching. Yechimni esa eng oxirida, o&#39;z javobingiz bilan solishtirish uchun oching.</p>
+<h3 id="1-vazifa-yettita-qo-39-shiq">1-vazifa. Yettita qo&#39;shiq</h3>
+<p>Telefoningizda yettita qo&#39;shiq bor. Ularni necha xil tartibda eshitish mumkin? Javobni ikki yo&#39;l bilan toping: <code>math.factorial()</code> bilan va o&#39;zingiz yozgan sikl bilan. Ikkala son bir xil chiqishi kerak:</p>
+<pre><code class="language-text">5040
+5040
+</code></pre>
+<details>
+<summary>Maslahat</summary><p>Qo&#39;shiqlarning tartiblari soni — 7!. Sikl uchun <code>qadamma_qadam.py</code> ni yoki «Python asoslari» kursining 5-darsidagi <code>faktorial.py</code> ni eslang: ko&#39;paytma 1 dan boshlanadi va har bir takrorlanishda navbatdagi songa ko&#39;paytiriladi.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>qoshiqlar.py</code></p><pre><code class="language-python">import math
+
+n = 7
+natija = 1
+for i in range(1, n + 1):
+    natija = natija * i
+print(math.factorial(n))
+print(natija)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python qoshiqlar.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>5040
+5040
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> Birinchi bo&#39;lib yetti qo&#39;shiqdan istalganini qo&#39;yish mumkin, ikkinchi bo&#39;lib — qolgan oltitadan birini va hokazo: 7 × 6 × 5 × 4 × 3 × 2 × 1 = 5040. <code>math.factorial(7)</code> shu ko&#39;paytmani tayyor holda beradi. Sikl esa uni o&#39;zi yig&#39;adi: <code>natija</code> 1 dan boshlanadi va navbat bilan 1, 2, 3, 4, 5, 6, 7 ga ko&#39;paytiriladi. <code>range(1, n + 1)</code> — 1 dan <code>n</code> gacha: to&#39;xtash soni kirmagani uchun <code>n + 1</code> deb yozdik.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Siklni kitoblardagidek kattadan kichikka yurgizsa ham bo&#39;ladi: <code>for i in range(n, 0, -1):</code>. Ko&#39;paytuvchilarning o&#39;rni almashadi, ko&#39;paytma esa o&#39;zgarmaydi. «Python asoslari» kursining 9-darsidagi <code>faktorial(n)</code> funksiyasini chaqirsa ham bo&#39;ladi.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>natija = 0</code> dan boshlash: unda ko&#39;paytma oxirigacha nol bo&#39;lib qoladi. <code>range(1, n)</code> deb yozish: 7 ning o&#39;zi ko&#39;paytirilmay qoladi va 720 chiqadi. Sonlarni ko&#39;paytirish o&#39;rniga qo&#39;shish: 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28 — bu tartiblar soni emas.</p>
+</details><h3 id="2-vazifa-milliarddan-katta-birinchi-faktorial">2-vazifa. Milliarddan katta birinchi faktorial</h3>
+<p>n! qaysi n da birinchi marta bir milliarddan (1 000 000 000) oshadi? Dastur shu n ni va uning faktorialini chiqarsin:</p>
+<pre><code class="language-text">13
+6227020800
+</code></pre>
+<p>Nechta takrorlanish kerakligini oldindan bilmaymiz, shuning uchun <code>while</code> siklini ishlating.</p>
+<details>
+<summary>Maslahat</summary><p>Ikkita o&#39;zgaruvchi kerak: <code>n</code> va uning faktoriali. Ikkalasi ham 1 dan boshlanadi: 1! = 1. Faktorial milliarddan oshmagan ekan, <code>n</code> ni bittaga oshiring va faktorialni yangi <code>n</code> ga ko&#39;paytiring: n! = n × (n − 1)!.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>milliarddan_katta.py</code></p><pre><code class="language-python">n = 1
+fakt = 1
+while fakt &lt;= 1_000_000_000:
+    n = n + 1
+    fakt = fakt * n
+print(n)
+print(fakt)
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python milliarddan_katta.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>13
+6227020800
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> Sikldan oldin <code>n</code> — 1, <code>fakt</code> — 1!, ya&#39;ni 1. Har bir takrorlanishda <code>n</code> bittaga oshadi, <code>fakt</code> esa yangi <code>n</code> ga ko&#39;paytiriladi: n! = n × (n − 1)! qoidasi bo&#39;yicha <code>fakt</code> har doim <code>n</code> ning faktorialiga teng. <code>while</code> ning sharti — «toki <code>fakt</code> milliarddan oshmagan ekan». 12! = 479 001 600 hali milliarddan kichik, shuning uchun sikl yana bir marta aylanadi: 13! = 6 227 020 800. Endi shart bajarilmaydi va sikl tugaydi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Faktorialni o&#39;zimiz yig&#39;masdan, har safar tayyor funksiyadan so&#39;rash mumkin: faylning boshida <code>import math</code>, shart — <code>while math.factorial(n) &lt;= 1_000_000_000:</code>, blokda esa bitta qator — <code>n = n + 1</code>. Dastur qisqaradi, lekin Python har bir takrorlanishda faktorialni boshidan hisoblaydi.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> Blokdagi ikki qatorning o&#39;rnini almashtirish: avval <code>fakt = fakt * n</code>, keyin <code>n = n + 1</code>. Unda <code>fakt</code> eski <code>n</code> ga ko&#39;paytiriladi va oxirida dastur 13 emas, 14 ni chiqaradi, faktorial esa o&#39;sha 6 227 020 800 bo&#39;lib qoladi: <code>n</code> bir qadam oldinga o&#39;tib ketgan. Yana bir xato — <code>n = n + 1</code> qatorini unutish: <code>fakt</code> har safar 1 ga ko&#39;paytiriladi, shart doim bajariladi va sikl cheksiz aylanadi. Uni Ctrl+C bilan to&#39;xtating.</p>
+</details><h3 id="3-vazifa-to-39-rt-do-39-st-suratga-tushadi">3-vazifa. To&#39;rt do&#39;st suratga tushadi</h3>
+<p>Ali, Malika, Sardor va Laylo bir safga turib suratga tushmoqchi. Ular necha xil tartibda turishi mumkin? Hamma tartibni to&#39;rtta sikl bilan ekranga chiqaring, ularni sanang va oxirida <code>math.factorial(4)</code> ni ham chiqarib, ikki sonni solishtiring. Natijaning boshi va oxiri shunday bo&#39;ladi (o&#39;rtadagi 20 qator bu yerda tushirib qoldirilgan):</p>
+<pre><code class="language-text">Ali Malika Sardor Laylo
+Ali Malika Laylo Sardor
+Ali Sardor Malika Laylo
+...
+Laylo Sardor Malika Ali
+Jami: 24
+24
+</code></pre>
+<details>
+<summary>Maslahat</summary><p><code>tort_kitob.py</code> ni asos qilib oling: kitoblar o&#39;rniga ismlarni yozing. Har bir sikl oldidan qolgan do&#39;stlarning ro&#39;yxatini yasang: <code>.copy()</code> bilan nusxa oling va <code>.remove()</code> bilan safga turgan do&#39;stni o&#39;chiring. Eng ichki blokda to&#39;rtta ismni chiqaring va sanagichni bittaga oshiring.</p>
+</details><details>
+<summary>Yechimni ko'rish</summary><div class="v3-ex"><p class="v3-ex-k">Fayl: <code>tort_dost.py</code></p><pre><code class="language-python">import math
+
+dostlar = [&quot;Ali&quot;, &quot;Malika&quot;,
+           &quot;Sardor&quot;, &quot;Laylo&quot;]
+soni = 0
+for a in dostlar:
+    uchta = dostlar.copy()
+    uchta.remove(a)
+    for b in uchta:
+        ikkita = uchta.copy()
+        ikkita.remove(b)
+        for c in ikkita:
+            bitta = ikkita.copy()
+            bitta.remove(c)
+            for d in bitta:
+                print(a, b, c, d)
+                soni = soni + 1
+print(&quot;Jami:&quot;, soni)
+print(math.factorial(4))
+</code></pre></div>
+<div class="v3-ex v3-ex--run"><p class="v3-ex-k">Ishga tushirish: <code>python tort_dost.py</code></p><p class="v3-ex-k">Natija:</p><pre class="v3-ex-out"><samp>Ali Malika Sardor Laylo
+Ali Malika Laylo Sardor
+Ali Sardor Malika Laylo
+Ali Sardor Laylo Malika
+Ali Laylo Malika Sardor
+Ali Laylo Sardor Malika
+Malika Ali Sardor Laylo
+Malika Ali Laylo Sardor
+Malika Sardor Ali Laylo
+Malika Sardor Laylo Ali
+Malika Laylo Ali Sardor
+Malika Laylo Sardor Ali
+Sardor Ali Malika Laylo
+Sardor Ali Laylo Malika
+Sardor Malika Ali Laylo
+Sardor Malika Laylo Ali
+Sardor Laylo Ali Malika
+Sardor Laylo Malika Ali
+Laylo Ali Malika Sardor
+Laylo Ali Sardor Malika
+Laylo Malika Ali Sardor
+Laylo Malika Sardor Ali
+Laylo Sardor Ali Malika
+Laylo Sardor Malika Ali
+Jami: 24
+24
+</samp></pre></div>
+<p><strong>Nega ishlaydi.</strong> Birinchi o&#39;ringa to&#39;rt do&#39;stdan istalgani turadi: tashqi sikl 4 marta aylanadi. <code>uchta</code> — qolgan uch do&#39;st: ikkinchi sikl 3 marta aylanadi. Keyin <code>ikkita</code> — 2 marta, <code>bitta</code> — 1 marta. Eng ichki blok 4 × 3 × 2 × 1 = 24 marta ishlaydi: har safar bitta tartibni chiqaradi va sanagichni oshiradi. <code>math.factorial(4)</code> ham 24 ni beradi: sanab chiqqanimiz va qoida bir xil javob berdi.</p>
+<p><strong>Boshqa yo&#39;l.</strong> Qolganlar ro&#39;yxatini yasamasdan, har bir siklni to&#39;liq <code>dostlar</code> bo&#39;ylab yurgizish va safda turgan do&#39;stni tashlab o&#39;tish mumkin. Ikkinchi sikl <code>for b in dostlar:</code> bo&#39;ladi, blokining boshida esa <code>if b == a:</code> va uning ichida <code>continue</code> turadi («Python asoslari», 6-dars). Uchinchi siklda shart <code>if c == a or c == b:</code>, to&#39;rtinchisida — <code>if d in [a, b, c]:</code>. Natija o&#39;sha 24 ta tartib.</p>
+<p><strong>Ko&#39;p uchraydigan xato.</strong> <code>.copy()</code> ni unutish: <code>uchta = dostlar</code> nusxa emas, o&#39;sha ro&#39;yxatning ikkinchi nomi («Python asoslari», 7-dars). Unda <code>uchta.remove(a)</code> do&#39;stni <code>dostlar</code> ning o&#39;zidan o&#39;chiradi — tashqi sikl aylanib chiqayotgan ro&#39;yxat qisqarib boradi. Shu bitta qatorda <code>.copy()</code> tushib qolsa, dastur 24 ta o&#39;rniga atigi 6 ta tartibni chiqaradi. Yana bir xato — qolganlar ro&#39;yxatini umuman yasamaslik, ya&#39;ni to&#39;rtala siklni ham <code>dostlar</code> bo&#39;ylab yurgizish: unda 4 × 4 × 4 × 4 = 256 ta qator chiqadi va ularning ko&#39;pida bir do&#39;st safda bir necha marta turadi — masalan, <code>Ali Ali Ali Ali</code>.</p>
+</details><h2 id="qo-39-shimcha-manbalar">Qo&#39;shimcha manbalar</h2>
+<ul>
+<li><a href="/lessons/python/for-loop/">«Python asoslari», 5-dars: Sikl: for</a> (UZ) — n! ni sikl bilan hisoblash: bu darsdagi <code>qadamma_qadam.py</code> o&#39;sha siklning davomi. Tayyor <code>math.factorial()</code> va <code>random.shuffle()</code> — <a href="/lessons/python/modules-and-pip/">11-dars: Modullar va pip</a> da (UZ).</li>
+<li>Python hujjatlari (EN): <a href="https://docs.python.org/3/library/math.html#math.factorial" target="_blank" rel="noopener"><code>math</code> moduli</a> — <code>factorial(n)</code> va 3.15 dagi <code>math.integer</code> haqidagi izoh shu sahifada, funksiyaning to&#39;liq tavsifi esa <a href="https://docs.python.org/3/library/math.integer.html#math.integer.factorial" target="_blank" rel="noopener"><code>math.integer.factorial</code></a> da. <a href="https://docs.python.org/3/library/random.html#random.shuffle" target="_blank" rel="noopener"><code>random.shuffle</code></a> — aralashtirish va 2080 ta element haqidagi eslatma; generatorning davri shu sahifaning boshida yozilgan.</li>
+<li><a href="https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D0%B0%D0%BB" target="_blank" rel="noopener">Vikipediya: «Факториал»</a> (RU) — 0! dan 20! gacha bo&#39;lgan jadval, n! = n × (n − 1)! qoidasi va to&#39;rtta harfning 24 ta tartibi yozib chiqilgan bo&#39;lim («Комбинаторная интерпретация»). Maqolaning davomi murakkabroq: u oliy matematikaga o&#39;tib ketadi.</li>
+</ul>
+<p>Havolalar 2026-12-27 da tekshirilgan.</p>
+<p><strong>Keyingi dars:</strong> Kombinatorika: nechta usul? — usullarni yozib chiqmasdan sanashni o&#39;rganamiz: parol, medallar va navbatchilar misolida. n! u yerda formulalarning ichida uchraydi.</p>
+</div><p class="v3-muted v3-checked">Bu sahifadagi kod Python 3.15 bilan tekshirilgan: natijalar shu versiyadan olingan. Boshqa versiyada xato xabarlari biroz boshqacha yozilishi mumkin.</p>
+    
+  </div>
+  <aside class="v3-side" aria-labelledby="v3-syl-h">
+    <h2 class="label" id="v3-syl-h"><a href="/lessons/math/">Matematika asoslari</a> · 1 ta dars</h2>
+    <ol class="v3-syl">
+    <li><span class="v3-syl-row" aria-current="page"><span class="v3-syl-n">1-dars</span><span class="v3-syl-t">n! nima?</span><span class="v3-syl-d">1:17</span><span class="v3-syl-x"></span></span></li>
+  </ol>
+  </aside>
+</div>
+<div class="v3-band"><section class="frame v3-band-in" aria-label="Yangi darslar va yangiliklarni kuzatib boring.">
+  <p>Yangi darslar va yangiliklarni kuzatib boring.</p>
+  <div class="v3-band-btns"><a class="btn btn-blue" href="https://t.me/nfactorialuz" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg> Telegram kanal</a></div>
+</section></div>
+</main>
+<footer class="frame v3-foot" data-tma-hide>
+  <div class="v3-foot-brand">
+    <span class="lockup"><svg class="nf-logo lockup-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect class="nf-logo-bg" width="60" height="60" rx="15"/><path d="M14.1 39.3V30a8.55 8.55 0 0 1 17.1 0v9.3" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 15.5v17.8" fill="none" stroke="#fff" stroke-width="8.3" stroke-linecap="round"/><circle cx="44.6" cy="44" r="4.3" fill="#fff"/></svg><span class="word">Factorial</span><span class="uz">.uz</span></span>
+    <span class="v3-foot-tag">Ilm bilan o&#39;s!</span>
+    <ul class="v3-social" aria-label="Ijtimoiy tarmoqlar"><li><a href="https://t.me/nfactorialuz" target="_blank" rel="me noopener" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 5 3.5z"/><path d="m9 13.5 7-5"/></svg></a></li></ul>
+  </div>
+  <nav class="v3-foot-col" aria-label="Kompaniya"><span class="label">Kompaniya</span><a href="/projects/">Loyihalar</a><a href="/about/">Biz haqimizda</a><a href="/contact/">Aloqa</a></nav>
+  <nav class="v3-foot-col" aria-label="Bilim"><span class="label">Bilim</span><a href="/lessons/">Darslar</a><a href="/blog/">Blog</a><a href="/podcast/">Podkast</a><a href="/news/">Yangiliklar</a></nav>
+  <div class="v3-foot-col" data-lang-switch><span class="label">Til</span><a href="/lessons/math/factorial/" hreflang="uz" lang="uz" data-lang="uz" aria-current="true">O&#39;zbekcha</a></div>
+  <div class="v3-foot-bottom mono"><span>© 2026 nFactorial</span><a href="#top">Tepaga qaytish ↑</a></div>
+</footer>
+</body>
+</html>
